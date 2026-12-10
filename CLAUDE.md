@@ -60,7 +60,7 @@ alt:{name:'Palhetada alternada', short:'Alternada', grp:0, lvl:1, win:[4,8], sub
 O pai pediu as regras de dedos e de sequências **tiradas de métodos, apostilas e apps, com a fonte, e não inventadas**. Ele quer ver a proposta e decidir antes de qualquer implementação.
 
 - ✅ **Nome do exercício na contagem regressiva** (feito em 2026-12-10, função `ciShow`).
-- ⏳ **Dedos e sequências:** a pesquisa com fontes está em `docs/proposta-dedos-e-sequencias.md`, esperando a decisão do pai. Não implementar antes dela.
+- ✅ **Dedos e sequências** (2026-12-10). O pai decidiu: sem mão direita (só palheta); botão Notas/Dedos e desenho da mão; sequências reta, grupos de 3, grupos de 4 e terças. Regras e fontes em `docs/proposta-dedos-e-sequencias.md`. Na lição, o passo de sequência depende do nível: 2 → grupos de 3, 3 → grupos de 4, 4 → terças.
 - **Dedos na escala e nas técnicas.** Pesquisar como métodos, apostilas e apps indicam a mão esquerda (números 1–4, indicador/médio/anelar/mínimo, polegar) e a direita (p-i-m-a). Trazer a regra com fonte para o pai aprovar. Depois: mostrar os dedos nas bolinhas e ter um desenho de ajuda da mão em algum lugar.
 - **Sequências para subir e descer escalas.** Pesquisar em materiais as sequências usadas para treinar e improvisar. A que o pai lembra é a de grupos de 3: desce 3 notas, recomeça da 2ª nota, desce mais 3, até o fim do desenho, e sobe do mesmo jeito. Levantar as outras (grupos de 4, terças etc.) com fonte, para ele escolher quais entram.
 

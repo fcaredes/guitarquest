@@ -220,6 +220,7 @@ nav button.on{color:var(--pri)}
 .prac .lbl{font-size:14px;font-weight:700;color:var(--muted);margin:16px 0 0}
 .prac .pl{margin-top:10px}
 .mini{display:flex;gap:6px;margin-top:12px}
+.mini.sq4{overflow-x:auto}.mini.sq4 button{flex:none;white-space:nowrap}
 .mini button{min-height:40px;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--muted);font-weight:700;font-size:14px}
 .mini button.on{border-color:var(--ink);color:var(--ink)}
 .dock{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:5;padding:10px 16px}
@@ -548,8 +549,17 @@ setInterval(()=>{if(!M.on||!S.pin)return;const t=today();S.play[t]=(S.play[t]||0
 
 /* ---------- player ---------- */
 const P={};
-function scaleSeq(f){const up=[];f.s.forEach((frs,si)=>frs.forEach(fr=>up.push([si,fr])));return up.concat(up.slice(1,-1).reverse())}
-function setupPlayer(o){Object.assign(P,{kind:o.kind,form:o.form,prog:o.prog,bpm:o.bpm,sub:o.sub||1,beats:o.beats||4,laps:o.laps||Infinity,demo:!!o.demo,onEnd:o.onEnd||null,seq:o.form?scaleSeq(FORMS[o.form]):null,last:null})}
+/* Sequências de escala (Guitar World, GuitarLessons.com): o mesmo grupo de notas repetido a partir de cada nota do desenho.
+   reta: sobe tudo e desce tudo · g3: 1-2-3, 2-3-4… · g4: 1-2-3-4, 2-3-4-5… · t3 (terças): 1-3, 2-4, 3-5…  Descida espelhada. */
+const SEQS={reta:{n:'Reta',l:'Sobe todas as notas e desce todas.'},
+ g3:{n:'Grupos de 3',l:'Três notas, volta e começa da segunda: 1-2-3, 2-3-4… até o topo, e desce do mesmo jeito.'},
+ g4:{n:'Grupos de 4',l:'Quatro notas, volta e começa da segunda: 1-2-3-4, 2-3-4-5… até o topo, e desce do mesmo jeito.'},
+ t3:{n:'Terças',l:'Pula uma nota e volta: 1-3, 2-4, 3-5… até o topo, e desce do mesmo jeito.'}};
+function scaleSeq(f,t){const up=[];f.s.forEach((frs,si)=>frs.forEach(fr=>up.push([si,fr])));if(!t||t==='reta'||!SEQS[t])return up.concat(up.slice(1,-1).reverse());
+ const dn=up.slice().reverse(),out=[],grp=t==='t3'?k=>[k,k+2]:k=>[...Array(t==='g3'?3:4)].map((_,i)=>k+i),span=t==='t3'?2:t==='g3'?2:3;
+ [up,dn].forEach(arr=>{for(let k=0;k+span<arr.length;k++)grp(k).forEach(i=>out.push(arr[i]))});return out}
+function seqForBlock(f){if(FORMS[f].easy)return null;const b=BLOCKS.findIndex(B=>B.forms.includes(f))+1;return b===2?'g3':b===3?'g4':b>=4?'t3':null}
+function setupPlayer(o){Object.assign(P,{kind:o.kind,form:o.form,prog:o.prog,bpm:o.bpm,sub:o.sub||1,beats:o.beats||4,laps:o.laps||Infinity,demo:!!o.demo,onEnd:o.onEnd||null,st:o.seq||'reta',seq:o.form?scaleSeq(FORMS[o.form],o.seq):null,last:null})}
 function handHTML(){const F=[[66,58,104],[96,40,96],[126,46,100],[154,70,94]];/* x, topo, comprimento — indicador, médio, anelar, mínimo */
  let g='';
  g+='<path d="M54 160 Q24 140 14 112 Q10 100 22 98 Q34 98 42 112 L62 140 Z" fill="#f1c9a5" stroke="#c98b5a" stroke-width="2.5"/>';
@@ -574,12 +584,12 @@ function playerHTML(){if(P.kind==='scale'){const f=FORMS[P.form];
 function playerStart(){const CI=4*P.sub;
  const tone=P.demo?s=>{const j=s-CI;if(j<0||j>=P.seq.length*P.laps)return 0;const [si,fr]=P.seq[j%P.seq.length];return 440*2**((MIDI[si]+fr-69)/12)}:null;
  M.start({bpm:P.bpm,sub:P.sub,cb:playerStep,tone});const fb=$('fb');if(fb)fb.classList.add('run')}
-function exName(){if(UI.les&&!UI.les.done){const st=UI.les.steps[UI.les.i];if(st&&st.tech)return TECHS[st.tech].name;return UI.les.title}
+function exName(){if(UI.les&&!UI.les.done){const st=UI.les.steps[UI.les.i];if(st&&st.tech)return TECHS[st.tech].name;return UI.les.title+(st&&st.seq&&st.seq!=='reta'?' · '+SEQS[st.seq].n:'')}
  if(TG.raf&&TG.id)return TECHS[TG.id].name;
  if(UI.view==='prac'&&UI.prac==='imp')return STY[UI.istyle].n+' · '+FORMS[UI.iform].name;
- if(P.kind==='scale'&&P.form)return FORMS[P.form].name;if(P.kind==='chord'&&P.prog)return progLabel(P.prog);return ''}
+ if(P.kind==='scale'&&P.form)return FORMS[P.form].name+(P.st&&P.st!=='reta'?' · '+SEQS[P.st].n:'');if(P.kind==='chord'&&P.prog)return progLabel(P.prog);return ''}
 function ciShow(ci,k){if(!ci)return;const first=!ci.classList.contains('on')||!ci.querySelector('.cnm');
- if(first){const nm=exName();ci.innerHTML=(nm?`<span class="cnm">Agora você vai tocar<b>${esc(nm)}</b></span>`:'')+'<span class="cnum"></span>';ci.classList.add('on')}
+ if(first){const nm=exName();ci.innerHTML=(nm?`<span class="cnm">Agora você vai tocar<b>${esc(nm).split(' · ').join('<br>')}</b></span>`:'')+'<span class="cnum"></span>';ci.classList.add('on')}
  const n=ci.querySelector('.cnum');if(n.textContent!==String(k)){const c=n.cloneNode();c.textContent=k;n.replaceWith(c)}}
 function playerStop(){techStop();M.stop();const fb=$('fb');if(fb)fb.classList.remove('run');const ci=$('ci');if(ci)ci.classList.remove('on')}
 function lights(n,cls){document.querySelectorAll('#beats i').forEach((x,i)=>x.classList.toggle('on',cls(i)))}
@@ -778,7 +788,7 @@ function techLoop(){const c=M.ctx;if(!c){TG.raf=0;return}TG.raf=requestAnimation
  if(j!==TG.last){TG.last=j;const cp=$('tcap'),l=techLabel(T,j);if(cp)cp.innerHTML=capHTML(T,l);document.querySelectorAll('#ttab i').forEach(e=>e.classList.toggle('on',+e.dataset.j===j))}}
 
 /* ---------- lições ---------- */
-const UI={view:'home',les:null,parent:false,istyle:'rock',iform:null,prac:'esc',pform:null,pprog:null,pbpm:60,psub:1,pbeats:4};
+const UI={view:'home',les:null,parent:false,istyle:'rock',iform:null,prac:'esc',pform:null,pprog:null,pbpm:60,psub:1,pbeats:4,pseq:'reta'};
 function nodesOf(n){const B=BLOCKS[n-1];const fs=B.forms.map(f=>({k:'f:'+f,ic:'scale',lab:FORMS[f].name.replace('Pentatônica','Penta'),done:(S.forms[f]||0)>=TARGET}));
  const ps=B.progs.map(p=>{const st=S.progs[pk(p)]||0;return{k:'p:'+pk(p),ic:'chord',lab:progLabel(p),done:st>=2,sub:st===1?' · 1 de 2':''}});
  const out=[];for(let i=0;i<Math.max(fs.length,ps.length);i++){if(fs[i])out.push(fs[i]);if(ps[i])out.push(ps[i])}
@@ -790,6 +800,7 @@ function buildLesson(k){
   {t:'see',title:FORMS[f].easy?'As 7 notas de Dó maior':'Pronto para tocar?',lead:FORMS[f].easy?'Dó, Ré, Mi, Fá, Sol, Lá, Si, Dó: subindo só pela corda 5. É dessa escala que saem os acordes do campo de Dó.':'Já sabe a forma? Toque em Começar. Quer lembrar o caminho? Ver e ouvir.',kind:'scale',form:f,bpm:60,sub:1,laps:1,demo:true},
   {t:'play',title:'Toque junto',lead:FORMS[f].easy?'Toque a nota acesa a cada clique, subindo e descendo a corda 5.':'Toque a nota acesa a cada clique. Sobe até a corda 1 e volta.',kind:'scale',form:f,bpm:60,sub:1,laps:2},
   {t:'play',title:'Acelera',lead:'Mesma coisa, um pouco mais rápido.',kind:'scale',form:f,bpm:70,sub:1,laps:2},
+  ...(seqForBlock(f)?[{t:'play',title:SEQS[seqForBlock(f)].n,lead:SEQS[seqForBlock(f)].l,kind:'scale',form:f,bpm:60,sub:1,laps:1,seq:seqForBlock(f)}]:[]),
   FORMS[f].easy?{t:'play',title:'Desafio',lead:'Uma nota por clique, sem parar. Conseguiu limpo? Fica dourada.',kind:'scale',form:f,bpm:70,sub:1,laps:2,pass:'form'}:{t:'play',title:'Desafio',lead:'Duas notas por clique. Conseguiu limpo? A forma fica dourada.',kind:'scale',form:f,bpm:TARGET,sub:2,laps:2,pass:'form'}]}}
  if(k.startsWith('p:')){const p=k.slice(2).split('-');const steps=p.filter((c,i)=>p.indexOf(c)===i&&!S.seen[c]).map(c=>({t:'learn',title:'Acorde novo',chord:c}));
   steps.push({t:'play',title:'Trocas',lead:'Troque quando o cartão da direita ficar amarelo. Trocar no tempo vale mais que acorde perfeito.',kind:'chord',prog:p,bpm:60,beats:4,laps:2,pass:'s1'});
@@ -803,7 +814,7 @@ function buildLesson(k){
 function openNode(k,from){if(k==='v'){UI.view='prova';UI.les=null;render();window.scrollTo(0,0);return}
  M.stop();const L=buildLesson(k);Object.assign(L,{i:0,phase:'ready',gain:0,done:false,from:from||''});if(k==='q')L.quiz=makeQuiz();UI.les=L;setStep();render();window.scrollTo(0,0)}
 function setStep(){const L=UI.les,s=L.steps[L.i];L.phase=s.t==='learn'?'learn':'ready';
- if(s.t==='see'||s.t==='play')setupPlayer({kind:s.kind,form:s.form,prog:s.prog,bpm:s.bpm,sub:s.sub,beats:s.beats,laps:s.laps,demo:s.demo,onEnd:()=>{L.phase=s.t==='see'?'seen':'judge';renderAct()}})}
+ if(s.t==='see'||s.t==='play')setupPlayer({kind:s.kind,form:s.form,prog:s.prog,bpm:s.bpm,sub:s.sub,beats:s.beats,laps:s.laps,demo:s.demo,seq:s.seq,onEnd:()=>{L.phase=s.t==='see'?'seen':'judge';renderAct()}})}
 function passStep(){const L=UI.les,s=L.steps[L.i];
  if(s.pass==='form'&&(S.forms[s.form]||0)<TARGET){S.forms[s.form]=TARGET;addXP(5,'Meta: '+FORMS[s.form].name);L.gain+=5;L.gold=true}
  if(s.pass==='tech'&&!S.tech[s.tech]){S.tech[s.tech]=1;addXP(5,'Técnica: '+TECHS[s.tech].name);L.gain+=5;L.gold=true}
@@ -872,7 +883,8 @@ function vPrac(){const forms=unlocked('forms'),progs=unlockedProgs();
  let sel='',opt='';
  if(UI.prac==='esc'){sel=forms.map(f=>`<button class="${UI.pform===f?'on':''} ${(S.forms[f]||0)>=TARGET?'ok':''}" data-act="pform" data-arg="${f}">${FORMS[f].name.replace('Pentatônica','Penta')}</button>`).join('');
   opt=`<div class="mini"><button class="${UI.psub===1?'on':''}" data-act="psub" data-arg="1">1 nota por clique</button><button class="${UI.psub===2?'on':''}" data-act="psub" data-arg="2">2 notas por clique</button></div>`;
-  setupPlayer({kind:'scale',form:UI.pform,bpm:UI.pbpm,sub:UI.psub})}
+  opt+=FORMS[UI.pform].easy?'':`<div class="mini sq4">${Object.keys(SEQS).map(k=>`<button class="${UI.pseq===k?'on':''}" data-act="pseq" data-arg="${k}">${SEQS[k].n}</button>`).join('')}</div>`;
+  setupPlayer({kind:'scale',form:UI.pform,bpm:UI.pbpm,sub:UI.psub,seq:FORMS[UI.pform].easy?'reta':UI.pseq})}
  else if(UI.prac==='aco'){sel=progs.map(p=>`<button class="${pk(UI.pprog)===pk(p)?'on':''} ${(S.progs[pk(p)]||0)>=2?'ok':''}" data-act="pprog" data-arg="${esc(pk(p))}">${esc(progLabel(p))}</button>`).join('');
   opt=`<div class="mini"><button class="${UI.pbeats===4?'on':''}" data-act="pbeats" data-arg="4">4 tempos por acorde</button><button class="${UI.pbeats===2?'on':''}" data-act="pbeats" data-arg="2">2 tempos</button></div>`;
   setupPlayer({kind:'chord',prog:UI.pprog,bpm:UI.pbpm,beats:UI.pbeats})}
@@ -980,6 +992,7 @@ const A={
  pform:v=>{M.stop();UI.pform=v;render()},
  pprog:v=>{M.stop();UI.pprog=v.split('-');render()},
  psub:v=>{M.stop();UI.psub=Number(v);render()},
+ pseq:v=>{M.stop();UI.pseq=v;render()},
  pbeats:v=>{M.stop();UI.pbeats=Number(v);render()},
  pbpm:d=>{UI.pbpm=Math.max(40,Math.min(200,UI.pbpm+Number(d)));M.bpm=UI.pbpm;P.bpm=UI.pbpm;$('bpmv').textContent=UI.pbpm;document.querySelectorAll('.pre button').forEach(b=>b.classList.toggle('on',Number(b.dataset.arg)===UI.pbpm))},
  micon:()=>micStart(),

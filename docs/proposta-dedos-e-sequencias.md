@@ -1,6 +1,6 @@
 # Proposta: dedos e sequências de escala
 
-Tudo aqui vem das fontes citadas. Onde a ideia é minha e não da fonte, está escrito **sugestão**. Nada disso está no app ainda: o pai decide o que entra.
+Tudo aqui vem das fontes citadas. Onde a ideia é minha e não da fonte, está escrito **sugestão**. **Decisão do pai (2026-12-10):** mão direita fica só com a palheta (sem p-i-m-a). Entram o botão Notas/Dedos, o desenho da mão e as quatro sequências (reta, grupos de 3, grupos de 4, terças). Implementado; a regra de dedos usada está no comentário de `fingersOf` no `index.html`.
 
 ## 1. Como indicar os dedos
 
