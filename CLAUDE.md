@@ -1,0 +1,67 @@
+# Trilha da Guitarra — instruções para o Claude Code
+
+App de estudo de guitarra no estilo Duolingo, feito para um menino de 13 anos com dificuldade de concentração e pouca motivação. Os pais aprovam a passagem de nível com uma senha. Tudo em português do Brasil.
+
+Leia também: `docs/curriculo.md` (o que ensinar e em que ordem), `docs/ux.md` (regras de experiência) e `docs/banco-de-dados.md` (sincronização opcional).
+
+## Regras que não mudam
+
+- **Sem etapa de build.** O app inteiro é o `index.html` (HTML + CSS + JS), mais `sw.js`, `manifest.webmanifest` e `icons/`. Ele abre direto no navegador e é publicado como site estático (GitHub Pages).
+- **Tema claro fixo.** Cor principal laranja `#ea580c` (`--pri`), dourado `#ffc928` para "agora" e "concluído", vermelho `--bad` só para erro.
+- **Uma ação principal por tela**, sempre embaixo, ao alcance do polegar. Durante a execução, nada exige toque: o app conta, acende e avança sozinho.
+- **Letra grande para o que se lê de longe** (nota, acorde, contagem). O celular fica apoiado a cerca de 1 m.
+- **Nunca tirar XP nem punir erro.** O "De novo" é sempre livre.
+- **Não quebrar o progresso salvo.** A chave do `localStorage` é `trilha-guitarra-v1`. Campo novo entra em `blank()`. Se mudar o formato de um campo, escreva uma migração no carregamento.
+- **Sem letras de música nem conteúdo protegido** dentro do app. Riffs e bases são originais.
+- **Toda mudança no app → aumente `VERSION` no `sw.js`**, senão o celular continua com a versão antiga em cache.
+
+## Como o código está organizado (index.html)
+
+| Bloco | O que faz |
+| --- | --- |
+| `FORMS`, `CH`, `FIELDS`, `BLOCKS` | Dados musicais: formas de escala (casas por corda, da corda 6 à 1), acordes (`x32010`), campos harmônicos e os 4 níveis atuais |
+| `S`, `blank()`, `save()` | Estado do aluno e gravação no `localStorage` (+ sincronização com o banco do Claude quando roda como artifact; fora dele é ignorada) |
+| `M` | Metrônomo com Web Audio: `M.start({bpm, sub, cb, tone, band})`, lookahead scheduler |
+| `Bd`, `STY`, `bandFor` | Base de improviso gerada (bateria, baixo, acordes) |
+| `TU`, `yin()`, `micStart()` | Afinador: detecção de altura por YIN no microfone. **Reaproveite o `yin()` para escutar as lições.** |
+| `TECHS` + motor de técnicas | Biblioteca de técnicas animadas (ver abaixo) |
+| `P`, `setupPlayer`, `playerStep` | Player das lições de escala (nota acesa no tempo) e de acordes (troca guiada) |
+| `buildLesson`, `setStep`, `passStep`, `vLesson`, `renderAct` | Motor de lições: passos `see`/`play`/`learn`/`quiz`/`tdemo`/`tplay`, fases `ready`/`run`/`seen`/`judge` |
+| `vHome`, `vPrac`, `vTechs`, `vTuner`, `vProva`, `vPais` | Telas |
+| `A` | Todas as ações de clique (`data-act` + `data-arg`) |
+
+### Como descrever uma técnica (`TECHS`)
+
+Cada técnica é uma sequência de notas com `4 × sub` passos (4 tempos por volta):
+
+```js
+alt:{name:'Palhetada alternada', short:'Alternada', grp:0, lvl:1, win:[4,8], sub:2,
+  n:[NN(6,5,'d',0,{fg:1}), NN(6,8,'u',0,{fg:4}), ...],
+  cap:'dica fixa', lead:'frase da lição', chal:'frase do desafio', bpm:[60,80]}
+```
+
+- `NN(corda, casa, palheta, tipo, extras)` — corda 1 = Mi agudo. Palheta: `d` baixo, `u` cima, `m`/`a` dedos, `T` tapping.
+- Tipos que **começam** um som: `p` (padrão), `h`, `po`, `L`, `tap`, `x` (abafada), `pm`, `nh` (harmônico), `ph` (pinch), `sw` (volume swell), `pb` (pré-bend, com `b`).
+- Tipos que **continuam** o som anterior: `hold`, `bd` (bend, `b` em semitons), `vb`, `rl`, `dv`/`up` (alavanca), `sl` (slide, com `from`).
+- Extras: `fg` dedo, `s2`/`f2` segunda nota (double stop), `help` dedos fixos de um acorde, `keep` mostra a mão anterior (two-hand).
+- O desenho, a tablatura, a legenda e o som saem sozinhos dessa descrição.
+
+## Próximos passos, em ordem
+
+1. **Publicar como app instalável** no GitHub Pages (repositório público, pasta raiz, arquivo `.nojekyll` já incluído). Conferir que instala no Android (Chrome) e no iPhone (Safari → Adicionar à Tela de Início) e que abre sem internet.
+2. **Escutar a guitarra nas lições de escala** (o maior ganho). Botão "Ouvir minha guitarra" na lição. A cada passo do player, comparar a nota detectada pelo `yin()` com a nota esperada (mesma nota, ±50 cents, dentro de uma janela em volta da batida). A bolinha da vez fica verde ao acertar. No fim, mostrar "% de notas certas" e passar sozinho se ≥ 90%. Manter o "Saiu limpo?" como alternativa quando não houver microfone.
+3. **Escutar acordes** nas trocas (cromagrama simples: energia por classe de nota e comparação com as notas do acorde).
+4. **Aquecimento e pausa** (saúde): 2 min de aquecimento antes da primeira lição do dia; aviso de pausa a cada 25 min tocando.
+5. **Níveis 5 a 20** seguindo `docs/curriculo.md`, com os tipos de lição novos: arpejo (reusa o player de escala), ritmo (setas ↓↑ acendendo), ouvido (o app toca, ele responde), leitura e improviso. As técnicas desses níveis já existem em `TECHS`; é só colocar o `id` em `techs:[...]` do nível.
+6. **Opcional: sincronização com Firebase** (plano gratuito Spark) para os pais acompanharem e aprovarem a prova do próprio celular. Ver `docs/banco-de-dados.md`. O app deve continuar funcionando 100% sem internet e sem conta.
+
+## Testes
+
+```bash
+pip install playwright numpy && python -m playwright install chromium
+python tests/smoke_test.py            # abre o app, percorre trilha, lição, técnicas e afinador; falha se houver erro de JS
+python tests/make_test_audio.py       # gera tests/a_string.wav (corda Lá desafinada e depois afinada)
+python tests/smoke_test.py --mic      # testa o afinador com o microfone falso do Chromium
+```
+
+Antes de dizer que algo está pronto: rodar os testes, tirar screenshot em 390×844 (tamanho de celular) e olhar.
