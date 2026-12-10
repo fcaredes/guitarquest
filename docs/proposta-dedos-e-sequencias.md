@@ -1,0 +1,75 @@
+# Proposta: dedos e sequências de escala
+
+Tudo aqui vem das fontes citadas. Onde a ideia é minha e não da fonte, está escrito **sugestão**. Nada disso está no app ainda: o pai decide o que entra.
+
+## 1. Como indicar os dedos
+
+### O que as fontes dizem
+
+| Mão | Convenção | Fontes |
+| --- | --- | --- |
+| Esquerda (no braço) | **1** indicador, **2** médio, **3** anelar, **4** mínimo. O polegar, quando aparece, é **T** (raro, às vezes para baixo na corda 6). | [Dummies](https://www.dummies.com/article/academics-the-arts/music/instruments/guitar/guitar-specific-notation-fingering-indications-for-the-right-and-left-hands-149160/), [Wikipedia: Finger numbering](https://en.wikipedia.org/wiki/Finger_numbering), [Pickup Music](https://help.pickupmusic.com/en/articles/3837004-finger-numbering), [Berklee](https://online.berklee.edu/takenote/guitar-notation-basics/) |
+| Direita (dedilhado) | **p** polegar, **i** indicador, **m** médio, **a** anelar, nomes vindos do espanhol. O mínimo não tem letra padrão (c, x, e ou q). | [Fender: PIMA](https://fender.com/articles/play/what-is-pima), [Dummies](https://www.dummies.com/article/academics-the-arts/music/instruments/guitar/guitar-specific-notation-fingering-indications-for-the-right-and-left-hands-149160/) |
+| Palheta | ⊓ para baixo, V para cima. Já está no app. | (padrão de partitura e tablatura) |
+
+Em português, a mesma numeração aparece em material de violão: o indicador é o dedo 1 e o médio é o 2, e quem é canhoto mantém a numeração ([Cursa](https://cursa.app/pt/pagina/lendo-diagramas-de-acordes-no-violao-e-montando-os-primeiros-acordes-mi-menor-e-la-menor)).
+
+O app já segue isso: nas técnicas, o número dentro da bolinha é o dedo da mão esquerda, e `m`/`a` em azul são dedos da direita.
+
+### Qual dedo em cada nota das pentatônicas
+
+- **Padrão: um dedo por casa.** Numa janela de 4 casas, cada casa tem o seu dedo ([Guitar Tricks, fórum](https://www.guitartricks.com/forum/t/58172), [FaChords](https://www.fachords.com/guitar-scale-fingering/)).
+- **Exceção comum:** quando duas notas na mesma corda estão a 3 casas de distância, usa-se 1–4 mais embaixo no braço e **1–3 mais em cima**, onde as casas são menores ([Guitar Tricks, fórum](https://www.guitartricks.com/forum/t/58172)).
+- **Formas 2, 3 e 4:**
+  - Na forma 3, muitos tocam as casas de baixo com o dedo 1 e as de cima com o 3.
+  - A forma 4 cabe em 4 casas, então dá para usar um dedo por casa.
+  - A forma 2 aceita um dedo por casa ou só os dedos 1 e 3.
+
+  Fonte para as três: [Rock Guitar For Dummies](https://www.dummies.com/article/academics-the-arts/music/instruments/guitar/optional-fingerings-for-pentatonic-scales-on-the-guitar-143478).
+- **As fontes avisam que dedilhado não é lei:** há várias maneiras certas ([MusicRadar](https://musicradar.com/how-to/how-experimenting-with-your-fingering-can-improve-your-guitar-solos)).
+
+### Para o pai decidir
+
+1. **O que aparece dentro da bolinha da escala?**
+   - (a) A nota, como hoje.
+   - (b) O dedo.
+   - (c) Um botão "Notas / Dedos" na lição.
+
+   **Sugestão:** (c), começando em "Dedos" nas lições de escala.
+2. **Qual dedilhado usar nas formas?**
+   - "Um dedo por casa" em todas.
+   - Ou 1–3 nas formas mais altas no braço, como a forma 3.
+3. **Desenho de ajuda.** **Sugestão:** uma mão desenhada com os números 1–4 (e p-i-m-a para a direita), aberta por um botão "?" na legenda.
+
+   Não encontrei fonte de cor padrão para cada dedo, então eu usaria só números, sem cores.
+
+## 2. Sequências para subir e descer a escala
+
+**O que é uma sequência:** um grupo curto de notas, de 2 a 4, repetido a partir de cada nota da escala ([Guitar World](https://www.guitarworld.com/lessons/scale-sequences-15-hot-patterns-will-fire-your-solos)). Os números abaixo são a ordem das notas dentro do desenho (1 = primeira nota da forma).
+
+| Sequência | Como é | Fonte |
+| --- | --- | --- |
+| Reta (já existe) | Sobe todas as notas e desce todas | — |
+| **Grupos de 3** (a que você lembrou) | Subindo: 1-2-3, 2-3-4, 3-4-5… até o topo. Descendo: espelhado. Na pentatônica, com palhetada alternada, cada grupo começa numa direção diferente (⊓ depois V), porque o grupo tem número ímpar de notas. | [Guitar World](https://www.guitarworld.com/lessons/scale-sequences-15-hot-patterns-will-fire-your-solos), [GuitarLessons.com](https://guitarlessons.com/guitar-lessons/lead-guitar/pentatonic-scale-sequencing-3s/) |
+| **Grupos de 4** | 1-2-3-4, 2-3-4-5, 3-4-5-6… Descendo: 8-7-6-5, 7-6-5-4… | [Guitar World](https://www.guitarworld.com/lessons/scale-sequences-15-hot-patterns-will-fire-your-solos) |
+| **Terças** | "Sobe dois, volta um": 1-3, 2-4, 3-5, 4-6… | [Guitar World](https://www.guitarworld.com/lessons/scale-sequences-15-hot-patterns-will-fire-your-solos) |
+| Outras da mesma lista | 1-2-3-1 · 1-2-3-4-5 · 1-2-3-4-3 · 1-2-3-4-5-4-3 · 1-7-1-2-3-4 · terças "serrote" (1-3-4-2, 3-5-6-4) | [Guitar World](https://www.guitarworld.com/lessons/scale-sequences-15-hot-patterns-will-fire-your-solos) |
+
+O que as fontes dizem sobre o uso:
+- **Rock e blues:** grupos de 3 e de 4 são os mais comuns, e o de 5 é menos usado. Uma variação é dar uma pausa depois de cada grupo ([Guitar Techniques](https://www.pressreader.com/australia/guitar-techniques/20160831/283046938894632)).
+- **Na pentatônica:** grupos de 3 a 7 notas servem para "colocar a escala nos dedos" ([Hub Guitar](https://hubguitar.com/fretboard/pentatonic-scale-sequences-2)).
+- **Para soar mais musical:** sequências de terças e tríades ([Premier Guitar](https://www.premierguitar.com/lessons/make-your-sequences-more-musical?rebelltitem=10)).
+
+### Para o pai decidir
+
+1. **Quais sequências entram?** **Sugestão:** reta → grupos de 3 → grupos de 4 → terças, uma por vez, nessa ordem.
+2. **Onde entram?**
+   - Como passo novo nas lições de escala, depois da reta.
+   - Como opção no Praticar.
+   - Ou nos dois.
+
+## Como ficaria no app (depois da decisão)
+
+- **Player de escala:** passa a aceitar a ordem das notas (`seq`). Hoje ele só faz a reta: sobe tudo e desce tudo.
+- **Mesmo desenho da forma:** a sequência é só outra ordem das mesmas notas, então o braço continua igual e só muda a nota que acende.
+- **Dedos:** cada forma ganha os dedos por nota em `FORMS`, seguindo a regra escolhida acima.
