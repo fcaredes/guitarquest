@@ -29,10 +29,11 @@ button{font:inherit;cursor:pointer}
 <body>
 <style>
 .wrap{max-width:560px;margin:0 auto;padding:0 16px 110px}
-.top{background:var(--pri);color:#fff;padding:14px max(16px,calc(50% - 264px)) 16px}
+.top{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(12px,calc(50% - 268px))}
 .top h1{font-size:24px;font-weight:800}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:var(--pri2);border-radius:20px;padding:5px 12px 5px 8px;font-weight:700;font-size:15px;white-space:nowrap}
+.chips{display:flex;justify-content:space-between;gap:4px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:none;border-radius:20px;padding:6px 8px;font-weight:800;font-size:15px;white-space:nowrap;color:var(--ink);min-height:40px}
+.chip .mr{width:24px;height:24px}
 .chip svg{width:20px;height:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
 .card h2{font-size:22px;font-weight:800;margin-bottom:6px}
@@ -55,6 +56,11 @@ button{font:inherit;cursor:pointer}
 </style>
 <style>
 .path{display:flex;flex-direction:column;align-items:center;gap:30px;padding:66px 0 10px}
+.home .unit:not(.later .unit){position:sticky;top:64px;z-index:3}
+.cont{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom,0px));z-index:5;padding:10px 16px;background:linear-gradient(transparent,var(--bg) 30%)}
+.cont>div{max-width:560px;margin:0 auto}
+.hi{font-size:14px;font-weight:700;color:var(--muted);margin:0 0 2px}
+.later summary{list-style:none;cursor:pointer}.later summary::-webkit-details-marker{display:none}
 .unit{width:100%;border-radius:18px;padding:14px 16px;color:#fff;margin-top:22px;background:var(--c);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 62%,#000)}
 .unit h2{font-size:21px;font-weight:800}
 .unit p{margin:3px 0 0;font-size:14px;opacity:.92}
@@ -372,6 +378,7 @@ function streakHTML(go){const n=streak(),t=today(),best=bestStreak(),nx=MARCOS.f
  <div class="row"><button class="btn main full" data-act="close">Continuar</button></div></div>`}
 function showStreak(go){modal(streakHTML(go));if(!go)return;chime();if(MARCOS.includes(streak()))confetti();
  setTimeout(()=>{const e=$('stkn');if(e){e.textContent=streak();e.classList.add('pop')}},700)}
+function scrollCur(){const c=document.querySelector('.node.cur');if(c)c.scrollIntoView({block:'center'});else window.scrollTo(0,0)}
 function maybeStreak(){const t=today();if(S.sess[t]&&S.streakSeen!==t&&!UI.les){S.streakSeen=t;save();showStreak(true)}}
 const minsToday=()=>Math.floor((S.play[today()]||0)/60);
 const curB=()=>Math.min(S.block,4);
@@ -401,6 +408,7 @@ function chordSVG(name){const sh=CH[name];const X0=18,DX=15,Y0=26,DY=19;let g=`<
   else if(c==='0')g+=`<circle cx="${x}" cy="${Y0-13}" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`;
   else g+=`<circle cx="${x}" cy="${Y0+(+c-.5)*DY}" r="6.5" fill="var(--pri)"/>`});
  return `<svg viewBox="0 0 110 128" role="img" aria-label="Acorde ${esc(name)}">${g}</svg>`}
+function miniRing(p){const C=2*Math.PI*9;return `<svg class="mr" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="12" cy="12" r="9" fill="none" stroke="${p>=1?'var(--ok)':'var(--gold)'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,p))}" transform="rotate(-90 12 12)"/></svg>`}
 function ring(p,txt){const C=2*Math.PI*34;return `<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="${p>=1?'var(--ok)':'var(--gold)'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*Math.min(1,p)} ${C}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">${txt}</text></svg>`}
 const I={flame:'<path d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-9z" fill="#ffb020"/><path d="M12 13c1.5 1.5 2.5 2.5 2.5 4a2.5 2.5 0 0 1-5 0c0-1.5 1-2.5 2.5-4z" fill="#ffe08a"/>',
  bolt:'<path d="M13 2L5 13h6l-1 9 8-11h-6z" fill="#ffd84d"/>',gift:'<rect x="4" y="10" width="16" height="11" rx="2" fill="#ffd84d"/><rect x="3" y="7" width="18" height="4" rx="1.5" fill="#ffc928"/><path d="M12 7v14" stroke="#c81d2b" stroke-width="2.4"/><path d="M12 7C9 7 7 3.5 9.5 3.5S12 7 12 7s.5-3.5 2.5-3.5S15 7 12 7z" fill="none" stroke="#fff" stroke-width="1.6"/>',
@@ -806,17 +814,17 @@ function vSetup(){return `<div class="wrap"><div class="card" style="margin-top:
  <div id="serr" class="err"></div><div class="row"><button class="btn main" data-act="setup">Começar a trilha</button></div></div></div>`}
 function vHome(){const t=today(),wx=weekXP(),m=minsToday(),nx=nextNode();const OFF=[0,52,84,52,0,-52,-84,-52];let html='',idx=0;
  BLOCKS.forEach((B,i)=>{const n=i+1,lock=n>S.block;const ns=nodesOf(n);const cur=n===S.block?ns.findIndex(x=>!x.done):-1;
-  html+=`<div class="unit ${lock?'lock':''}" style="--c:${UCOL[i]}"><h2>Nível ${n} · ${B.t}</h2><p>${B.d}</p></div><div class="path">`;
+  html+=`<section><div class="unit ${lock?'lock':''}" style="--c:${UCOL[i]}"><h2>Nível ${n} · ${B.t}</h2><p>${B.d}</p></div><div class="path">`;
   ns.forEach((x,j)=>{const off=OFF[idx++%OFF.length];const st=lock?'lock':x.done?'done':j===cur?'cur':'';
    const ic=lock?I.lock:x.done&&x.ic!=='trophy'?I.check:I[x.ic];
    const masc=j===cur?`<span style="position:absolute;${off>0?'right':'left'}:calc(100% + 26px);top:0;color:var(--ink)">${mascot('idle',64)}</span>`:'';
    html+=`<div class="nw" style="--x:${off}px;--c:${UCOL[i]}">${j===cur?'<span class="go1">COMEÇAR</span>':''}${masc}<button class="node ${st}" data-act="node" data-arg="${esc(x.k)}" ${lock?'disabled':''} aria-label="${esc(x.lab)}"><svg viewBox="0 0 24 24">${ic}</svg></button><div class="nl">${esc(x.lab)}${x.sub||''}</div></div>`});
-  html+='</div>'});
+  html+='</div></section>'});
  const sub=m>=S.goal?'Meta batida! Tudo o que tocar agora é extra.':(S.play[t]||0)>=300?'Ofensiva garantida hoje. Bora bater a meta?':'5 minutos já garantem a ofensiva.';
- return `<header class="top"><h1>Oi${S.name?', '+esc(S.name):''}!</h1><div class="chips"><button class="chip" data-act="streak" aria-label="Ver ofensiva">${svgI('flame')}${streak()} dias</button><span class="chip">${svgI('bolt')}${xpTotal()} XP</span><span class="chip">${svgI('gift')}${wx>=100?'Prêmio liberado!':wx+'/100'}</span></div></header>
- <div class="wrap"><div class="card"><div class="daily">${ring(m/S.goal,m+'/'+S.goal)}<div><h2>${m>=S.goal?'Meta do dia batida':'Meta de hoje: '+S.goal+' min'}</h2><p class="muted" style="margin:2px 0 0">${sub}</p></div></div>
- ${nx?`<div class="row"><button class="btn main full" data-act="node" data-arg="${esc(nx.k)}">Continuar: ${esc(nx.lab)}</button></div>`:`<div class="row"><button class="btn main full" data-act="go" data-arg="prac">Trilha completa: praticar livre</button></div>`}</div>
- ${html}<div class="later">${ROAD.map((r,i)=>`<div class="unit"><h2>Nível ${i+5} · ${r[0]}</h2><p>Em breve: ${r[1]}</p></div>`).join('')}</div></div>`}
+ return `<header class="top"><div class="chips"><span class="chip" aria-label="Meta de hoje">${miniRing(m/S.goal)}${m}/${S.goal} min</span><button class="chip" data-act="streak" aria-label="Ver ofensiva">${svgI('flame')}${streak()} dias</button><span class="chip">${svgI('bolt')}${xpTotal()} XP</span><span class="chip">${svgI('gift')}${wx>=100?'Prêmio liberado!':wx+'/100'}</span></div></header>
+ <div class="wrap home" style="padding-bottom:190px"><div class="card"><div class="daily">${ring(m/S.goal,m+'/'+S.goal)}<div><p class="hi">Oi${S.name?', '+esc(S.name):''}!</p><h2>${m>=S.goal?'Meta do dia batida':'Meta de hoje: '+S.goal+' min'}</h2><p class="muted" style="margin:2px 0 0">${sub}</p></div></div>
+ </div><div class="cont"><div>${nx?`<button class="btn main full" data-act="node" data-arg="${esc(nx.k)}">Continuar: ${esc(nx.lab)}</button>`:`<button class="btn main full" data-act="go" data-arg="prac">Trilha completa: praticar livre</button>`}</div></div>
+ ${html}<details class="later"><summary class="unit"><h2>Mais ${ROAD.length} níveis pela frente</h2><p>Toque para ver o que vem depois</p></summary>${ROAD.map((r,i)=>`<div class="unit"><h2>Nível ${i+5} · ${r[0]}</h2><p>${r[1]}</p></div>`).join('')}</details></div>`}
 function vPrac(){const forms=unlocked('forms'),progs=unlockedProgs();
  if(!UI.pform||!forms.includes(UI.pform))UI.pform=forms[0];if(!UI.pprog||!progs.some(p=>pk(p)===pk(UI.pprog)))UI.pprog=progs[0];
  let sel='',opt='';
@@ -901,8 +909,8 @@ function askPin(title,ok){pinOk=ok;modal(`<div class="card"><h2>${title}</h2><la
 
 /* ---------- ações ---------- */
 const A={
- go:v=>{M.stop();tunStop();UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();window.scrollTo(0,0);if(v==='tuner')micStart();else maybeStreak()},
- home:()=>{M.stop();UI.les=null;UI.view='home';render();window.scrollTo(0,0);maybeStreak()},
+ go:v=>{M.stop();tunStop();UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();if(v==='home')scrollCur();else window.scrollTo(0,0);if(v==='tuner')micStart();else maybeStreak()},
+ home:()=>{M.stop();UI.les=null;UI.view='home';render();scrollCur();maybeStreak()},
  streak:()=>showStreak(false),
  node:k=>openNode(k),
  tnode:id=>openNode('t:'+id,'techs'),
@@ -954,7 +962,8 @@ const A={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(f)f(b.dataset.arg,b)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pinx')A.pinok()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&M.on)wake(true)});
-render();
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+render();if(UI.view==="home")scrollCur();
 /* app instalável (PWA): só registra fora do Claude, em HTTPS */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
