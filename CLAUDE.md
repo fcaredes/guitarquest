@@ -55,6 +55,16 @@ alt:{name:'Palhetada alternada', short:'Alternada', grp:0, lvl:1, win:[4,8], sub
 5. **Níveis 5 a 20** seguindo `docs/curriculo.md`, com os tipos de lição novos: arpejo (reusa o player de escala), ritmo (setas ↓↑ acendendo), ouvido (o app toca, ele responde), leitura e improviso. As técnicas desses níveis já existem em `TECHS`; é só colocar o `id` em `techs:[...]` do nível.
 6. **Opcional: sincronização com Firebase** (plano gratuito Spark) para os pais acompanharem e aprovarem a prova do próprio celular. Ver `docs/banco-de-dados.md`. O app deve continuar funcionando 100% sem internet e sem conta.
 
+### Fila pedida em 2026-12-09 (ainda não feita)
+
+O pai pediu as regras de dedos e de sequências **tiradas de métodos, apostilas e apps, com a fonte, e não inventadas**. Ele quer ver a proposta e decidir antes de qualquer implementação.
+
+- **Nome do exercício na contagem regressiva.** Durante o 4-3-2-1 do metrônomo, mostrar bem grande e animado o nome da escala ou técnica que vai treinar, para ajudar a memorizar.
+- **Dedos na escala e nas técnicas.** Pesquisar como métodos, apostilas e apps indicam a mão esquerda (números 1–4, indicador/médio/anelar/mínimo, polegar) e a direita (p-i-m-a). Trazer a regra com fonte para o pai aprovar. Depois: mostrar os dedos nas bolinhas e ter um desenho de ajuda da mão em algum lugar.
+- **Sequências para subir e descer escalas.** Pesquisar em materiais as sequências usadas para treinar e improvisar. A que o pai lembra é a de grupos de 3: desce 3 notas, recomeça da 2ª nota, desce mais 3, até o fim do desenho, e sobe do mesmo jeito. Levantar as outras (grupos de 4, terças etc.) com fonte, para ele escolher quais entram.
+
+Ainda pendente da revisão de UX: a tela Praticar (cards e tela cheia com opções num painel de filtro), a aba "Eu" no lugar de "Pais" e as animações ao voltar da lição para a trilha. Há 4 commits locais ainda **não publicados**: perguntar antes de dar `git push`.
+
 ## Testes
 
 ```bash
