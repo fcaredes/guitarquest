@@ -250,11 +250,17 @@ nav button.on{color:var(--pri)}
 .tinfo{color:var(--muted);font-weight:700;font-size:13px;margin-top:6px;min-height:20px;text-align:center}
 .tstat{font-size:22px;font-weight:800;margin-top:4px;min-height:30px;text-align:center;line-height:1.2}
 .tstat.ok{color:var(--ok)}.tstat.lo,.tstat.hi{color:var(--pri)}
-.hst{position:relative;height:232px;margin:14px auto 0;max-width:340px}
-.hst svg{position:absolute;left:50%;top:0;width:130px;height:232px;margin-left:-65px}
-.peg{position:absolute;width:58px;height:58px;margin-top:-29px;border-radius:50%;border:3px solid #d9cbb8;border-bottom-width:5px;background:#f3ead9;color:#3b2418;font-weight:800;font-size:22px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.peg small{font-size:10px;font-weight:700;color:#7a6650;margin-top:2px}
-.peg.l{right:calc(50% + 58px)}.peg.r{left:calc(50% + 58px)}
+.hst{position:relative;height:282px;margin:14px auto 0;max-width:340px}
+.hst svg{position:absolute;left:50%;top:0;width:92px;height:282px;margin-left:-20px}
+.peg{position:absolute;right:calc(50% + 24px);width:118px;height:40px;margin-top:-20px;border-radius:20px;border:3px solid #d9cbb8;border-bottom-width:5px;background:#f3ead9;color:#3b2418;font-weight:800;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;gap:8px}
+.peg small{font-size:12px;font-weight:700;color:#7a6650}
+.tunb{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin-top:10px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:700;text-align:left}
+.tunb small{display:block;font-size:13px;color:var(--muted);letter-spacing:.06em}
+.tunl{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:60vh;overflow-y:auto}
+.tunl button{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:800;text-align:left}
+.tunl button.on{border-color:var(--pri)}
+.tunl small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.tunl b{flex:none;max-width:42%;font-size:14px;letter-spacing:.04em;color:var(--muted);text-align:right;word-spacing:2px}
 .peg.sel{border-color:var(--pri);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 35%,transparent)}
 .peg.done{background:var(--ok);border-color:var(--ok);color:#fff}.peg.done small{color:#fff}
 .tgl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 6px;border-radius:24px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
@@ -351,7 +357,7 @@ const pk=p=>p.join('-');
 const $=id=>document.getElementById(id);
 
 /* ---------- estado ---------- */
-function blank(){return {v:2,name:'',pin:'',block:1,xp:[],sess:{},play:{},goal:20,goalHit:{},forms:{},progs:{},quiz:{},seen:{},tech:{},lv:{1:today()},quizDay:{},sndTip:0,streakSeen:'',fgView:1,prizes:{week:'Escolher o jantar de sexta',1:'Palhetas novas',2:'Uma música à escolha para aprender',3:'Um jogo de cordas novo',4:'Prêmio grande combinado com a família'},log:[],upd:0}}
+function blank(){return {v:2,name:'',pin:'',block:1,xp:[],sess:{},play:{},goal:20,goalHit:{},forms:{},progs:{},quiz:{},seen:{},tech:{},lv:{1:today()},quizDay:{},sndTip:0,streakSeen:'',fgView:1,tun:'pad',prizes:{week:'Escolher o jantar de sexta',1:'Palhetas novas',2:'Uma música à escolha para aprender',3:'Um jogo de cordas novo',4:'Prêmio grande combinado com a família'},log:[],upd:0}}
 let S=blank();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
 let docRef=null,remoteOk=false,pushT=null,chain=Promise.resolve();
@@ -903,23 +909,33 @@ function vPrac(){const forms=unlocked('forms'),progs=unlockedProgs();
  <div class="card"><h3>Quiz rápido</h3><p class="muted">10 perguntas sobre acordes, formas e graus.</p><div class="row"><button class="btn full" data-act="node" data-arg="q">Fazer quiz</button></div></div></div>
  <div class="dock"><div class="pre">${pre}</div><div><button class="sq" data-act="pbpm" data-arg="-5" aria-label="Mais lento">−</button><div class="bpmb"><output id="bpmv">${UI.pbpm}</output><span>batidas por minuto</span></div><button class="sq" data-act="pbpm" data-arg="5" aria-label="Mais rápido">+</button>
  <button class="playb" data-act="ptoggle" id="ptg" aria-label="${M.on?'Parar':'Tocar'}">${M.on?'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>'}</button></div></div>`}
-const STR=[['E','6','Mi grave',40],['A','5','Lá',45],['D','4','Ré',50],['G','3','Sol',55],['B','2','Si',59],['E','1','Mi agudo',64]];
-const PEGPOS=[[0,'l',158],[1,'l',104],[2,'l',50],[3,'r',50],[4,'r',104],[5,'r',158]];
+/* Afinações (corda 6 → corda 1, em MIDI). Fontes: Wikipedia (Drop D, Drop C), Fender, Yousician, MusicRadar. */
+const TUNS={pad:{n:'Padrão',m:[40,45,50,55,59,64]},dropd:{n:'Drop D',d:'Só a corda 6 desce para Ré',m:[38,45,50,55,59,64]},
+ eb:{n:'Meio tom abaixo',d:'Todas as cordas meio tom abaixo',m:[39,44,49,54,58,63],fl:1},dstd:{n:'Um tom abaixo',d:'Todas as cordas um tom abaixo',m:[38,43,48,53,57,62]},
+ dropc:{n:'Drop C',d:'Um tom abaixo, e a corda 6 desce para Dó',m:[36,43,48,53,57,62]},openg:{n:'Sol aberto',d:'As cordas soltas formam Sol maior',m:[38,43,50,55,59,62]},
+ opend:{n:'Ré aberto',d:'As cordas soltas formam Ré maior',m:[38,45,50,54,57,62]},dadgad:{n:'DADGAD',d:'Afinação aberta muito usada no violão folk',m:[38,45,50,55,57,62]}};
+const PTN=['Dó','Dó♯','Ré','Ré♯','Mi','Fá','Fá♯','Sol','Sol♯','Lá','Lá♯','Si'],PTF=['Dó','Ré♭','Ré','Mi♭','Mi','Fá','Sol♭','Sol','Lá♭','Lá','Si♭','Si'],LTF=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'],LTS=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+function mkStr(k){const T=TUNS[k]||TUNS.pad;return T.m.map((m,i)=>{const pc=m%12;return[(T.fl?LTF:LTS)[pc],String(6-i),(T.fl?PTF:PTN)[pc],m]})}
+let STR=mkStr(S.tun);
+const tunNotes=k=>mkStr(k).map(x=>x[0]).join(' ');
+const PY=i=>22+(5-i)*44; /* altura da tarraxa da corda i (0 = corda 6, perto do capotraste) */
 const RING=2*Math.PI*80;
 function vTuner(){const n=TU.tuned.filter(Boolean).length,sel=TU.sel>=0?TU.sel:TU.cur;
- const nut=i=>53+i*4.8,post=(side,y)=>[side==='l'?34:96,y];
- let hs='<path d="M30 8C14 10 8 24 10 44L18 176C20 196 36 214 46 226H84C94 214 110 196 112 176L120 44C122 24 116 10 100 8Z" fill="#5a3a28"/><path d="M30 8C14 10 8 24 10 44L18 176C20 196 36 214 46 226H84C94 214 110 196 112 176L120 44C122 24 116 10 100 8Z" fill="none" stroke="#3b2418" stroke-width="3"/><rect x="44" y="224" width="42" height="7" rx="2" fill="#efe6d2"/>';
- PEGPOS.forEach(([i,side,y])=>{const[x]=post(side,y),on=i===sel,dn=TU.tuned[i];
-  hs+=`<line x1="${side==='l'?0:130}" y1="${y}" x2="${x}" y2="${y}" stroke="#c9b9a1" stroke-width="6"/><line x1="${x}" y1="${y}" x2="${nut(i)}" y2="226" stroke="${dn?'var(--ok)':on?'var(--pri)':'#d9cbb8'}" stroke-width="${on?3:1.6+(5-i)*.25}"/><circle cx="${x}" cy="${y}" r="7" fill="#c9b9a1" stroke="#8d7a60" stroke-width="2"/>`});
+ const nut=i=>54+i*5,X=32,HP='M50 232V206C50 196 38 192 30 186C16 176 12 160 12 140V40C12 18 24 6 42 6C62 6 74 16 74 30C74 46 62 54 64 74L80 206V232Z';
+ let hs=`<g transform="scale(1 1.2155)"><path d="${HP}" fill="#2b2b2b"/><path d="${HP}" fill="none" stroke="#111" stroke-width="2.5" vector-effect="non-scaling-stroke"/></g><rect x="48" y="270" width="34" height="7" rx="2" fill="#efe6d2"/>`;
+ [0,1,2,3,4,5].forEach(i=>{const y=PY(i),on=i===sel,dn=TU.tuned[i];
+  hs+=`<line x1="0" y1="${y}" x2="${X}" y2="${y}" stroke="#c9c9c9" stroke-width="6"/><line x1="${X}" y1="${y}" x2="${nut(i)}" y2="272" stroke="${dn?'var(--ok)':on?'var(--pri)':'#d9d2c4'}" stroke-width="${on?3:1.4+(5-i)*.3}"/><circle cx="${X}" cy="${y}" r="7" fill="#d9d9d9" stroke="#8a8a8a" stroke-width="2"/>`});
  const msg=TU.on?'Toque uma corda':TU.err?'Microfone desligado':'Ligando o microfone…';
  return `<div class="wrap"><div class="ph"><h1 style="font-size:32px">Afinador</h1><button class="tgl ${TU.auto?'on':''}" data-act="tauto"><i></i>Automático</button></div>
+ <button class="tunb" data-act="tunsel"><span>Afinação: ${TUNS[S.tun].n}<small>${tunNotes(S.tun)}</small></span><span aria-hidden="true">▾</span></button>
+ ${S.tun!=='pad'?'<p class="muted" style="margin:6px 0 0;font-size:14px">As lições do app usam a afinação padrão.</p>':''}
  <div class="tcirc"><svg viewBox="0 0 176 176" aria-hidden="true"><circle cx="88" cy="88" r="80" fill="var(--card)" stroke="var(--line)" stroke-width="10"/><circle id="tring" cx="88" cy="88" r="80" fill="none" stroke="var(--ok)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${RING}" stroke-dashoffset="${RING}"/></svg>
  <div class="in"><div class="tnote" id="tnote">${sel>=0?STR[sel][0]:'–'}</div><div class="tname" id="tname">${sel>=0?STR[sel][2]+' · corda '+STR[sel][1]:'qualquer corda'}</div></div></div>
  <div class="ttrack" aria-hidden="true"><div class="z"></div><div class="c"></div><div class="tball" id="tball"></div></div>
  <div class="tlab"><span>◀ grave</span><span>agudo ▶</span></div>
  <div class="tstat" id="tstat">${msg}</div><div class="tinfo" id="tinfo"></div>
  ${TU.err?`<p class="muted" style="text-align:center;margin:6px 0 0">O app não conseguiu usar o microfone. Libere o microfone para este site nas configurações do navegador, ou toque numa tarraxa para ouvir a nota e afinar de ouvido.</p><div class="row"><button class="btn full" data-act="micon">Tentar de novo</button></div>`:''}
- <div class="hst"><svg viewBox="0 0 130 232" aria-hidden="true">${hs}</svg>${PEGPOS.map(([i,side,y])=>`<button class="peg ${side} ${TU.tuned[i]?'done':''} ${i===sel?'sel':''}" style="top:${y}px" data-act="tpeg" data-arg="${i}" aria-label="Corda ${STR[i][1]}, ${STR[i][2]}: ouvir a nota">${TU.tuned[i]?'✓':STR[i][0]}<small>corda ${STR[i][1]}</small></button>`).join('')}</div>
+ <div class="hst"><svg viewBox="0 0 92 282" aria-hidden="true">${hs}</svg>${[0,1,2,3,4,5].map(i=>`<button class="peg ${TU.tuned[i]?'done':''} ${i===sel?'sel':''}" style="top:${PY(i)}px" data-act="tpeg" data-arg="${i}" aria-label="Corda ${STR[i][1]}, ${STR[i][2]}: ouvir a nota">${TU.tuned[i]?'✓':STR[i][0]}<small>corda ${STR[i][1]}</small></button>`).join('')}</div>
  <p class="muted" id="tprog" style="text-align:center;font-weight:700;margin:12px 0 0">${tprogTxt()}</p>
  <p class="muted" style="text-align:center;margin:4px 0 0">Toque numa tarraxa para ouvir a nota certa. Afine sempre subindo até a nota.</p>
  ${n?'<div class="row"><button class="btn full" data-act="treset">Recomeçar</button></div>':''}</div>`}
@@ -999,6 +1015,8 @@ const A={
  tauto:()=>{TU.auto=!TU.auto;if(TU.auto)TU.sel=-1;else if(TU.sel<0)TU.sel=Math.max(0,TU.cur);render()},
  tpeg:i=>{i=Number(i);TU.sel=i;TU.cur=i;if(TU.on)TU.auto=false;tone(hz(STR[i][3]));render()},
  treset:()=>{TU.tuned=[0,0,0,0,0,0];render()},
+ tunsel:()=>modal(`<div class="card"><h2>Afinação</h2><div class="tunl">${Object.keys(TUNS).map(k=>`<button class="${S.tun===k?'on':''}" data-act="tunset" data-arg="${k}"><span>${TUNS[k].n}${TUNS[k].d?`<small>${TUNS[k].d}</small>`:''}</span><b>${tunNotes(k)}</b></button>`).join('')}</div><div class="row"><button class="btn full" data-act="close">Fechar</button></div></div>`),
+ tunset:k=>{S.tun=k;save();STR=mkStr(k);TU.tuned=[0,0,0,0,0,0];TU.sel=-1;TU.cur=-1;closeModal();render()},
  pset:v=>{UI.pbpm=0;A.pbpm(v)},
  istyle:v=>{M.stop();UI.istyle=v;UI.pbpm=STY[v].bpm;render()},
  iform:v=>{M.stop();UI.iform=v;render()},
