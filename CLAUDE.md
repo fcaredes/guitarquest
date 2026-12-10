@@ -2,7 +2,7 @@
 
 App de estudo de guitarra no estilo Duolingo, feito para um menino de 13 anos com dificuldade de concentração e pouca motivação. Os pais aprovam a passagem de nível com uma senha. Tudo em português do Brasil.
 
-Leia também: `docs/curriculo.md` (o que ensinar e em que ordem), `docs/ux.md` (regras de experiência) e `docs/banco-de-dados.md` (sincronização opcional).
+Leia também: `docs/curriculo.md` (o que ensinar e em que ordem), `docs/ux.md` (regras de experiência), `docs/banco-de-dados.md` (sincronização opcional) e `docs/design.md` (estilo de ilustração e cadeia de revisão de design).
 
 ## Regras que não mudam
 
@@ -51,7 +51,7 @@ alt:{name:'Palhetada alternada', short:'Alternada', grp:0, lvl:1, win:[4,8], sub
 1. **Publicar como app instalável** no GitHub Pages (repositório público, pasta raiz, arquivo `.nojekyll` já incluído). Conferir que instala no Android (Chrome) e no iPhone (Safari → Adicionar à Tela de Início) e que abre sem internet.
 2. **Escutar a guitarra nas lições de escala** (o maior ganho). Botão "Ouvir minha guitarra" na lição. A cada passo do player, comparar a nota detectada pelo `yin()` com a nota esperada (mesma nota, ±50 cents, dentro de uma janela em volta da batida). A bolinha da vez fica verde ao acertar. No fim, mostrar "% de notas certas" e passar sozinho se ≥ 90%. Manter o "Saiu limpo?" como alternativa quando não houver microfone.
 3. **Escutar acordes** nas trocas (cromagrama simples: energia por classe de nota e comparação com as notas do acorde).
-4. **Aquecimento e pausa** (saúde): 2 min de aquecimento antes da primeira lição do dia; aviso de pausa a cada 25 min tocando.
+4. **Aquecimento** (saúde): já entra no Treino do dia. O pai decidiu em 2026-12-10: **sem aviso de pausa**.
 5. **Níveis 5 a 20** seguindo `docs/curriculo.md`, com os tipos de lição novos: arpejo (reusa o player de escala), ritmo (setas ↓↑ acendendo), ouvido (o app toca, ele responde), leitura e improviso. As técnicas desses níveis já existem em `TECHS`; é só colocar o `id` em `techs:[...]` do nível.
 6. **Opcional: sincronização com Firebase** (plano gratuito Spark) para os pais acompanharem e aprovarem a prova do próprio celular. Ver `docs/banco-de-dados.md`. O app deve continuar funcionando 100% sem internet e sem conta.
 
@@ -64,7 +64,7 @@ O pai pediu as regras de dedos e de sequências **tiradas de métodos, apostilas
 - **Dedos na escala e nas técnicas.** Pesquisar como métodos, apostilas e apps indicam a mão esquerda (números 1–4, indicador/médio/anelar/mínimo, polegar) e a direita (p-i-m-a). Trazer a regra com fonte para o pai aprovar. Depois: mostrar os dedos nas bolinhas e ter um desenho de ajuda da mão em algum lugar.
 - **Sequências para subir e descer escalas.** Pesquisar em materiais as sequências usadas para treinar e improvisar. A que o pai lembra é a de grupos de 3: desce 3 notas, recomeça da 2ª nota, desce mais 3, até o fim do desenho, e sobe do mesmo jeito. Levantar as outras (grupos de 4, terças etc.) com fonte, para ele escolher quais entram.
 
-Feito em 2026-12-10: Treino do dia na trilha (sessão guiada diária com aquecimento, escala com sequência, acordes, técnica e improviso), Praticar reformado (cards → tela cheia, opções num painel de baixo), afinador com cabeça de guitarra 6 em linha e afinações alternativas. Ainda pendente: aba "Eu" no lugar de "Pais", animação ao voltar da lição para a trilha, aviso de pausa a cada 25 min.
+Feito em 2026-12-10: Treino do dia na trilha (sessão guiada diária com aquecimento, escala com sequência, acordes, técnica e improviso), Praticar reformado (cards → tela cheia, opções num painel de baixo), afinador com cabeça de guitarra 6 em linha e afinações alternativas. Também feito: animação ao voltar da lição para a trilha, desenhos novos da mão e da cabeça da guitarra, nomes das cordas (e B G D A E) no braço. Ainda pendente: aba "Eu" no lugar de "Pais".
 
 ## Testes
 
@@ -76,3 +76,5 @@ python tests/smoke_test.py --mic      # testa o afinador com o microfone falso d
 ```
 
 Antes de dizer que algo está pronto: rodar os testes, tirar screenshot em 390×844 (tamanho de celular) e olhar.
+
+**Toda entrega visual passa pela cadeia de design** de `docs/design.md`: screenshots de cada estado → lista de verificação → agente `design-reviewer` → corrigir o que for "bloqueia"/"importante" → só então publicar. O nível de referência é o mascote; desenho amador não vai para o celular do aluno.
