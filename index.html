@@ -59,7 +59,14 @@ button{font:inherit;cursor:pointer}
 .home .unit:not(.later .unit){position:sticky;top:64px;z-index:3}
 .cont{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom,0px));z-index:5;padding:10px 16px;background:linear-gradient(transparent,var(--bg) 30%)}
 .cont>div{max-width:560px;margin:0 auto}
-.hi{font-size:14px;font-weight:700;color:var(--muted);margin:0 0 2px}
+.daily2{display:flex;align-items:center;gap:10px;margin-top:14px}
+.daily2 .dm{flex:none;width:62px;align-self:flex-end}
+.daily2 .ring{flex:none;width:72px;height:72px}
+.bub{position:relative;flex:1;min-width:0;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:10px 12px;box-shadow:0 3px 0 var(--line)}
+.bub::before,.bub::after{content:'';position:absolute;left:-11px;bottom:16px;border:10px solid transparent;border-right-color:var(--line);border-left:0}
+.bub::after{left:-7px;border-right-color:var(--bg)}
+.bub b{display:block;font-size:21px;line-height:1.1;overflow-wrap:anywhere}
+.bub span{display:block;font-size:13.5px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.25}
 .later summary{list-style:none;cursor:pointer}.later summary::-webkit-details-marker{display:none}
 .unit{width:100%;border-radius:18px;padding:14px 16px;color:#fff;margin-top:22px;background:var(--c);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 62%,#000)}
 .unit h2{font-size:21px;font-weight:800}
@@ -1008,9 +1015,10 @@ function vHome(){const t=today(),wx=weekXP(),m=minsToday(),nx=nextNode();const O
    const masc=j===cur?`<span class="masc${arr?' arrive':''}" style="position:absolute;${off>0?'right':'left'}:calc(100% + 26px);top:0;color:var(--ink)">${mascot('idle',64)}</span>`:'';
    html+=`<div class="nw${pop?' pop':''}${arr?' arr':''}" style="--x:${off}px;--c:${UCOL[i]}">${pop?'<i class="burst"></i>':''}${j===cur?'<span class="go1">COMEÇAR</span>':''}${masc}<button class="node ${st}" data-act="node" data-arg="${esc(x.k)}" ${lock?'disabled':''} aria-label="${esc(x.lab)}"><svg viewBox="0 0 24 24">${ic}</svg></button><div class="nl">${esc(x.lab)}${x.sub||''}</div></div>`});
   html+='</div></section>'});
- const sub=m>=S.goal?'Meta batida! Tudo o que tocar agora é extra.':(S.play[t]||0)>=300?'Ofensiva garantida hoje. Bora bater a meta?':'5 minutos já garantem a ofensiva.';
- return `<header class="top"><div class="chips"><span class="chip" aria-label="Meta de hoje">${miniRing(m/S.goal)}${m}/${S.goal} min</span><button class="chip" data-act="streak" aria-label="Ver ofensiva">${svgI('flame')}${streak()} dias</button><span class="chip">${svgI('bolt')}${xpTotal()} XP</span><span class="chip">${svgI('gift')}${wx>=100?'Prêmio liberado!':wx+'/100'}</span></div></header>
- <div class="wrap home" style="padding-bottom:190px"><div class="card"><div class="daily">${ring(m/S.goal,m+'/'+S.goal)}<div><p class="hi">Oi${S.name?', '+esc(S.name):''}!</p><h2>${m>=S.goal?'Meta do dia batida':'Meta de hoje: '+S.goal+' min'}</h2><p class="muted" style="margin:2px 0 0">${sub}</p></div></div>
+ const sub=m>=S.goal?'Meta batida! Tudo o que tocar agora é extra.':(S.play[t]||0)>=300?`Ofensiva garantida. Faltam ${S.goal-m} min para a meta.`:`Meta de hoje: ${S.goal} min. Com 5 já garante a ofensiva.`;
+ const nm=S.name?esc(S.name):'',greet=()=>m>=S.goal?`Mandou bem${nm?', '+nm:''}!`:(S.play[t]||0)>=300?`Boa${nm?', '+nm:''}!`:`Bora tocar${nm?', '+nm:''}?`;
+ return `<header class="top"><div class="chips"><span class="chip" aria-label="Meta de hoje">${miniRing(m/S.goal)}${m}/${S.goal} min</span><button class="chip" data-act="streak" aria-label="Ver ofensiva">${svgI('flame')}${streak()} ${streak()===1?'dia':'dias'}</button><span class="chip">${svgI('bolt')}${xpTotal()} XP</span><span class="chip">${svgI('gift')}${wx>=100?'Prêmio liberado!':wx+'/100'}</span></div></header>
+ <div class="wrap home" style="padding-bottom:190px"><div><div class="daily2"><div class="dm">${mascot(m>=S.goal?'cheer':'hop',62)}</div><div class="bub"><b>${greet()}</b><span>${sub}</span></div>${ring(m/S.goal,m>=S.goal?'✓':m+'/'+S.goal)}</div>
  </div><div class="cont"><div>${nx?`<button class="btn main full" data-act="node" data-arg="${esc(nx.k)}">Continuar: ${esc(nx.lab)}</button>`:`<button class="btn main full" data-act="go" data-arg="prac">Trilha completa: praticar livre</button>`}</div></div>
  ${html}<details class="later"><summary class="unit"><h2>Mais ${ROAD.length} níveis pela frente</h2><p>Toque para ver o que vem depois</p></summary>${ROAD.map((r,i)=>`<div class="unit"><h2>Nível ${i+5} · ${r[0]}</h2><p>${r[1]}</p></div>`).join('')}</details></div>`}
 function impHTML(st,f){const P0=STY[st].prog;return `<div class="pl"><div class="ci" id="ci"></div><div class="cg"><div class="curc"><span class="muted" style="margin:0">agora</span><div class="cn" id="icn">${esc(P0[0])}</div></div><div class="nxc"><span class="muted" style="margin:0">depois</span><b id="inx">${esc(P0[1])}</b><span class="nt" id="ibar" style="white-space:normal;font-size:13px">Compasso 1 de ${P0.length}</span></div></div>
