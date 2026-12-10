@@ -191,7 +191,7 @@ nav button.on{color:var(--pri)}
 .cg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
 .curc{background:var(--card);border-radius:18px;padding:12px;text-align:center}
 .cn{font-size:clamp(68px,22vw,104px);font-weight:800;line-height:1;color:var(--pri)}
-.curc svg{width:min(100%,180px);height:auto}
+.curc svg{width:min(100%,220px);height:auto}
 .nxc{border:3px solid var(--line);border-radius:18px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:background .1s,border-color .1s}
 .nxc b{font-size:36px;line-height:1}
 .nxc svg{width:78px;height:auto}
@@ -463,7 +463,7 @@ m3:{name:'Dó maior forma 3',s:[[10,12,13],[10,12,14],[10,12,14],[9,10,12],[10,1
 m4:{name:'Dó maior forma 4',s:[[12,13,15],[12,14,15],[12,14,15],[12,14],[12,13,15],[12,13,15]],root:0,nw:[11,5]},
 m5:{name:'Dó maior forma 5',s:[[1,3,5],[2,3,5],[2,3,5],[2,4,5],[3,5,6],[1,3,5]],root:0,nw:[11,5]},
 /* Nível 5 em diante. arp: arpejo/tríade (sem sequências). noimp: não aparece no improviso. fam: família no improviso
-   (padrão = 1ª letra do id). ord: ordem explícita das notas. lead: frase da lição. _fg: dedos (corda 6 = índice 0). */
+   (padrão = 1ª letra do id). ord: ordem explícita das notas. lead: frase da lição. _fg: dedos (corda 6 = índice 0). pos: desenhos separados (tríades), sem traço de escorregar entre eles. */
 pd:{name:'Penta de ponta a ponta',s:[[3,5],[3,5,7],[5,7],[5,7,9],[8,10],[8,10,12]],root:9,
  _fg:{'0_3':1,'0_5':3,'1_3':1,'1_5':3,'1_7':3,'2_5':1,'2_7':3,'3_5':1,'3_7':3,'3_9':3,'4_8':1,'4_10':3,'5_8':1,'5_10':3,'5_12':3},
  lead:'A pentatônica atravessando o braço só com os dedos 1 e 3. Subindo, deslize com o 3 até a última nota da corda; descendo, deslize com o 1.'},
@@ -474,10 +474,10 @@ aC:{name:'Arpejo de Dó maior',s:[[],[3,7],[5],[5],[5],[3,8]],root:0,arp:1,noimp
  lead:'Arpejo é o acorde tocado uma nota de cada vez: Dó, Mi e Sol, em duas oitavas. As três notas da casa 5 são com o dedo 2, rolando de uma corda para a outra.'},
 aAm:{name:'Arpejo de Lá menor',s:[[5,8],[7],[7],[5],[5],[5,8]],root:9,arp:1,noimp:1,
  lead:'Só Lá, Dó e Mi, as notas do acorde de Lá menor, dentro da forma 1 da pentatônica.'},
-tC:{name:'Tríades de Dó',nofg:1,s:[[],[],[],[5,9,12],[5,8,13],[3,8,12]],root:0,arp:1,noimp:1,
- ord:[[3,5],[4,5],[5,3],[3,9],[4,8],[5,8],[3,12],[4,13],[5,12]],_fg:{'3_5':3,'4_5':4,'5_3':1,'3_9':2,'4_8':1,'5_8':1,'3_12':1,'4_13':2,'5_12':1},
+tC:{name:'Tríades de Dó',pos:1,s:[[],[],[],[5,9,12],[5,8,13],[3,8,12]],root:0,arp:1,noimp:1,
+ ord:[[3,5],[4,5],[5,3],[3,9],[4,8],[5,8],[3,12],[4,13],[5,12]],_fg:{'3_5':3,'4_5':4,'5_3':1,'3_9':2,'4_8':1,'5_8':1,'3_12':1,'4_13':3,'5_12':2},
  lead:'Dó em 3 lugares do braço (as inversões). Toque cada desenho e escute.'},
-tAm:{name:'Tríades de Lá menor',nofg:1,s:[[],[],[],[5,9,14],[5,10,13],[5,8,12]],root:9,arp:1,noimp:1,
+tAm:{name:'Tríades de Lá menor',pos:1,s:[[],[],[],[5,9,14],[5,10,13],[5,8,12]],root:9,arp:1,noimp:1,
  ord:[[3,5],[4,5],[5,5],[3,9],[4,10],[5,8],[3,14],[4,13],[5,12]],_fg:{'3_5':1,'4_5':1,'5_5':1,'3_9':2,'4_10':3,'5_8':1,'3_14':3,'4_13':2,'5_12':1},
  lead:'Lá menor nas cordas 3, 2 e 1, em três lugares do braço. Escute: o som do acorde é o mesmo, só muda a altura.'},
 b1:{name:'Escala blues forma 1',s:[[5,8],[5,6,7],[5,7],[5,7,8],[5,8],[5,8]],root:9,nw:[3],fam:'p',fl:1,
@@ -504,7 +504,7 @@ const bid=id=>String(id).split('@')[0];
 const TRok=f=>{const F=FORMS[bid(f)];return !!F&&bid(f)!=='pg'};
 /* nomes dos 12 tons, com a grafia das armaduras usuais (mesma escolha de sustenido/bemol de TFL nos acordes) */
 const KMAJ=['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],KMIN=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','B♭','B'];
-const ptOf=L=>({C:'Dó',D:'Ré',E:'Mi',F:'Fá',G:'Sol',A:'Lá',B:'Si'})[L[0]]+L.slice(1);
+const ptOf=L=>({C:'Dó',D:'Ré',E:'Mi',F:'Fá',G:'Sol',A:'Lá',B:'Si'})[L[0]]+(L[1]==='♭'?' bemol':L[1]==='♯'?' sustenido':'');
 const ALL12=[0,1,2,3,4,5,6,7,8,9,10,11];
 const tomRep=(x,t)=>x.replace(/Lá menor|de Lá|em Lá|Dó maior|de Dó|em Dó/g,m=>{const mi=ptOf(KMIN[t]),ma=ptOf(KMAJ[(t+3)%12]);return({'Lá menor':mi+' menor','de Lá':'de '+mi,'em Lá':'em '+mi,'Dó maior':ma+' maior','de Dó':'de '+ma,'em Dó':'em '+ma})[m]});
 function FM(id){if(!String(id).includes('@'))return FORMS[id];if(FMC[id])return FMC[id];const [b,ts]=id.split('@'),F=FORMS[b],t=+ts,tr=(t-9+12)%12,lo=Math.min(...F.s.flat());
@@ -628,7 +628,9 @@ const curB=()=>Math.min(S.block,BLOCKS.length);
 const unlocked=key=>{const out=[];BLOCKS.slice(0,curB()).forEach(b=>b[key].forEach(x=>{if(!out.includes(x))out.push(x)}));return out};
 const unlockedProgs=()=>{const out=[];BLOCKS.slice(0,curB()).forEach(B=>B.progs.forEach(p=>{if(!out.some(q=>pk(q)===pk(p)))out.push(p)}));return out};
 const daysIn=b=>{const s=S.lv[b]||today();return Object.keys(S.sess).filter(k=>k>=s).length};
-const progLabel=p=>p.length===12?'Blues de 12 compassos em '+chName(p[0].replace('7','')):p.length>4?'Os 7 acordes de '+chName(p[0]):p.join(' ');
+/* nome do acorde para mostrar: F#m → F♯m, Bb → B♭ (os dados continuam com # e b) */
+const cdn=c=>String(c).replace(/^([A-G])#/,'$1♯').replace(/^([A-G])b/,'$1♭');
+const progLabel=p=>p.length===12?'Blues de 12 compassos em '+chName(p[0].replace('7','')):p.length>4?'Os 7 acordes de '+chName(p[0]):p.map(cdn).join(' ');
 function reqs(b){const B=BLOCKS[b-1];const n=daysIn(b);const r=[{t:'Dias de treino neste nível: '+Math.min(n,10)+' de 10',ok:n>=10}];
  B.forms.forEach(f=>r.push({t:FM(f).name,ok:(S.forms[f]||0)>=TARGET,k:'f:'+f}));
  B.progs.forEach(p=>r.push({t:progLabel(p),ok:(S.progs[pk(p)]||0)>=2,k:'p:'+pk(p)}));
@@ -658,7 +660,7 @@ function fretSVG(f,showFg){const fg=showFg?fingersOf(f):null;const all=f.s.flat(
  for(let k=0;k<=n;k++){const x=L+k*fw;g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${T+G*5}" stroke="var(--muted)" stroke-width="${a+k===0?5:1.5}"/>`;
   if(k<n)g+=`<text x="${x+fw/2}" y="${T+G*5+30}" font-size="13" font-weight="700" text-anchor="middle" fill="var(--muted)">${a+k+1}</text>`}
  if(fg){const X=fr=>L+(fr-a-.5)*fw,Y=si=>T+(5-si)*G;
-  f.s.forEach((frs,si)=>{for(let k=1;k<frs.length;k++)if(fg[si+'_'+frs[k]]&&fg[si+'_'+frs[k]]===fg[si+'_'+frs[k-1]])g+=`<line x1="${X(frs[k-1])}" x2="${X(frs[k])}" y1="${Y(si)}" y2="${Y(si)}" stroke="var(--ink)" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>`});
+  if(!f.pos)f.s.forEach((frs,si)=>{for(let k=1;k<frs.length;k++)if(fg[si+'_'+frs[k]]&&fg[si+'_'+frs[k]]===fg[si+'_'+frs[k-1]])g+=`<line x1="${X(frs[k-1])}" x2="${X(frs[k])}" y1="${Y(si)}" y2="${Y(si)}" stroke="var(--ink)" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>`});
   const fr0=f.arp?[...new Set(f.s.flat())]:[];fr0.forEach(fr=>{let run=[];for(let si=0;si<=6;si++){const ok=si<6&&f.s[si].includes(fr)&&fg[si+'_'+fr];
    if(ok&&run.length&&fg[si+'_'+fr]!==fg[run[0]+'_'+fr]){if(run.length>1)g+=`<rect x="${X(fr)-16}" y="${Y(run[run.length-1])-16}" width="32" height="${Y(run[0])-Y(run[run.length-1])+32}" rx="16" fill="var(--ink)" opacity=".85"/>`;run=[]}
    if(ok)run.push(si);else{if(run.length>1)g+=`<rect x="${X(fr)-16}" y="${Y(run[run.length-1])-16}" width="32" height="${Y(run[0])-Y(run[run.length-1])+32}" rx="16" fill="var(--ink)" opacity=".85"/>`;run=[]}}})}
@@ -701,7 +703,7 @@ function chordSVG(name){const C=chordShape(name);if(!C)return '';const sh=C.sh,b
   else if(!(C.bar&&+c===bm))g+=`<circle cx="${x}" cy="${Y0+(+c-.5)*DY}" r="6.5" fill="var(--pri)"/>`});
  if(C.bar){const xs=[...sh].map((c,i)=>+c===bm?i:-1).filter(i=>i>=0),x1=X0+xs[0]*DX,x2=X0+xs[xs.length-1]*DX;
   g+=`<rect x="${x1-6.5}" y="${Y0+(bm-.5)*DY-6.5}" width="${x2-x1+13}" height="13" rx="6.5" fill="var(--pri)"/>`}
- return `<svg viewBox="${C.base>1?'-14 0 124 128':'0 0 110 128'}" role="img" aria-label="Acorde ${esc(name)}">${g}</svg>`}
+ return `<svg viewBox="${C.base>1?'-14 0 124 128':'-7 0 124 128'}" role="img" aria-label="Acorde ${esc(name)}">${g}</svg>`}
 function miniRing(p){const C=2*Math.PI*9;return `<svg class="mr" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="12" cy="12" r="9" fill="none" stroke="${p>=1?'var(--ok)':'var(--gold)'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,p))}" transform="rotate(-90 12 12)"/></svg>`}
 function ring(p,txt){const C=2*Math.PI*34;return `<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="${p>=1?'var(--ok)':'var(--gold)'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*Math.min(1,p)} ${C}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">${txt}</text></svg>`}
 const I={user:'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c.8-4 3.9-6.2 7.5-6.2s6.7 2.2 7.5 6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4a1.5 1.5 0 0 1 3 0v7M14 10.5V5.5a1.5 1.5 0 0 1 3 0V12M17 11V8.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1.2a6 6 0 0 1-4.6-2.2L3.6 15.6a1.6 1.6 0 0 1 2.4-2.1L8 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',flame:'<path d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-9z" fill="#ffb020"/><path d="M12 13c1.5 1.5 2.5 2.5 2.5 4a2.5 2.5 0 0 1-5 0c0-1.5 1-2.5 2.5-4z" fill="#ffe08a"/>',
@@ -963,7 +965,9 @@ function handHTML(){return `<div class="card" style="text-align:center"><h2>Dedo
  <ul class="fgl">${[1,2,3,4].map(n=>`<li><b>${n}</b>${FGN[n]}</li>`).join('')}</ul>
  <p class="muted" style="margin:12px 0 0">O número na bolinha diz qual dedo aperta aquela casa. O polegar fica sem número.</p>
  <div class="row"><button class="btn main full" data-act="close">Entendi</button></div></div>`}
-const FGL='Número = dedo da mão esquerda. ';const fgLeg=f=>'Número = dedo da mão esquerda'+(f.arp?' (barra = o mesmo dedo rolando de uma corda para a outra)':f.s.some((x,si)=>x.length>2)&&f._fg?' (traço = escorregue o dedo)':'')+'. ';
+/* tríade com pestana na tela: o mesmo dedo na mesma casa em cordas vizinhas */
+const posBar=f=>{const g=fingersOf(f);return !!g&&f.s.some((a,si)=>si<5&&a.some(fr=>g[si+'_'+fr]&&f.s[si+1].includes(fr)&&g[(si+1)+'_'+fr]===g[si+'_'+fr]))};
+const FGL='Número = dedo da mão esquerda. ';const fgLeg=f=>'Número = dedo da mão esquerda'+(f.pos?(posBar(f)?' (pestana = o dedo 1 deitado, apertando as cordas juntas)':''):f.arp?' (barra = o mesmo dedo rolando de uma corda para a outra)':f.s.some((x,si)=>x.length>2)&&f._fg?' (traço = escorregue o dedo)':'')+'. ';
 function roTxt(n,pre){if(!n)return '';const[si,fr]=n,pc=(OPEN[si]+fr)%12,F0=P&&P.form?FM(P.form):null;return `<b class="${F0&&F0.root!==pc?'nr':''}">${NOTES[pc]}</b><small>${pre?pre+'<br>':''}corda ${6-si} · ${fr?'casa '+fr:'solta'}</small>`}
 function fgOn(f){return !!(S.fgView&&fingersOf(f))}
 function fgBar(f){return fingersOf(f)?`<div class="fgt"><div class="fgs" role="group" aria-label="Mostrar nas bolinhas"><button class="${S.fgView?'':'on'}" data-act="fgv" data-arg="0" aria-label="Notas" title="Notas"><i>A</i></button><button class="${S.fgView?'on':''}" data-act="fgv" data-arg="1" aria-label="Dedos" title="Dedos"><svg viewBox="0 0 24 24">${I.hand}</svg></button></div><button class="help" data-act="hand" aria-label="Quais são os dedos?">?</button></div>`:''}
@@ -972,9 +976,9 @@ function playerHTML(){if(P.kind==='scale'){const f=FM(P.form);
   <div class="fb" id="fb">${fretSVG(f,fgOn(f))}</div><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
   <p class="muted" id="fgleg">${fgOn(f)?fgLeg(f):''}Laranja = ${PTN[f.root]} (${NOTES[f.root]}), a tônica.${f.nw?' Azul claro = '+(f.nw.includes(3)?'Mi♭, a "blue note": toque e siga para a vizinha.':f.nw.map(x=>PTN[x]).join(' e ')+', as notas que a pentatônica não tem.'):''} e = corda 1 (Mi agudo), em cima.</p></div>`}
  if(P.kind==='chord'){const p=P.prog;
-  return `<div class="pl"><div class="ci" id="ci"></div><div class="cg"><div class="curc"><div class="cn" id="cn">${esc(p[0])}</div><div id="cd">${chordSVG(p[0])}</div>${altBtn(p[0],'cab')}</div>
-  <div class="nxc" id="nxc"><span class="muted" style="margin:0">próximo</span><b id="nn">${esc(p[1%p.length])}</b><div id="nd">${chordSVG(p[1%p.length])}</div><span class="nt" id="nt">troca em ${P.beats}</span></div></div>
-  <div class="beats" id="beats">${'<i></i>'.repeat(P.beats)}</div><div class="seq" id="pseq">${p.map((c,i)=>`<span class="${i?'':'on'}">${esc(c)}</span>`).join('')}</div>
+  return `<div class="pl"><div class="ci" id="ci"></div><div class="cg"><div class="curc"><div class="cn" id="cn">${esc(cdn(p[0]))}</div><div id="cd">${chordSVG(p[0])}</div>${altBtn(p[0],'cab')}</div>
+  <div class="nxc" id="nxc"><span class="muted" style="margin:0">próximo</span><b id="nn">${esc(cdn(p[1%p.length]))}</b><div id="nd">${chordSVG(p[1%p.length])}</div><span class="nt" id="nt">troca em ${P.beats}</span></div></div>
+  <div class="beats" id="beats">${'<i></i>'.repeat(P.beats)}</div><div class="seq" id="pseq">${p.map((c,i)=>`<span class="${i?'':'on'}">${esc(cdn(c))}</span>`).join('')}</div>
   <p class="ro2" id="ro2" style="text-align:center;margin:8px 0 0">${P.laps===Infinity?'':'Volta 1 de '+P.laps}</p></div>`}
  return `<div class="pl"><div class="ci" id="ci"></div><div class="beats" id="beats" style="margin-top:30px"><i></i><i></i><i></i><i></i></div></div>`}
 function playerStart(){const CI=4*P.sub;
@@ -985,7 +989,7 @@ function exName(){if(UI.les&&!UI.les.done){const st=UI.les.steps[UI.les.i];if(st
  if(UI.view==='prac'&&UI.prac==='imp')return SY(K(UI.istyle,'s')).n;
  if(P.kind==='scale'&&P.form)return FM(P.form).name+(P.st&&P.st!=='reta'?' · '+SEQS[P.st].n:'');if(P.kind==='chord'&&P.prog)return progLabel(P.prog);return ''}
 function ciShow(ci,k){if(!ci)return;const first=!ci.classList.contains('on')||!ci.querySelector('.cnm');
- if(first){const nm=exName();ci.innerHTML=(nm?`<span class="cnm">Agora você vai tocar<b>${esc(nm).split(' · ').join('<br>')}</b></span>`:'')+'<span class="cnum"></span>';ci.classList.add('on')}
+ if(first){const nm=exName(),st=UI.les&&!UI.les.done&&UI.les.steps[UI.les.i],demo=st&&(st.t==='see'||st.t==='tdemo'||(st.t==='imp'&&st.demo));ci.innerHTML=(nm?`<span class="cnm">${demo?'Agora olhe e escute':'Agora você vai tocar'}<b>${esc(nm).split(' · ').join('<br>')}</b></span>`:'')+'<span class="cnum"></span>';ci.classList.add('on')}
  const n=ci.querySelector('.cnum');if(n.textContent!==String(k)){const c=n.cloneNode();c.textContent=k;n.replaceWith(c)}}
 function playerStop(){techStop();M.stop();UI.ig=null;document.querySelectorAll('.les.going,.fb.gapp,.fb.gyou').forEach(x=>x.classList.remove('going','gapp','gyou'));const fb=$('fb');if(fb)fb.classList.remove('run');const ci=$('ci');if(ci)ci.classList.remove('on')}
 function lights(n,cls){document.querySelectorAll('#beats i').forEach((x,i)=>x.classList.toggle('on',cls(i)))}
@@ -1001,7 +1005,7 @@ function playerStep(s){const CI=P.kind==='click'?0:4*P.sub,ci=$('ci');
   lights(4,i=>i===Math.floor(j/P.sub)%4);return}
  const p=P.prog,B=P.beats,L=p.length;if(j>=L*B*P.laps){playerStop();P.onEnd&&P.onEnd();return}
  const c=Math.floor(j/B)%L,w=j%B,nx=p[(c+1)%L];
- if(P.last!==c){P.last=c;$('cn').textContent=p[c];$('cd').innerHTML=chordSVG(p[c]);const ab=$('cab');if(ab)ab.outerHTML=altBtn(p[c],'cab');$('nn').textContent=nx;$('nd').innerHTML=chordSVG(nx);
+ if(P.last!==c){P.last=c;$('cn').textContent=cdn(p[c]);$('cd').innerHTML=chordSVG(p[c]);const ab=$('cab');if(ab)ab.outerHTML=altBtn(p[c],'cab');$('nn').textContent=cdn(nx);$('nd').innerHTML=chordSVG(nx);
   document.querySelectorAll('#pseq span').forEach((e,k)=>e.classList.toggle('on',k===c))}
  $('nt').textContent=w===B-1?'troca agora!':'troca em '+(B-w);$('nxc').classList.toggle('soon',w===B-1);
  lights(B,i=>i<=w);if(P.laps!==Infinity)$('ro2').textContent='Volta '+(Math.floor(j/(B*L))+1)+' de '+P.laps}
@@ -1258,7 +1262,7 @@ function buildLesson(k){
  return{k:'q',title:'Quiz',steps:[{t:'quiz'}]}}
 function openNode(k,from){if(k==='v'){UI.view='prova';UI.les=null;render();window.scrollTo(0,0);return}
  M.stop();const L=buildLesson(k);Object.assign(L,{i:0,phase:'ready',gain:0,done:false,from:from||''});if(k==='q')L.quiz=makeQuiz();UI.les=L;setStep();render();window.scrollTo(0,0)}
-function setStep(){const L=UI.les,s=L.steps[L.i];L.ta=null;L.phase=s.t==='learn'?'learn':'ready';
+function setStep(){const L=UI.les,s=L.steps[L.i];L.max=Math.max(L.max||0,L.i);L.ta=null;L.phase=s.t==='learn'?'learn':'ready';
  if(s.t==='see'||s.t==='play')setupPlayer({kind:s.kind,form:s.form,prog:s.prog,bpm:s.bpm,sub:s.sub,beats:s.beats,laps:s.laps,demo:s.demo,seq:s.seq,onEnd:()=>{L.phase=s.t==='see'?'seen':'judge';renderAct()}})}
 function passStep(){const L=UI.les,s=L.steps[L.i];chime();
  if(s.pass==='form'&&(S.forms[s.form]||0)<TARGET){S.forms[s.form]=TARGET;addXP(5,'Meta: '+FM(s.form).name);L.gain+=5;L.gold=true}
@@ -1275,7 +1279,7 @@ function vLesson(){const L=UI.les;
  if(L.done){const m=minsToday();return `<div class="les"><div class="cele">${mascot('cheer',130)}<div class="big">+${L.gain} XP</div><h2>${L.gold?'Ficou dourado!':L.k==='d'?'Treino do dia feito!':'Lição concluída!'}</h2><p class="lead">${esc(L.title)}</p>
   <div class="stats3"><div><b>${m}/${S.goal}</b><span>min hoje</span></div><div><b>${streak()}</b><span>dias seguidos</span></div><div><b>${xpTotal()}</b><span>XP total</span></div></div></div>
   <div class="act"><div>${L.from?`<button class="btn main full" data-act="go" data-arg="${L.from}">Continuar</button>`:`<button class="btn main full" data-act="home">Continuar</button>`}</div></div></div>`}
- const total=L.steps.length,s=L.steps[L.i];const top=`<div class="lt"><button class="x" data-act="quit" aria-label="Sair da lição">${svgI('x')}</button><div class="pbar"><i style="width:${Math.round(L.i/total*100)}%"></i></div></div>`;
+ const total=L.steps.length,s=L.steps[L.i];const top=`<div class="lt"><button class="x" data-act="quit" aria-label="Sair da lição">${svgI('x')}</button><div class="pbar"><i style="width:${Math.round(Math.max(L.i,L.max||0)/total*100)}%"></i></div></div>`;
  if(s.t==='quiz')return `<div class="les">${top}${vQuizQ()}</div><div class="act" id="act"></div>`;
  if(s.t==='qtom'){const a=L.ta;return `<div class="les">${top}<div class="lh"><h2>${s.title}</h2>${mascot('hop',58)}</div><p class="lead">${s.first?'Mesmo desenho, outro lugar: a tônica na corda 6 (Mi grave) diz onde a forma 1 começa. ':''}Em que casa da corda 6 fica o ${PTN[s.tom]}?</p>
   <p class="muted">Conte a partir do Mi solto: Mi, Fá, Fá♯, Sol, Sol♯, Lá…</p><div class="opts">${s.opts.map((o,j)=>`<button class="opt ${a==null?'':o===s.fr?'right':j===a?'wrong':''}" data-act="tans" data-arg="${j}" ${a!=null?'disabled':''}>Casa ${o}</button>`).join('')}</div></div><div class="act" id="act"></div>`}
@@ -1285,6 +1289,8 @@ function vLesson(){const L=UI.les;
  if(s.t==='imp')return `<div class="les">${top}<div class="lh"><h2>${s.title}</h2>${mascot('hop',58)}</div><p class="lead">${s.lead}</p><div class="spec"><span>${SY(s.style).n}</span><span>${SY(s.style).bpm} bpm</span><span>${s.bars?dur(s):s.sec/60+' min'}</span></div>${impHTML(s.style,s.form,s)}</div><div class="act" id="act"></div>`;
  const spec=s.kind==='scale'?[s.bpm+' bpm',s.sub===2?'2 notas por clique':'1 nota por clique',s.laps+(s.laps>1?' voltas':' volta')]:[s.bpm+' bpm',s.beats+' tempos por acorde',s.laps+' voltas'];
  return `<div class="les">${top}<div class="lh"><h2>${s.title}</h2>${mascot('hop',58)}</div><p class="lead">${s.lead}</p><div class="spec">${spec.map(x=>`<span>${x}</span>`).join('')}</div>${playerHTML()}</div><div class="act" id="act"></div>`}
+/* passo anterior é uma demonstração (ver/ouvir)? Então dá para voltar e ver de novo antes de tocar */
+function demoBefore(){const L=UI.les,p=L&&L.i>0&&L.steps[L.i-1],s=L&&L.steps[L.i];return !!(p&&s&&(p.t==='see'||p.t==='tdemo'||(p.t==='imp'&&p.demo))&&s.t!=='see'&&s.t!=='tdemo'&&!(s.t==='imp'&&s.demo))}
 function renderAct(){const el=$('act');if(!el||!UI.les)return;const L=UI.les,s=L.steps[L.i];el.className='act';let h='';
  if(s.t==='qtom'){if(L.ta==null){el.innerHTML='';el.style.display='none';return}el.style.display='';const ok=s.opts[L.ta]===s.fr;el.className='act '+(ok?'good':'bad');
   el.innerHTML=`<div><p>${ok?'Certo!':'É na casa '+s.fr+'.'}</p><button class="btn ${ok?'ok':'main'} full" data-act="next">Continuar</button></div>`;return}
@@ -1293,6 +1299,7 @@ function renderAct(){const el=$('act');if(!el||!UI.les)return;const L=UI.les,s=L
  else if(L.phase==='learn')h=`<button class="btn main full" data-act="learned">Montei</button>`;
  else if(L.phase==='ready'&&s.t==='imp'&&s.demo)h=`<button class="btn main full" data-act="pgo">Ouvir</button>`;
  else if(L.phase==='seen'&&s.t==='imp')h=`<div class="row" style="margin:0"><button class="btn" data-act="pgo">Ouvir de novo</button><button class="btn main" data-act="skipgo">Agora eu toco</button></div>`;
+ else if(L.phase==='ready'&&demoBefore())h=`<div class="row" style="margin:0"><button class="btn" data-act="rewatch">${L.steps[L.i-1].t==='imp'?'Ouvir de novo':'Ver e ouvir'}</button><button class="btn main" data-act="pgo">Começar</button></div>`;
  else if(L.phase==='ready')h=(s.t==='see'||s.t==='tdemo')?`<div class="row" style="margin:0"><button class="btn" data-act="pgo">Ver e ouvir</button><button class="btn main" data-act="skipgo">Começar</button></div>`:`<button class="btn main full" data-act="pgo">Começar</button>`;
  else if(L.phase==='run')h=`<button class="btn full" data-act="pstop">Parar</button>`;
  else if(L.phase==='seen')h=`<div class="row" style="margin:0"><button class="btn" data-act="pgo">Ver de novo</button><button class="btn main" data-act="skipgo">Agora eu toco</button></div>`;
@@ -1563,7 +1570,7 @@ function vProva(){if(S.block>BLOCKS.length)return `<div class="wrap"><button cla
  const b=S.block,B=BLOCKS[b-1],r=reqs(b),left=r.filter(x=>!x.ok).length;
  return `<div class="wrap"><button class="back" data-act="home">← Trilha</button><h1 style="font-size:32px;margin-top:4px">Prova do nível ${b}</h1>
  <div class="card"><h2>${left?'Faltam '+left+' itens':'Tudo pronto!'}</h2><p class="muted">${left?'Toque em Treinar para ir direto à lição.':'Chame o coordenador.'}</p>
- <ul class="check">${r.map(x=>`<li class="${x.ok?'ok':''}"><b>${x.ok?'✓':''}</b><span>${esc(x.t)}</span>${!x.ok&&x.k?`<button class="go" data-act="node" data-arg="${esc(x.k)}">Treinar</button>`:''}</li>`).join('')}</ul></div>
+ <ul class="check">${r.map(x=>`<li class="${x.ok?'ok':''}"><b>${x.ok?'✓':''}</b><span>${esc(x.t)}</span>${!x.ok&&x.k?`<button class="go" data-act="pnode" data-arg="${esc(x.k)}">Treinar</button>`:''}</li>`).join('')}</ul></div>
  <div class="card"><h3>O que tocar na prova</h3><ul class="check">${B.prova.map((x,i)=>`<li><b>${i+1}</b><span>${esc(x)}</span></li>`).join('')}</ul>
  <p class="muted">Prêmio deste nível: <b>${esc(S.prizes[b])}</b></p>${S.grp&&!S.grp.own&&!left?(S.req===b?`<p class="muted">Pedido enviado. Quando o coordenador aprovar no celular dele, o nível abre aqui sozinho.</p>`:`<div class="row"><button class="btn main" data-act="preq">Pedir aprovação ao coordenador</button></div>`):''}
  <div class="row"><button class="btn ${left||(S.grp&&!S.grp.own)?'':'main'}" data-act="approve">Coordenador: aprovar com senha</button></div></div></div>`}
@@ -1656,15 +1663,25 @@ function vPais(){const back='<button class="back" data-act="go" data-arg="eu">�
  <label for="rz">Para apagar tudo, digite APAGAR</label><input id="rz" autocomplete="off"><div class="row"><button class="btn" data-act="reset">Apagar progresso</button></div></div></div>`}
 function render(){let h;
  if(UI.inv&&!UI.les)h=vJoin();else if(!S.pin)h=vSetup();else if(UI.les)h=vLesson();else{if(UI.view==='disputa'&&!S.grp)UI.view='eu';h={home:vHome,prac:vPrac,prova:vProva,pais:vPais,eu:vEu,tuner:vTuner,techs:vTechs,disputa:vDisputa}[UI.view]()}
- $('app').innerHTML=h;nav();if(UI.les&&!UI.les.done)renderAct();if(UI.sheet&&UI.view==='prac'&&UI.pfull&&!UI.les)modal(pracSheet())}
+ $('app').innerHTML=h;nav();if(UI.les&&!UI.les.done)renderAct();if(UI.sheet&&UI.view==='prac'&&UI.pfull&&!UI.les)modal(pracSheet());histSync()}
+/* Botão/gesto "voltar" do celular: volta uma tela dentro do app (modal → lição → tela cheia do Praticar → aba → Trilha).
+   Fora da Trilha sempre há uma entrada no histórico; na Trilha, voltar sai do app como de costume. */
+const isDeep=()=>!!(S.pin&&!UI.inv&&($('modal').innerHTML||UI.les||(UI.view==='prac'&&UI.pfull)||UI.view!=='home'));
+let histSkip=0;
+function histSync(){const d=isDeep(),h=history.state&&history.state.trilha;if(d&&!h)history.pushState({trilha:1},'');else if(!d&&h){histSkip=1;history.back()}}
+function goBack(){if($('modal').innerHTML){if(UI.sheet)UI.sheet=false;closeModal();return}
+ const L=UI.les;if(L){if(L.done){L.from?A.go(L.from):A.home()}else A.quit();return}
+ if(UI.view==='prac'&&UI.pfull){A.pexit();return}
+ A.go({techs:'prac',pais:'eu',prova:'home'}[UI.view]||'home')}
+addEventListener('popstate',()=>{if(histSkip){histSkip=0;histSync();return}goBack();histSync()});
 
 /* ---------- modais ---------- */
-function modal(html){$('modal').innerHTML=`<div class="modal">${html}</div>`}
-const closeModal=()=>{$('modal').innerHTML=''};
+function modal(html){$('modal').innerHTML=`<div class="modal">${html}</div>`;histSync()}
+const closeModal=()=>{$('modal').innerHTML='';histSync()};
 function passLevel(){const b=S.block;S.log.push({d:today(),b});S.block++;S.lv[S.block]=today();addXP(50,'Prova do nível '+b+' aprovada');save();
   UI.view='home';render();modal(`<div class="card cele" style="padding-top:20px">${mascot('cheer',120)}<div class="big">+50 XP</div><h2>Nível ${b} aprovado!</h2><p>Prêmio: ${esc(S.prizes[b])}</p><div class="row"><button class="btn main" data-act="close">Continuar</button></div></div>`);confetti()}
 let pinOk=null;
-function askPin(title,ok){pinOk=ok;modal(`<div class="card"><h2>${title}</h2><label for="pinx">Senha do coordenador</label><input id="pinx" type="password" inputmode="numeric" maxlength="6"><div id="perr" class="err"></div><div class="row"><button class="btn" data-act="close">Cancelar</button><button class="btn main" data-act="pinok">Confirmar</button></div></div>`);
+function askPin(title,ok){pinOk=ok;modal(`<div class="card"><h2>${title}</h2><label for="pinx">Senha do coordenador</label><input id="pinx" type="password" inputmode="numeric" maxlength="6" placeholder="4 a 6 números"><div id="perr" class="err"></div><div class="row"><button class="btn" data-act="close">Cancelar</button><button class="btn main" data-act="pinok">Confirmar</button></div></div>`);
  setTimeout(()=>{const i=$('pinx');i&&i.focus()},50)}
 
 /* ---------- ações ---------- */
@@ -1675,12 +1692,13 @@ const A={
  fgv:v=>{S.fgView=+v;save();const f=FM(P.form);const fb=$('fb');if(fb){const run=fb.classList.contains('run');fb.innerHTML=fretSVG(f,fgOn(f));if(run)fb.classList.add('run')}
   document.querySelectorAll('[data-act=fgv]').forEach(b=>b.classList.toggle('on',+b.dataset.arg===S.fgView));const lg=$('fgleg');if(lg)lg.innerHTML=lg.innerHTML.replace(/^Número = dedo[^.]*\. /,'').replace(/^/,S.fgView?(P&&P.form?fgLeg(FM(P.form)):FGL):'')},
  hand:()=>modal(handHTML()),
- node:k=>openNode(k),
+ node:k=>openNode(k),pnode:k=>openNode(k,'prova'),
  tnode:id=>openNode('t:'+id,'techs'),
  quit:()=>modal(`<div class="card"><h2>Sair da lição?</h2><p class="muted">Os minutos que você já tocou continuam valendo.</p><div class="row"><button class="btn" data-act="quitok">Sair</button><button class="btn main" data-act="close">Continuar lição</button></div></div>`),
- quitok:()=>{closeModal();A.home()},
+ quitok:()=>{const f=UI.les&&UI.les.from;closeModal();f?A.go(f):A.home()},
  pgo:()=>{const s=UI.les.steps[UI.les.i];UI.les.phase='run';renderAct();if(s.t==='tdemo'||s.t==='tplay')techStart(s);else if(s.t==='imp')impStart(s);else playerStart()},
  slow:()=>{if(UI.les&&UI.les.phase==='run')return;UI.slow=!UI.slow;render()},
+ rewatch:()=>{if(!demoBefore())return;M.stop();playerStop();UI.les.i--;setStep();render();A.pgo()},
  pstop:()=>{playerStop();UI.les.phase='ready';P.last=null;render()},
  again:()=>{UI.les.phase='ready';P.last=null;render()},
  pass:()=>passStep(),next:()=>nextStep(),
@@ -1726,7 +1744,7 @@ const A={
  approve:()=>askPin('Aprovar a prova do nível '+S.block,()=>passLevel()),
  preq:()=>{S.req=S.block;save();grpPush();render();toastMsg('Pedido enviado ao coordenador.')},
  chalt:n=>{const k=chordAlts(n).length;S.chv=S.chv||{};S.chv[n]=(((S.chv[n]||0)+1)%k);save();
-  const sv=chordSVG(n);if($('cn')&&$('cn').textContent===n){$('cd').innerHTML=sv;$('cab').outerHTML=altBtn(n,'cab')}else render()},
+  const sv=chordSVG(n);if($('cn')&&$('cn').textContent===cdn(n)){$('cd').innerHTML=sv;$('cab').outerHTML=altBtn(n,'cab')}else render()},
  gapr:u=>{const c=UI.dsp&&UI.dsp.data,m=c&&c.list.find(x=>x.uid===u);if(!m)return;askPin('Aprovar a prova de '+m.name+' (nível '+m.req+')',()=>grpApprove(u,m.req))},
 
  unlockpais:()=>askPin('Área do coordenador',()=>{UI.parent=true;render()}),
