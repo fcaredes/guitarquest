@@ -135,9 +135,16 @@ nav button.on{color:var(--pri)}
 .ro{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
 .ro1{font-size:28px;font-weight:800;line-height:1.1}
 .ro1 b{color:var(--pri);font-size:40px}
+.ro2 .dg{color:var(--ink);font-size:20px}
 .ro2{font-weight:700;color:var(--muted);white-space:nowrap}
 .fb{margin-top:10px;overflow-x:auto;background:var(--card);border-radius:16px;padding:8px 4px}
 .fb svg{display:block;width:100%;min-width:320px;height:auto}
+.fgt{display:flex;align-items:center;gap:8px;margin:8px 0 2px}
+.fgt .mini{margin:0}
+.fgt .help{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-size:18px;flex:none}
+.hand{display:block;width:100%;max-width:260px;margin:6px auto 0}
+.fgl{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-weight:700}
+.fgl b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);margin-right:8px}
 .fd{transform-box:fill-box;transform-origin:center;transition:transform .08s}
 .fb.run .fd{opacity:.3}
 .fb .fd.hit,.fb .fd.nx{opacity:1}
@@ -343,7 +350,7 @@ const pk=p=>p.join('-');
 const $=id=>document.getElementById(id);
 
 /* ---------- estado ---------- */
-function blank(){return {v:2,name:'',pin:'',block:1,xp:[],sess:{},play:{},goal:20,goalHit:{},forms:{},progs:{},quiz:{},seen:{},tech:{},lv:{1:today()},quizDay:{},sndTip:0,streakSeen:'',prizes:{week:'Escolher o jantar de sexta',1:'Palhetas novas',2:'Uma música à escolha para aprender',3:'Um jogo de cordas novo',4:'Prêmio grande combinado com a família'},log:[],upd:0}}
+function blank(){return {v:2,name:'',pin:'',block:1,xp:[],sess:{},play:{},goal:20,goalHit:{},forms:{},progs:{},quiz:{},seen:{},tech:{},lv:{1:today()},quizDay:{},sndTip:0,streakSeen:'',fgView:1,prizes:{week:'Escolher o jantar de sexta',1:'Palhetas novas',2:'Uma música à escolha para aprender',3:'Um jogo de cordas novo',4:'Prêmio grande combinado com a família'},log:[],upd:0}}
 let S=blank();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
 let docRef=null,remoteOk=false,pushT=null,chain=Promise.resolve();
@@ -397,13 +404,26 @@ function reqs(b){const B=BLOCKS[b-1];const n=daysIn(b);const r=[{t:'Dias de trei
  r.push({t:'Quiz com 80% ou mais',ok:(S.quiz[b]||0)>=80,k:'q'});return r}
 
 /* ---------- desenhos ---------- */
-function fretSVG(f){const all=f.s.flat();const lo=Math.min(...all),hi=Math.max(...all);const a=Math.max(0,lo-1),n=hi+1-a;
+/* Dedos da mão esquerda (1 indicador, 2 médio, 3 anelar, 4 mínimo), regra tirada das fontes em docs/proposta-dedos-e-sequencias.md:
+   - forma que cabe em 4 casas: um dedo por casa;
+   - pentatônica mais larga que 4 casas (forma 3): nota de baixo da corda com o 1, nota de cima com o 3;
+   - escala maior mais larga: um dedo por casa na janela principal; nota fora dela é alcançada esticando o 1 ou o 4,
+     e se isso der dois dedos iguais na mesma corda, a mão desloca uma casa naquela corda.
+   "Dó maior numa corda" não tem dedos fixos (a mão anda pela corda). */
+function fingersOf(f){if(f.easy)return null;if(f._fg)return f._fg;const all=f.s.flat(),lo=Math.min(...all),hi=Math.max(...all),out={};
+ if(!f.nw&&hi-lo>3){f.s.forEach((frs,si)=>{const m=Math.min(...frs);frs.forEach(fr=>out[si+'_'+fr]=fr===m?1:3)});return f._fg=out}
+ let a=lo,best=-1;for(let x=lo;x<=hi-3;x++){const c=all.filter(fr=>fr>=x&&fr<=x+3).length;if(c>best){best=c;a=x}}
+ f.s.forEach((frs,si)=>{let g=frs.map(fr=>Math.max(1,Math.min(4,fr-a+1)));
+  if(new Set(g).size<g.length){const as=Math.min(...frs)<a?Math.min(...frs):Math.max(...frs)-3;g=frs.map(fr=>Math.max(1,Math.min(4,fr-as+1)))}
+  frs.forEach((fr,k)=>out[si+'_'+fr]=g[k])});return f._fg=out}
+const FGN=['','indicador','médio','anelar','mínimo'];
+function fretSVG(f,showFg){const fg=showFg?fingersOf(f):null;const all=f.s.flat();const lo=Math.min(...all),hi=Math.max(...all);const a=Math.max(0,lo-1),n=hi+1-a;
  const W=380,L=30,R=10,T=20,G=34,H=T+G*5+32,fw=(W-L-R)/n;let g='';
  for(let i=0;i<6;i++){const y=T+i*G;g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--muted)" stroke-width="${1+i*.35}"/><text x="${L-13}" y="${y+4}" font-size="12" text-anchor="middle" fill="var(--muted)">${i+1}</text>`}
  for(let k=0;k<=n;k++){const x=L+k*fw;g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${T+G*5}" stroke="var(--muted)" stroke-width="${a+k===0?5:1.5}"/>`;
   if(k<n)g+=`<text x="${x+fw/2}" y="${T+G*5+21}" font-size="13" font-weight="700" text-anchor="middle" fill="var(--muted)">${a+k+1}</text>`}
  f.s.forEach((frs,si)=>{const y=T+(5-si)*G;frs.forEach(fr=>{const pc=(OPEN[si]+fr)%12;const x=L+(fr-a-.5)*fw;const rt=pc===f.root,nw=f.nw&&f.nw.includes(pc);
-  g+=`<g class="fd" id="fd${si}_${fr}"><circle cx="${x}" cy="${y}" r="13.5" fill="${rt?'var(--pri)':nw?'#e8a900':'var(--ink)'}"/><text x="${x}" y="${y+4.5}" font-size="13" font-weight="700" text-anchor="middle" fill="${nw?'#1d1416':'var(--bg)'}">${NOTES[pc]}</text></g>`})});
+  g+=`<g class="fd" id="fd${si}_${fr}"><circle cx="${x}" cy="${y}" r="13.5" fill="${rt?'var(--pri)':nw?'#e8a900':'var(--ink)'}"/><text x="${x}" y="${y+4.5}" font-size="13" font-weight="700" text-anchor="middle" fill="${nw?'#1d1416':'var(--bg)'}" ${fg?'font-size="15" font-weight="800"':''}>${fg?fg[si+'_'+fr]:NOTES[pc]}</text></g>`})});
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(f.name)}">${g}</svg>`}
 function chordSVG(name){const sh=CH[name];const X0=18,DX=15,Y0=26,DY=19;let g=`<rect x="${X0}" y="${Y0-3}" width="${DX*5}" height="5" fill="var(--ink)"/>`;
  for(let i=0;i<6;i++)g+=`<line x1="${X0+i*DX}" x2="${X0+i*DX}" y1="${Y0}" y2="${Y0+DY*5}" stroke="var(--muted)" stroke-width="1.4"/>`;
@@ -530,10 +550,21 @@ setInterval(()=>{if(!M.on||!S.pin)return;const t=today();S.play[t]=(S.play[t]||0
 const P={};
 function scaleSeq(f){const up=[];f.s.forEach((frs,si)=>frs.forEach(fr=>up.push([si,fr])));return up.concat(up.slice(1,-1).reverse())}
 function setupPlayer(o){Object.assign(P,{kind:o.kind,form:o.form,prog:o.prog,bpm:o.bpm,sub:o.sub||1,beats:o.beats||4,laps:o.laps||Infinity,demo:!!o.demo,onEnd:o.onEnd||null,seq:o.form?scaleSeq(FORMS[o.form]):null,last:null})}
+function handHTML(){const F=[[66,58,104],[96,40,96],[126,46,100],[154,70,94]];/* x, topo, comprimento — indicador, médio, anelar, mínimo */
+ let g='';
+ g+='<path d="M54 160 Q24 140 14 112 Q10 100 22 98 Q34 98 42 112 L62 140 Z" fill="#f1c9a5" stroke="#c98b5a" stroke-width="2.5"/>';
+ F.forEach(([x,t,h],i)=>{g+=`<rect x="${x-13}" y="${t}" width="26" height="${h+20}" rx="13" fill="#f1c9a5" stroke="#c98b5a" stroke-width="2.5"/><circle cx="${x}" cy="${t+16}" r="13" fill="var(--ink)"/><text x="${x}" y="${t+21.5}" font-size="16" font-weight="800" text-anchor="middle" fill="#fff">${i+1}</text>`});
+ g+='<path d="M52 146 Q50 210 100 222 Q156 230 168 176 L170 146 Z" fill="#f1c9a5"/><path d="M52 146 Q50 210 100 222 Q156 230 168 176 L170 146" fill="none" stroke="#c98b5a" stroke-width="2.5"/>';
+ return `<div class="card" style="text-align:center"><h2>Dedos da mão esquerda</h2><svg class="hand" viewBox="0 0 184 236" role="img" aria-label="Mão esquerda com os dedos numerados de 1 a 4">${g}</svg>
+ <ul class="fgl">${[1,2,3,4].map(n=>`<li><b>${n}</b>${FGN[n]}</li>`).join('')}</ul>
+ <p class="muted" style="margin:12px 0 0">O número na bolinha diz qual dedo aperta aquela casa. O polegar fica sem número.</p>
+ <div class="row"><button class="btn main full" data-act="close">Entendi</button></div></div>`}
+function fgOn(f){return !!(S.fgView&&fingersOf(f))}
+function fgBar(f){return fingersOf(f)?`<div class="fgt"><div class="mini"><button class="${S.fgView?'':'on'}" data-act="fgv" data-arg="0">Notas</button><button class="${S.fgView?'on':''}" data-act="fgv" data-arg="1">Dedos</button></div><button class="help" data-act="hand" aria-label="Quais são os dedos?">?</button></div>`:''}
 function playerHTML(){if(P.kind==='scale'){const f=FORMS[P.form];
   return `<div class="pl"><div class="ci" id="ci"></div><div class="ro"><div class="ro1" id="ro1">${P.demo?'Olhe e escute':'Corda – · casa –'}</div><div class="ro2" id="ro2">${P.laps===Infinity?'':'Volta 1 de '+P.laps}</div></div>
-  <div class="fb" id="fb">${fretSVG(f)}</div><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
-  <p class="muted">Laranja = ${f.root===9?'Lá (A)':'Dó (C)'}, a tônica.${f.nw?' Amarelo escuro = Si e Fá, as notas que a pentatônica não tem.':''} Corda 1 (Mi agudo) em cima.</p></div>`}
+  ${fgBar(f)}<div class="fb" id="fb">${fretSVG(f,fgOn(f))}</div><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
+  <p class="muted" id="fgleg">${fgOn(f)?'Número = dedo da mão esquerda. ':''}Laranja = ${f.root===9?'Lá (A)':'Dó (C)'}, a tônica.${f.nw?' Amarelo escuro = Si e Fá, as notas que a pentatônica não tem.':''} Corda 1 (Mi agudo) em cima.</p></div>`}
  if(P.kind==='chord'){const p=P.prog;
   return `<div class="pl"><div class="ci" id="ci"></div><div class="cg"><div class="curc"><div class="cn" id="cn">${esc(p[0])}</div><div id="cd">${chordSVG(p[0])}</div></div>
   <div class="nxc" id="nxc"><span class="muted" style="margin:0">próximo</span><b id="nn">${esc(p[1%p.length])}</b><div id="nd">${chordSVG(p[1%p.length])}</div><span class="nt" id="nt">troca em ${P.beats}</span></div></div>
@@ -559,8 +590,8 @@ function playerStep(s){const CI=P.kind==='click'?0:4*P.sub,ci=$('ci');
  if(P.kind==='scale'){const L=P.seq.length;if(j>=L*P.laps){playerStop();P.onEnd&&P.onEnd();return}
   const [si,fr]=P.seq[j%L],[ns,nf]=P.seq[(j+1)%L];document.querySelectorAll('.fd.hit,.fd.nx').forEach(e=>e.classList.remove('hit','nx'));
   const h=$('fd'+si+'_'+fr),n=$('fd'+ns+'_'+nf);if(n&&!(ns===si&&nf===fr))n.classList.add('nx');if(h)h.classList.add('hit');
-  const pc=(OPEN[si]+fr)%12;$('ro1').innerHTML=`Corda ${6-si} · casa ${fr} <b>${NOTES[pc]}</b>`;
-  if(P.laps!==Infinity)$('ro2').textContent='Volta '+(Math.floor(j/L)+1)+' de '+P.laps;
+  const pc=(OPEN[si]+fr)%12,ff=fgOn(FORMS[P.form])?fingersOf(FORMS[P.form])[si+'_'+fr]:0;$('ro1').innerHTML=`Corda ${6-si} · casa ${fr} <b>${NOTES[pc]}</b>`;
+  $('ro2').innerHTML=(ff?'<b class="dg">Dedo '+ff+'</b>':'')+(ff&&P.laps!==Infinity?' · ':'')+(P.laps!==Infinity?'Volta '+(Math.floor(j/L)+1)+' de '+P.laps:'');
   lights(4,i=>i===Math.floor(j/P.sub)%4);return}
  const p=P.prog,B=P.beats,L=p.length;if(j>=L*B*P.laps){playerStop();P.onEnd&&P.onEnd();return}
  const c=Math.floor(j/B)%L,w=j%B,nx=p[(c+1)%L];
@@ -923,6 +954,9 @@ const A={
  go:v=>{M.stop();tunStop();UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();if(v==='home')scrollCur();else window.scrollTo(0,0);if(v==='tuner')micStart();else maybeStreak()},
  home:()=>{M.stop();UI.les=null;UI.view='home';render();scrollCur();maybeStreak()},
  streak:()=>showStreak(false),
+ fgv:v=>{S.fgView=+v;save();const f=FORMS[P.form];const fb=$('fb');if(fb){const run=fb.classList.contains('run');fb.innerHTML=fretSVG(f,fgOn(f));if(run)fb.classList.add('run')}
+  document.querySelectorAll('[data-act=fgv]').forEach(b=>b.classList.toggle('on',+b.dataset.arg===S.fgView));const lg=$('fgleg');if(lg)lg.innerHTML=lg.innerHTML.replace(/^Número = dedo da mão esquerda\. /,'').replace(/^/,S.fgView?'Número = dedo da mão esquerda. ':'')},
+ hand:()=>modal(handHTML()),
  node:k=>openNode(k),
  tnode:id=>openNode('t:'+id,'techs'),
  quit:()=>modal(`<div class="card"><h2>Sair da lição?</h2><p class="muted">Os minutos que você já tocou continuam valendo.</p><div class="row"><button class="btn" data-act="quitok">Sair</button><button class="btn main" data-act="close">Continuar lição</button></div></div>`),
