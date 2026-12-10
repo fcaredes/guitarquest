@@ -88,3 +88,11 @@ O pai pediu de novo: nada inventado. O que está no app agora e de onde vem:
 | Tríades de Dó e de Lá menor (cordas 3-2-1) | dedos escolhidos em 2026-12-10, com o aval do pai (as fontes com dedos bloquearam a leitura): cada posição copia um acorde que ele já toca. Dó: pos.1 3-4-1 (topo da pestana forma de Lá), pos.2 2-1-1 (topo do Fá), pos.3 1-3-2 (Ré aberto). Lá menor: pos.1 1-1-1 (topo da pestana forma de Mi menor), pos.2 2-3-1 (Ré menor aberto), pos.3 3-2-1 (um dedo por casa). Ordem: corda 3, 2, 1 | as notas conferem com [Applied Guitar Theory: tríades](https://appliedguitartheory.com/lessons/major-triads-guitar/) |
 
 JustinGuitar e Fender recusaram a leitura automática (erro 403); não entraram como fonte.
+
+## Níveis 9 e 10 (2026-12-10)
+
+| Desenho | Dedos no app | Fonte |
+| --- | --- | --- |
+| Arpejos com sétima (C7M, Dm7, G7, Bm7(♭5)) dentro da forma 2 de Dó maior | os **mesmos dedos da escala** (um dedo por casa, casas 7 a 10); nota na mesma casa em cordas vizinhas = o mesmo dedo rolando | método "arpejos dentro do desenho da escala" (Alex Meister, Apostila 1, "Modo Jônico: Arpejos"); notas de [Applied Guitar Theory: arpejos com 7ª](https://appliedguitartheory.com/lessons/major-minor-dominant-7th-arpeggios/) |
+| Escala maior 3 notas por corda (7 desenhos) | pela distância entre as 3 notas da corda: meio tom + tom = **1-2-4**; tom + meio tom = **1-3-4**; tom + tom = **1-2-4** abrindo a mão | [R. C. Jach, "3NS: the three fundamental finger patterns"](https://rcjach.github.io/blog/3ns-the-three-fundamental-finger-patterns); desenhos de [Applied Guitar Theory](https://appliedguitartheory.com/lessons/3-notes-per-string-major-scale-patterns/). Para tom + tom as fontes aceitam 1-2-4 ou 1-3-4; ficou 1-2-4 por ser o mais comum e por deixar o 3 livre para a corda seguinte (troca mais rápida) |
+| Levada de funk em semicolcheias | palheta para baixo no tempo e no "e", para cima entre eles, sem parar; abafar soltando a pressão da mão esquerda | Guitar World, Premier Guitar ("How to Play Funk Guitar", ex. 4–7), Pickup Music, MusicRadar |
