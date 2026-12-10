@@ -19,7 +19,10 @@ Leia também: `docs/curriculo.md` (o que ensinar e em que ordem), `docs/ux.md` (
 
 | Bloco | O que faz |
 | --- | --- |
-| `FORMS`, `CH`, `FIELDS`, `BLOCKS` | Dados musicais: formas de escala (casas por corda, da corda 6 à 1), acordes (`x32010`), campos harmônicos e os 4 níveis atuais |
+| `FORMS`, `CH`, `BAR`, `FIELDS`, `BLOCKS` | Dados musicais: formas de escala e arpejo (casas por corda, da corda 6 à 1; `arp`, `ord`, `noimp`, `fam`, `lead`, `_fg`), acordes (`x32010`; `BAR` = desenha pestana), campos harmônicos e os 8 níveis atuais (`xc` = grupo de troca de corda, `guide` = improviso guiado) |
+| `XC` | Troca de corda (palhetada nas cordas soltas), grupos A–D tirados do mini-curso; viram `TECHS` escondidas (`hide`) |
+| `GUIDE`, `gAt`, `gStep`, `genPhrase` | Improviso guiado (Collura): ritmo fixo, tema e variação, pergunta e resposta, nota-alvo. Passo `imp` com `g`, `bars`, `cell`, `demo`, `all` |
+| `METERS` | Compassos (4/4, 3/4, 2/4, 6/8, 5/4, 7/8), liberados por nível (`lvl`) no metrônomo e nas bases |
 | `S`, `blank()`, `save()` | Estado do aluno e gravação no `localStorage` (+ sincronização com o banco do Claude quando roda como artifact; fora dele é ignorada) |
 | `M` | Metrônomo com Web Audio: `M.start({bpm, sub, cb, tone, band})`, lookahead scheduler |
 | `Bd`, `STY`, `bandFor` | Base de improviso gerada (bateria, baixo, acordes) |
@@ -52,7 +55,7 @@ alt:{name:'Palhetada alternada', short:'Alternada', grp:0, lvl:1, win:[4,8], sub
 2. **Escutar a guitarra nas lições de escala** (o maior ganho). Botão "Ouvir minha guitarra" na lição. A cada passo do player, comparar a nota detectada pelo `yin()` com a nota esperada (mesma nota, ±50 cents, dentro de uma janela em volta da batida). A bolinha da vez fica verde ao acertar. No fim, mostrar "% de notas certas" e passar sozinho se ≥ 90%. Manter o "Saiu limpo?" como alternativa quando não houver microfone.
 3. **Escutar acordes** nas trocas (cromagrama simples: energia por classe de nota e comparação com as notas do acorde).
 4. **Aquecimento** (saúde): já entra no Treino do dia. O pai decidiu em 2026-12-10: **sem aviso de pausa**.
-5. **Níveis 5 a 20** seguindo `docs/curriculo.md`, com os tipos de lição novos: arpejo (reusa o player de escala), ritmo (setas ↓↑ acendendo), ouvido (o app toca, ele responde), leitura e improviso. As técnicas desses níveis já existem em `TECHS`; é só colocar o `id` em `techs:[...]` do nível.
+5. **Níveis 9 a 20** seguindo `docs/curriculo.md` e `docs/plano-proximas-aulas.md` (níveis 5 a 8 feitos em 2026-12-10). Ainda faltam os tipos de lição: ritmo (setas ↓↑ acendendo, ritmos brasileiros do nível 8), ouvido (o app toca, ele responde) e leitura. Acordes 6 e m6 entram no nível 9. As técnicas já existem em `TECHS`; é só colocar o `id` em `techs:[...]` do nível.
 6. **Opcional: sincronização com Firebase** (plano gratuito Spark) para os pais acompanharem e aprovarem a prova do próprio celular. Ver `docs/banco-de-dados.md`. O app deve continuar funcionando 100% sem internet e sem conta.
 
 ### Fila pedida em 2026-12-09 (ainda não feita)
@@ -64,7 +67,7 @@ O pai pediu as regras de dedos e de sequências **tiradas de métodos, apostilas
 - **Dedos na escala e nas técnicas.** Pesquisar como métodos, apostilas e apps indicam a mão esquerda (números 1–4, indicador/médio/anelar/mínimo, polegar) e a direita (p-i-m-a). Trazer a regra com fonte para o pai aprovar. Depois: mostrar os dedos nas bolinhas e ter um desenho de ajuda da mão em algum lugar.
 - **Sequências para subir e descer escalas.** Pesquisar em materiais as sequências usadas para treinar e improvisar. A que o pai lembra é a de grupos de 3: desce 3 notas, recomeça da 2ª nota, desce mais 3, até o fim do desenho, e sobe do mesmo jeito. Levantar as outras (grupos de 4, terças etc.) com fonte, para ele escolher quais entram.
 
-Feito em 2026-12-10: Treino do dia na trilha (sessão guiada diária com aquecimento, escala com sequência, acordes, técnica e improviso), Praticar reformado (cards → tela cheia, opções num painel de baixo), afinador com cabeça de guitarra 6 em linha e afinações alternativas. Também feito: animação ao voltar da lição para a trilha, desenhos novos da mão e da cabeça da guitarra, nomes das cordas (e B G D A E) no braço. Aba "Eu" (perfil com título de guitarrista, estatísticas, semana, próximo prêmio, conquistas com 3 estrelas, técnicas; a área dos pais virou botão no fim) feita em 2026-12-10.
+Feito em 2026-12-10: Treino do dia na trilha (sessão guiada diária com aquecimento, escala com sequência, acordes, técnica e improviso), Praticar reformado (cards → tela cheia, opções num painel de baixo), afinador com cabeça de guitarra 6 em linha e afinações alternativas. Também feito: animação ao voltar da lição para a trilha, desenhos novos da mão e da cabeça da guitarra, nomes das cordas (e B G D A E) no braço. Aba "Eu" (perfil com título de guitarrista, estatísticas, semana, próximo prêmio, conquistas com 3 estrelas, técnicas; a área dos pais virou botão no fim) feita em 2026-12-10. Também em 2026-12-10: aquecimento cromático 1-2-3-4 (`cro`), 9 bases com escala sugerida, padrões vai-e-volta e zigue-zague, compassos no metrônomo e nas bases, e os níveis 5 a 8 (power chord e pestana, tríades e sus, blues, menor natural) com troca de corda e improviso guiado. Para os testes, `index.html?test` expõe `window.T.S` e `window.T.UI`.
 
 ## Testes
 

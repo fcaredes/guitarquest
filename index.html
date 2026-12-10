@@ -394,6 +394,18 @@ a{color:var(--pri);font-weight:700}
 .eutc .more{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;color:var(--pri);min-height:40px}
 .eupa{margin-top:30px;gap:8px;color:var(--muted)}.eupa svg{width:20px;height:20px}
 .back{display:inline-flex;align-items:center;gap:6px;margin-top:12px;border:0;background:none;color:var(--muted);font-weight:700;font-size:15px;padding:12px 8px 12px 0;min-height:44px}
+.beats[hidden]{display:none}.gtw{text-align:center;margin:-2px 0 8px}.gturn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;font-size:28px;font-weight:800;background:var(--line);color:var(--ink)}
+.gturn.app{background:#1c7ed6;color:#fff}.gturn.you{background:var(--pri);color:#fff}
+.gcell{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:0 0 10px}
+.gcell span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.gcell i{display:block;width:100%;height:26px;border-radius:8px;background:var(--line)}.gcell i.on{background:var(--pri)}
+.gcell span.now i{box-shadow:0 0 0 3px var(--gold)}.gcell span.now{color:var(--ink)}
+.les.going .lead,.les.going .spec{display:none}
+.fb.gapp{outline:4px solid #1c7ed6}.fb.gyou{outline:4px solid var(--pri)}
+.gcell span{font-size:11px;color:#b9aeb1}.gcell span.now i{box-shadow:0 0 0 4px var(--gold);transform:scale(1.12)}
+.fd.nxt{opacity:1}.fd.nxt circle{stroke:var(--gold);stroke-width:6;animation:nxp .45s ease-in-out infinite alternate}
+@keyframes nxp{from{stroke-opacity:.35}to{stroke-opacity:1}}
+@media (prefers-reduced-motion:reduce){.fd.nxt circle{animation:none}}
 </style>
 
 <div id="app"><div class="wrap"><p class="muted" style="padding-top:24px">Carregando a trilha…</p></div></div>
@@ -418,9 +430,42 @@ m1:{name:'Dó maior forma 1',s:[[5,7,8],[5,7,8],[5,7],[4,5,7],[5,6,8],[5,7,8]],r
 m2:{name:'Dó maior forma 2',s:[[7,8,10],[7,8,10],[7,9,10],[7,9,10],[8,10],[7,8,10]],root:0,nw:[11,5]},
 m3:{name:'Dó maior forma 3',s:[[10,12,13],[10,12,14],[10,12,14],[9,10,12],[10,12,13],[10,12,13]],root:0,nw:[11,5]},
 m4:{name:'Dó maior forma 4',s:[[12,13,15],[12,14,15],[12,14,15],[12,14],[12,13,15],[12,13,15]],root:0,nw:[11,5]},
-m5:{name:'Dó maior forma 5',s:[[1,3,5],[2,3,5],[2,3,5],[2,4,5],[3,5,6],[1,3,5]],root:0,nw:[11,5]}
+m5:{name:'Dó maior forma 5',s:[[1,3,5],[2,3,5],[2,3,5],[2,4,5],[3,5,6],[1,3,5]],root:0,nw:[11,5]},
+/* Nível 5 em diante. arp: arpejo/tríade (sem sequências). noimp: não aparece no improviso. fam: família no improviso
+   (padrão = 1ª letra do id). ord: ordem explícita das notas. lead: frase da lição. _fg: dedos (corda 6 = índice 0). */
+pd:{name:'Penta de ponta a ponta',s:[[5,8],[5,7,10],[7,10],[7,9,12],[10,13],[10,12,15]],root:9,
+ _fg:{'0_5':1,'0_8':4,'1_5':1,'1_7':3,'1_10':3,'2_7':1,'2_10':4,'3_7':1,'3_9':3,'3_12':3,'4_10':1,'4_13':4,'5_10':1,'5_12':3,'5_15':3},
+ lead:'A pentatônica atravessando o braço: começa na forma 1 e termina na forma 3. Nas cordas com 3 notas, deslize o dedo 3 até a última.'},
+pg:{name:'Penta forma 1 em Sol',s:[[3,6],[3,5],[3,5],[3,5],[3,6],[3,6]],root:7,noimp:1,
+ lead:'O mesmo desenho da forma 1, só que começando na casa 3: agora é a pentatônica de Sol menor. Mudou a casa, mudou o tom.'},
+aC:{name:'Arpejo de Dó maior',s:[[],[3],[2,5],[5],[5,8],[8]],root:0,arp:1,noimp:1,
+ _fg:{'1_3':2,'2_2':1,'2_5':4,'3_5':4,'4_5':1,'4_8':4,'5_8':4},
+ lead:'Arpejo é o acorde tocado uma nota de cada vez. Aqui só existem Dó, Mi e Sol, em duas oitavas.'},
+aAm:{name:'Arpejo de Lá menor',s:[[5,8],[7],[7],[5],[5],[5,8]],root:9,arp:1,noimp:1,
+ lead:'Só Lá, Dó e Mi, as notas do acorde de Lá menor, dentro da forma 1 da pentatônica.'},
+tC:{name:'Tríades de Dó',s:[[],[],[],[5,9,12],[5,8,13],[3,8,12]],root:0,arp:1,noimp:1,
+ ord:[[3,5],[4,5],[5,3],[3,9],[4,8],[5,8],[3,12],[4,13],[5,12]],_fg:{'3_5':3,'4_5':4,'5_3':1,'3_9':2,'4_8':1,'5_8':1,'3_12':1,'4_13':2,'5_12':1},
+ lead:'Dó em 3 lugares do braço (as inversões). Toque cada desenho e escute.'},
+tAm:{name:'Tríades de Lá menor',s:[[],[],[],[5,9,14],[5,10,13],[5,8,12]],root:9,arp:1,noimp:1,
+ ord:[[3,5],[4,5],[5,5],[3,9],[4,10],[5,8],[3,14],[4,13],[5,12]],_fg:{'3_5':1,'4_5':1,'5_5':1,'3_9':2,'4_10':3,'5_8':1,'3_14':3,'4_13':2,'5_12':1},
+ lead:'Lá menor nas cordas 3, 2 e 1, em três lugares do braço. Escute: o som do acorde é o mesmo, só muda a altura.'},
+b1:{name:'Escala blues forma 1',s:[[5,8],[5,6,7],[5,7],[5,7,8],[5,8],[5,8]],root:9,nw:[3],fam:'p',fl:1,
+ lead:'A pentatônica com uma nota a mais, a "blue note" (azul claro). Ela é de passagem: toque e siga para a vizinha.'},
+pM:{name:'Penta maior de Lá',s:[[2,5],[2,4],[2,4],[2,4],[2,5],[2,5]],root:9,fam:'b',
+ lead:'A pentatônica maior: um som mais alegre. No blues em Lá, dá para misturar com a escala blues.'},
+n1:{name:'Lá menor natural forma 1',s:[[5,7,8],[5,7,8],[5,7],[4,5,7],[5,6,8],[5,7,8]],root:9,nw:[11,5],fam:'m',
+ lead:'É o desenho de Dó maior forma 1, mas a tônica agora é Lá: escala menor natural. As amarelas são as 2 notas a mais que a penta.'},
+n2:{name:'Lá menor natural forma 2',s:[[7,8,10],[7,8,10],[7,9,10],[7,9,10],[8,10],[7,8,10]],root:9,nw:[11,5],fam:'m',
+ lead:'O desenho de Dó maior forma 2 com a tônica em Lá. Mesmas notas, outro lugar do braço.'},
+aAm2:{name:'Arpejo de Lá menor forma 2',s:[[8],[7],[7,10],[9],[10],[8]],root:9,arp:1,noimp:1,
+ lead:'O arpejo de Lá menor em outra região do braço, dentro da forma 2.'},
+aC2:{name:'Arpejo de Dó maior forma 2',s:[[8],[7,10],[10],[9],[8],[8]],root:0,arp:1,noimp:1,
+ lead:'O arpejo de Dó maior na mesma região: compare com o de Lá menor.'}
 };
-const CH={C:'x32010',Dm:'xx0231',Em:'022000',F:'xx3211',G:'320003',Am:'x02210','B°':'x2343x',Bm:'xx4432',D:'xx0232','F#°':'xx421x'};
+const CH={C:'x32010',Dm:'xx0231',Em:'022000',F:'xx3211',G:'320003',Am:'x02210','B°':'x2343x',Bm:'xx4432',D:'xx0232','F#°':'xx421x',
+ A5:'x022xx',D5:'xx023x',E5:'022xxx',G5:'355xxx',C5:'x355xx',Bb:'x13331',Gm:'355333',Cm:'x35543',
+ A:'x02220',E:'022100',Dsus2:'xx0230',Dsus4:'xx0233',Asus2:'x02200',Asus4:'x02230',Cadd9:'x32030',A7:'x02020',D7:'xx0212',E7:'020100'};
+const BAR={Bb:1,Gm:1,Cm:1};
 const DEG=['I','ii','iii','IV','V','vi','vii°'];
 const QUAL=['maior','menor','menor','maior','maior','menor','diminuto'];
 const FIELDS={'Dó':['C','Dm','Em','F','G','Am','B°'],'Sol':['G','Am','Bm','C','D','Em','F#°']};
@@ -432,10 +477,22 @@ const BLOCKS=[
 {t:'Escala maior',d:'Dó maior 1 e 2 · campo de Sol',forms:['m1','m2'],techs:['sld'],chords:['G','C','D','Em','Am','Bm'],progs:[['G','D','Em','C'],['Em','C','G','D'],['Am','D','G']],fields:['Dó','Sol'],
  prova:['Escala de Dó maior formas 1 e 2, a 80 bpm','G–D–Em–C sem parar','ii–V–I em Sol (Am–D–G)','Explicar quais 2 notas a escala maior acrescenta à pentatônica']},
 {t:'Mestre do campo',d:'Dó maior 3 a 5 · F#° · os dois campos',forms:['m3','m4','m5'],techs:['bnd'],chords:['F#°'],progs:[['G','Am','Bm','C','D','Em','F#°'],['C','G','Am','F'],['G','D','Em','C']],fields:['Dó','Sol'],
- prova:['As 5 formas da escala de Dó maior','Os 7 acordes de Sol em ordem','I–V–vi–IV em Dó e em Sol','Show final para a família: progressão + improviso']}
+ prova:['As 5 formas da escala de Dó maior','Os 7 acordes de Sol em ordem','I–V–vi–IV em Dó e em Sol','Show final para a família: progressão + improviso']},
+{t:'Power chord e pestana',d:'Power chord · palm mute · pestana · penta de ponta a ponta',forms:['pd','pg'],techs:['pm'],xc:'A',guide:'cel',
+ chords:['E5','G5','A5','C5','D5','Bb','Gm','Cm'],progs:[['E5','G5','A5','C5'],['A5','C5','D5','G5'],['Bb','Gm','Cm','F'],['Gm','Cm','D']],fields:[],
+ prova:['Riff de power chords com palm mute (E5–G5–A5–C5)','Bb–Gm–Cm–F com pestana, 4 voltas sem parar','Penta de ponta a ponta, subindo e descendo, a 70 bpm','1 minuto de improviso com ritmo fixo']},
+{t:'Tríades',d:'Arpejos · tríades com inversões · sus2, sus4 e add9',forms:['aC','aAm','tC','tAm'],techs:[],xc:'B',guide:'tema',
+ chords:['A','E','Dsus2','Dsus4','Asus2','Asus4','Cadd9'],progs:[['D','Dsus4','D','Dsus2'],['A','Asus4','A','Asus2'],['Cadd9','G','Em','Dsus4']],fields:[],
+ prova:['Arpejos de Dó maior e de Lá menor, a 70 bpm','Tríades de Dó nas três posições','Cadd9–G–Em–Dsus4 sem parar','Tocar um tema curto e depois uma variação dele']},
+{t:'Blues',d:'Escala blues · penta maior · blues de 12 compassos',forms:['b1','pM'],techs:['dst','pbr'],xc:'C',guide:'pr',
+ chords:['A7','D7','E7'],progs:[['A7','D7','E7','A7'],['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7']],fields:[],
+ prova:['Blues de 12 compassos em Lá, 2 voltas sem parar','Escala blues forma 1 a 80 bpm','Double stops e pré-bend limpos','Solo de 2 voltas no blues, conversando com a base']},
+{t:'Menor natural',d:'Lá menor natural · arpejos em duas formas · campo menor',forms:['n1','n2','aAm2','aC2'],techs:['trl'],xc:'D',guide:'alvo',
+ chords:[],progs:[['Am','G','F','G'],['Am','Dm','Em','Am'],['Am','B°','C','Dm','Em','F','G']],fields:[],
+ prova:['Lá menor natural formas 1 e 2 a 80 bpm','Os 7 acordes do campo de Lá menor, subindo e descendo','Arpejo de Lá menor nas duas formas','Balada menor com solo, caindo nas notas do acorde']}
 ];
-const UCOL=['#ea580c','#d6336c','#1c7ed6','#7048e8'];
-const ROAD=[['Pestana e todos os tons','Power chord, palm mute, pestana e pentatônica em qualquer tom'],['Tríades','Arpejos de tríade e tríades com inversões'],['Blues','Escala blues, 12 compassos, double stops e shuffle'],['Menor natural (eólio)','Campo menor e arpejos nas 5 formas do braço'],['Tétrades','Acordes e arpejos com sétima, ritmo de funk'],['Palhetada rápida','Palhetada alternada e de economia, 3 notas por corda'],['Menor harmônica','V7 no tom menor, arpejo dim7, sweep em 3 cordas'],['Modos 1','Jônio, dórico e mixolídio; hybrid picking'],['Modos 2','Frígio, lídio, eólio e lócrio'],['Tapping e harmônicos','Tapping com uma mão, harmônicos naturais e artificiais'],['Empréstimo modal','Acordes de outros modos e menor melódica'],['Sweep completo','Arpejos em 5 cordas e legato rápido'],['Two-hand tapping','Tapping com as duas mãos'],['Harmonia avançada','Acordes com 9, 11 e 13'],['Composição','Criar a sua própria música'],['Show final','Repertório completo e transcrição']];
+const UCOL=['#ea580c','#d6336c','#1c7ed6','#7048e8','#5c7a1f','#0b7285','#364fc7','#a61e4d'];
+const ROAD=[['Tétrades','Acordes e arpejos com sétima, ritmo de funk'],['Palhetada rápida','Palhetada alternada e de economia, 3 notas por corda'],['Menor harmônica','V7 no tom menor, arpejo dim7, sweep em 3 cordas'],['Modos 1','Jônio, dórico e mixolídio; hybrid picking'],['Modos 2','Frígio, lídio, eólio e lócrio'],['Tapping e harmônicos','Tapping com uma mão, harmônicos naturais e artificiais'],['Empréstimo modal','Acordes de outros modos e menor melódica'],['Sweep completo','Arpejos em 5 cordas e legato rápido'],['Two-hand tapping','Tapping com as duas mãos'],['Harmonia avançada','Acordes com 9, 11 e 13'],['Composição','Criar a sua própria música'],['Show final','Repertório completo e transcrição']];
 const KEY='trilha-guitarra-v1';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -447,9 +504,12 @@ const pk=p=>p.join('-');
 const $=id=>document.getElementById(id);
 
 /* ---------- estado ---------- */
-function blank(){return {v:2,name:'',pin:'',block:1,xp:[],sess:{},play:{},goal:20,goalHit:{},forms:{},progs:{},quiz:{},seen:{},tech:{},lv:{1:today()},quizDay:{},sndTip:0,streakSeen:'',fgView:1,tun:'pad',treino:{},prizes:{week:'Escolher o jantar de sexta',1:'Palhetas novas',2:'Uma música à escolha para aprender',3:'Um jogo de cordas novo',4:'Prêmio grande combinado com a família'},log:[],upd:0}}
+function blank(){return {v:2,name:'',pin:'',block:1,xp:[],sess:{},play:{},goal:20,goalHit:{},forms:{},progs:{},quiz:{},seen:{},tech:{},lv:{1:today()},quizDay:{},sndTip:0,streakSeen:'',fgView:1,tun:'pad',treino:{},xc:{},gi:{},prizes:{week:'Escolher o jantar de sexta',1:'Palhetas novas',2:'Uma música à escolha para aprender',3:'Um jogo de cordas novo',4:'Prêmio grande combinado com a família',5:'Uma correia nova',6:'Um passeio à escolha',7:'Uma música à escolha para aprender',8:'Prêmio grande combinado com a família'},log:[],upd:0}}
 let S=blank();
+/* Campos novos dentro de objetos (ex.: prêmios dos níveis 5 a 8) entram sem apagar o que já foi salvo. */
+function fixS(){const b=blank();S.prizes=Object.assign({},b.prizes,S.prizes||{});S.xc=S.xc||{};S.gi=S.gi||{}}
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
+fixS();
 let docRef=null,remoteOk=false,pushT=null,chain=Promise.resolve();
 function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  if(docRef&&remoteOk){clearTimeout(pushT);pushT=setTimeout(()=>{const body={state:JSON.stringify(S),upd:S.upd};chain=chain.then(()=>docRef.set(body)).catch(()=>{})},1500)}}
@@ -459,7 +519,7 @@ function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))
  const id=await user.id();docRef=db.collection('data/users/'+id).doc('progresso');
  const snap=await docRef.get();
  if(snap.exists){const r=snap.data();const rs=r&&r.state?JSON.parse(r.state):null;
-  if(rs&&(rs.upd||0)>(S.upd||0)){S=Object.assign(blank(),rs);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!UI.les)render()}}
+  if(rs&&(rs.upd||0)>(S.upd||0)){S=Object.assign(blank(),rs);fixS();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!UI.les)render()}}
  if(!snap.metadata||!snap.metadata.fromCache||snap.exists){remoteOk=true;if(S.pin&&(!snap.exists||(S.upd||0)>((snap.data()||{}).upd||0)))save()}
 }catch(e){}})();
 
@@ -489,15 +549,17 @@ function showStreak(go){modal(streakHTML(go));if(!go)return;chime();if(MARCOS.in
 function scrollCur(){const c=document.querySelector('.node.cur');if(c)c.scrollIntoView({block:'center'});else window.scrollTo(0,0)}
 function maybeStreak(){const t=today();if(S.sess[t]&&S.streakSeen!==t&&!UI.les){S.streakSeen=t;save();showStreak(true)}}
 const minsToday=()=>Math.floor((S.play[today()]||0)/60);
-const curB=()=>Math.min(S.block,4);
+const curB=()=>Math.min(S.block,BLOCKS.length);
 const unlocked=key=>{const out=[];BLOCKS.slice(0,curB()).forEach(b=>b[key].forEach(x=>{if(!out.includes(x))out.push(x)}));return out};
 const unlockedProgs=()=>{const out=[];BLOCKS.slice(0,curB()).forEach(B=>B.progs.forEach(p=>{if(!out.some(q=>pk(q)===pk(p)))out.push(p)}));return out};
 const daysIn=b=>{const s=S.lv[b]||today();return Object.keys(S.sess).filter(k=>k>=s).length};
-const progLabel=p=>p.length>4?'Os 7 acordes de '+(p[0]==='C'?'Dó':'Sol'):p.join(' ');
+const progLabel=p=>p.length===12?'Blues de 12 compassos':p.length>4?'Os 7 acordes de '+({C:'Dó',G:'Sol',Am:'Lá menor'}[p[0]]||p[0]):p.join(' ');
 function reqs(b){const B=BLOCKS[b-1];const n=daysIn(b);const r=[{t:'Dias de treino neste nível: '+Math.min(n,10)+' de 10',ok:n>=10}];
  B.forms.forEach(f=>r.push({t:FORMS[f].name,ok:(S.forms[f]||0)>=TARGET,k:'f:'+f}));
  B.progs.forEach(p=>r.push({t:progLabel(p),ok:(S.progs[pk(p)]||0)>=2,k:'p:'+pk(p)}));
  (B.techs||[]).forEach(t=>r.push({t:'Técnica: '+TECHS[t].name,ok:!!(S.tech||{})[t],k:'t:'+t}));
+ if(B.xc)r.push({t:'Troca de corda: grupo '+B.xc,ok:!!S.xc[B.xc],k:'x:'+B.xc});
+ if(B.guide)r.push({t:'Improviso: '+GUIDE[B.guide].n,ok:!!S.gi[B.guide],k:'g:'+B.guide});
  r.push({t:'Quiz com 80% ou mais',ok:(S.quiz[b]||0)>=80,k:'q'});return r}
 
 /* ---------- desenhos ---------- */
@@ -515,19 +577,21 @@ function fingersOf(f){if(f.easy)return null;if(f._fg)return f._fg;const all=f.s.
   frs.forEach((fr,k)=>out[si+'_'+fr]=g[k])});return f._fg=out}
 const FGN=['','indicador','médio','anelar','mínimo'];
 function fretSVG(f,showFg){const fg=showFg?fingersOf(f):null;const all=f.s.flat();const lo=Math.min(...all),hi=Math.max(...all);const a=Math.max(0,lo-1),n=hi+1-a;
- const W=380,L=30,R=10,T=20,G=34,H=T+G*5+32,fw=(W-L-R)/n;let g='';
+ const W=380,L=30,R=10,T=20,G=34,H=T+G*5+40,fw=(W-L-R)/n;let g='';
  for(let i=0;i<6;i++){const y=T+i*G;g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--muted)" stroke-width="${1+i*.35}"/><text x="${L-13}" y="${y+4}" font-size="12" text-anchor="middle" fill="var(--muted)" font-weight="700">${SNM(5-i)}</text>`}
  for(let k=0;k<=n;k++){const x=L+k*fw;g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${T+G*5}" stroke="var(--muted)" stroke-width="${a+k===0?5:1.5}"/>`;
-  if(k<n)g+=`<text x="${x+fw/2}" y="${T+G*5+21}" font-size="13" font-weight="700" text-anchor="middle" fill="var(--muted)">${a+k+1}</text>`}
+  if(k<n)g+=`<text x="${x+fw/2}" y="${T+G*5+30}" font-size="13" font-weight="700" text-anchor="middle" fill="var(--muted)">${a+k+1}</text>`}
  f.s.forEach((frs,si)=>{const y=T+(5-si)*G;frs.forEach(fr=>{const pc=(OPEN[si]+fr)%12;const x=L+(fr-a-.5)*fw;const rt=pc===f.root,nw=f.nw&&f.nw.includes(pc);
-  g+=`<g class="fd" id="fd${si}_${fr}"><circle cx="${x}" cy="${y}" r="13.5" fill="${rt?'var(--pri)':nw?'#e8a900':'var(--ink)'}"/><text x="${x}" y="${y+4.5}" font-size="13" font-weight="700" text-anchor="middle" fill="${nw?'#1d1416':'var(--bg)'}" ${fg?'font-size="15" font-weight="800"':''}>${fg?fg[si+'_'+fr]:NOTES[pc]}</text></g>`})});
+  g+=`<g class="fd" id="fd${si}_${fr}"><circle cx="${x}" cy="${y}" r="13.5" fill="${rt?'var(--pri)':nw?'#dbe4ff':'var(--ink)'}"/><text x="${x}" y="${y+4.5}" font-size="13" font-weight="700" text-anchor="middle" fill="${nw?'#364fc7':'var(--bg)'}" ${fg?'font-size="15" font-weight="800"':''}>${fg?fg[si+'_'+fr]:f.fl?LTF[pc]:NOTES[pc]}</text></g>`})});
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(f.name)}">${g}</svg>`}
-function chordSVG(name){const sh=CH[name];const X0=18,DX=15,Y0=26,DY=19;let g=`<rect x="${X0}" y="${Y0-3}" width="${DX*5}" height="5" fill="var(--ink)"/>`;
+function chordSVG(name){const sh=CH[name],bm=Math.min(...[...sh].filter(c=>c>'0'&&c<='9').map(Number));const X0=18,DX=15,Y0=26,DY=19;let g=`<rect x="${X0}" y="${Y0-3}" width="${DX*5}" height="5" fill="var(--ink)"/>`;
  for(let i=0;i<6;i++)g+=`<line x1="${X0+i*DX}" x2="${X0+i*DX}" y1="${Y0}" y2="${Y0+DY*5}" stroke="var(--muted)" stroke-width="1.4"/>`;
  for(let k=1;k<=5;k++)g+=`<line x1="${X0}" x2="${X0+DX*5}" y1="${Y0+k*DY}" y2="${Y0+k*DY}" stroke="var(--muted)" stroke-width="1.2"/>`;
  [...sh].forEach((c,i)=>{const x=X0+i*DX;if(c==='x')g+=`<text x="${x}" y="${Y0-9}" font-size="13" text-anchor="middle" fill="var(--muted)">×</text>`;
   else if(c==='0')g+=`<circle cx="${x}" cy="${Y0-13}" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`;
-  else g+=`<circle cx="${x}" cy="${Y0+(+c-.5)*DY}" r="6.5" fill="var(--pri)"/>`});
+  else if(!(BAR[name]&&+c===bm))g+=`<circle cx="${x}" cy="${Y0+(+c-.5)*DY}" r="6.5" fill="var(--pri)"/>`});
+ if(BAR[name]){const xs=[...sh].map((c,i)=>+c===bm?i:-1).filter(i=>i>=0),x1=X0+xs[0]*DX,x2=X0+xs[xs.length-1]*DX;
+  g+=`<rect x="${x1-6.5}" y="${Y0+(bm-.5)*DY-6.5}" width="${x2-x1+13}" height="13" rx="6.5" fill="var(--pri)"/>`}
  return `<svg viewBox="0 0 110 128" role="img" aria-label="Acorde ${esc(name)}">${g}</svg>`}
 function miniRing(p){const C=2*Math.PI*9;return `<svg class="mr" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="12" cy="12" r="9" fill="none" stroke="${p>=1?'var(--ok)':'var(--gold)'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,p))}" transform="rotate(-90 12 12)"/></svg>`}
 function ring(p,txt){const C=2*Math.PI*34;return `<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="${p>=1?'var(--ok)':'var(--gold)'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*Math.min(1,p)} ${C}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">${txt}</text></svg>`}
@@ -583,7 +647,7 @@ const M={ctx:null,on:false,bpm:60,sub:1,step:0,next:0,t:null,cb:null,tone:null,m
    a penta maior de Dó tem as mesmas notas da penta de Lá menor, e Lá menor natural as mesmas de Dó maior.
    fam: 'p' = desenhos da pentatônica, 'm' = desenhos de Dó maior. root: tônica acesa em laranja. */
 const STY={rock:{n:'Rock em Lá menor',prog:['Am','F','C','G'],bpm:90,root:9,fam:'pm',esc:'Pentatônica de Lá menor ou Lá menor natural'},
- blues:{n:'Shuffle blues em Lá',prog:['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'],bpm:80,swing:1,root:9,fam:'p',esc:'Pentatônica de Lá menor (blues)'},
+ blues:{n:'Shuffle blues em Lá',prog:['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'],bpm:80,swing:1,root:9,fam:'pb',esc:'Escala blues de Lá, penta de Lá menor ou penta maior de Lá'},
  pop:{n:'Pop em Dó maior',prog:['C','G','Am','F'],bpm:76,root:0,fam:'pm',esc:'Dó maior ou penta maior de Dó'},
  balada:{n:'Balada em Dó',prog:['C','Em','F','G'],bpm:66,root:0,fam:'pm',esc:'Penta maior de Dó (mesmas notas da penta de Lá menor) ou Dó maior'},
  funk:{n:'Funk em Lá menor',prog:['Am7','Am7','D7','D7'],bpm:96,root:9,fam:'p',esc:'Pentatônica de Lá menor (blues)'},
@@ -629,9 +693,51 @@ function bandFor(st){const S0=STY[st],BS=styBS(st);return(s,t)=>{const c=M.ctx;i
  else if(st==='metal'){Bd.kick(c,t);if(i===2||i===6)Bd.snare(c,t);if(i%2===0)Bd.hat(c,t,.12);Bd.bass(c,t,bm,e*.5);Bd.pad(c,t,[bm+12,bm+19],e*.45,.05)}
  else if(st==='rnr'){const BO=[0,4,7,9,10,9,7,4];if(i===0||i===4)Bd.kick(c,t);if(i===2||i===6)Bd.snare(c,t);Bd.hat(c,t);Bd.bass(c,t,bm+BO[i],e*.9);if(i===2||i===6)Bd.pad(c,t,pm,.14,.05)}
  else{if(i===0||i===5)Bd.kick(c,t);if(i===4)Bd.snare(c,t);if(i%2===0)Bd.hat(c,t,.1);if(i===0)Bd.bass(c,t,bm,e*3.8);if(i===4)Bd.bass(c,t,bm+7,e*3.8);if(i===0)Bd.pad(c,t,pm,e*8,.035);M.pluck(t,hz(64+((ct[i%ct.length]-4+12)%12)))}}}
+/* Improviso guiado, em passos tirados de Turi Collura, "Improvisação" vol. 1 (docs/Modelos): célula rítmica (cap. 4),
+   tema e variação (cap. 2), pergunta e resposta (cap. 3) e nota-alvo (cap. 2 e 4). O tema e as frases do app são originais
+   (as frases são sorteadas dentro do desenho). Notas: [colcheia dentro de 2 compassos, corda (6 = 0), casa]. */
+const GUIDE={
+ cel:{n:'Improviso com ritmo fixo',short:'Ritmo fixo',style:'rock',form:'p1',steps:[
+  {title:'Ritmo 1',lead:'Toque só quando o quadradinho laranja acender. Nas 2 primeiras voltas o app toca junto. Depois é com você.',cell:[0,2,4,5,6],bars:18},
+  {title:'Ritmo 2',lead:'Outro ritmo, mesmo jogo. O ritmo não muda; as notas você escolhe.',cell:[0,1,2,4],bars:18}]},
+ tema:{n:'Tema e variação',short:'Tema',style:'balada',form:'p1',theme:[[0,4,5],[2,3,7],[4,3,5],[8,3,7],[10,4,5],[12,4,8]],steps:[
+  {title:'Ouça o tema',lead:'Um tema curto, de 2 compassos. A bolinha acende em cada nota que o app toca.',demo:1,all:1,bars:4},
+  {title:'Toque o tema',lead:'Agora toque junto com o app, seguindo as bolinhas que acendem.',all:1,bars:8},
+  {title:'Variação',lead:'Ouça o tema e toque de novo, mudando o ritmo ou uma nota.',bars:16}]},
+ pr:{n:'Pergunta e resposta',short:'Pergunta e resposta',style:'blues',form:'b1',steps:[
+  {title:'Pergunta e resposta',lead:'O app faz uma pergunta de 2 compassos e você responde com outra frase. Termine a resposta na bolinha laranja (Lá).',bars:8},
+  {title:'O blues inteiro',lead:'Duas voltas do blues de 12 compassos, sempre conversando com o app.',bars:24}]},
+ alvo:{n:'Nota-alvo',short:'Nota-alvo',style:'rock',form:'n1',steps:[
+  {title:'Só as notas do acorde',lead:'Toque só as bolinhas com anel dourado: são as notas do acorde de agora. Quando o acorde troca, elas mudam.',bars:12},
+  {title:'Nota-alvo',lead:'Improvise à vontade, mas termine cada frase numa bolinha com anel dourado. No último tempo, o próximo alvo pisca.',bars:24}]}};
+function formUp(f){const F=FORMS[f];if(F.ord)return F.ord.slice();const up=[];F.s.forEach((frs,si)=>frs.forEach(fr=>up.push([si,fr])));return up}
+function genPhrase(f,root,sw){const up=formUp(f),pc=x=>(OPEN[x[0]]+x[1])%12;
+ const R=sw?[[0,2,4,6,8],[0,4,6,8,12],[0,2,4,8,10]]:[[0,2,4,6,8],[0,2,3,4,8],[0,1,2,4,6,8],[0,2,4,5,6,10]];
+ let k=Math.floor(up.length/2)+Math.floor(Math.random()*3)-1;const out=pick(R).map((e,j)=>{if(j)k=Math.max(0,Math.min(up.length-1,k+pick([-2,-1,-1,1,1,2])));return[e,...up[k]]});
+ const L=out[out.length-1];if(pc(L.slice(1))===root){const j=k>0?k-1:k+1;out[out.length-1]=[L[0],...up[j]]}return out}
+function gSetup(s){const G=GUIDE[s.g],up=formUp(s.form),root=STY[s.style].root,rs=up.filter(x=>(OPEN[x[0]]+x[1])%12===root);
+ return{id:s.g,style:s.style,form:s.form,cell:s.cell||[],theme:G.theme||[],all:!!s.all,ph:{},rn:rs[Math.floor(rs.length/2)]||up[0]}}
+function gAt(s){const g=UI.ig;if(!g)return null;const BS=styBS(g.style),bar=Math.floor(s/BS);if(bar<1)return null;
+ const u=bar-1,unit=u>>1,pos=(u%2)*BS+s%BS;let app=false,ph=[];
+ if(g.id==='cel'){app=u<2;if(app&&g.cell.includes(s%BS))ph=[[pos,...g.rn]]}
+ else if(g.id==='tema'){app=g.all||unit%2===0;if(app)ph=g.theme}
+ else if(g.id==='pr'){app=unit%2===0;if(app)ph=g.ph[unit]||(g.ph[unit]=genPhrase(g.form,STY[g.style].root,!!STY[g.style].swing))}
+ return{bar,app,n:ph.filter(x=>x[0]===pos)}}
+function impTone(s){const a=gAt(s);return a&&a.n.length?hz(MIDI[a.n[0][1]]+a.n[0][2]):null}
+function gStep(s){const g=UI.ig;if(!g)return;const a=gAt(s),el=$('gturn');if(!a)return;const BS=styBS(g.style),i=s%BS;
+ const say=(t,c)=>{if(el&&el.textContent!==t){el.textContent=t;el.className='gturn '+c}const fb=$('fb');if(fb){fb.classList.toggle('gapp',c==='app');fb.classList.toggle('gyou',c==='you')}};
+ document.querySelectorAll('.fd.hit').forEach(x=>x.classList.remove('hit'));a.n.forEach(x=>{const d=$('fd'+x[1]+'_'+x[2]);if(d)d.classList.add('hit')});
+ if(g.id==='cel')document.querySelectorAll('#gcell span').forEach((x,j)=>x.classList.toggle('now',j===i));
+ if(g.id==='alvo'){const S0=STY[g.style],L=S0.prog.length,nx=S0.prog[a.bar%L],last=i>=BS-styPer(g.style);
+  document.querySelectorAll('.fd').forEach(d=>{const [si,fr]=d.id.slice(2).split('_').map(Number);d.classList.toggle('nxt',last&&CT[nx].includes((OPEN[si]+fr)%12))});
+  say(last?'Próximo: '+nx:'Mire no dourado','you')}
+ else say(a.app?'Ouça':'Sua vez',a.app?'app':'you')}
+function dur(s){const sec=Math.round(s.bars*styM(s.style).n*60/STY[s.style].bpm/(styM(s.style).u===8?2:1));return sec<50?sec+' s':'≈ '+Math.max(1,Math.round(sec/60))+' min'}
+function gHTML(s){if(!s||!s.g)return '';const first=s.g==='alvo'?'Mire no dourado':'Ouça';
+ return `<div class="gtw"><span class="gturn ${s.g==='alvo'?'you':'app'}" id="gturn">${first}</span></div>`+(s.g==='cel'?`<div class="gcell" id="gcell">${['1','e','2','e','3','e','4','e'].map((t,i)=>`<span><i class="${s.cell.includes(i)?'on':''}"></i>${t}</span>`).join('')}</div>`:'')}
 function impStep(s){const S0=STY[UI.istyle],ci=$('ci'),BS=styBS(UI.istyle),per=styPer(UI.istyle),n=styM(UI.istyle).n,bar=Math.floor(s/BS),i=s%BS;
  if(bar===0){if(ci&&i%per===0)ciShow(ci,n-i/per);lights(n,k=>k===i/per);return}
- if(ci)ci.classList.remove('on');if(i%per===0)lights(n,k=>k===i/per);if(i!==0)return;
+ gStep(s);if(ci)ci.classList.remove('on');if(i%per===0)lights(n,k=>k===i/per);if(i!==0)return;
  const L=S0.prog.length,c=(bar-1)%L,ch=S0.prog[c],nx=S0.prog[(c+1)%L];$('icn').textContent=ch;$('inx').textContent=nx;$('ibar').textContent='Compasso '+(c+1)+' de '+L;
  const ct=CT[ch];document.querySelectorAll('.fd').forEach(g=>{const [si,fr]=g.id.slice(2).split('_').map(Number);g.classList.toggle('ct',ct.includes((OPEN[si]+fr)%12))})}
 function tone(f){let c=M.ctx;try{if(!c){c=M.ctx=new(window.AudioContext||window.webkitAudioContext)()}c.resume()}catch(e){return}const t=c.currentTime+.02;
@@ -694,13 +800,13 @@ const SEQS={reta:{n:'Reta',l:'Sobe todas as notas e desce todas.'},
  /* Padrões 4 e 5 de "Patterns para Escalas Pentatônicas", Alex Meister, Apostila 1, p. 88 (docs/Modelos). Só na pentatônica (2 notas por corda). */
  vv:{n:'Vai e volta',pent:1,l:'Grupos de 4: 2ª, 1ª, 3ª, 2ª nota (ex.: casas 8-5 na corda 6, 5 na corda 5, 8 na corda 6). Depois sobe uma corda e repete.'},
  zz:{n:'Zigue-zague',pent:1,l:'Alterna duas cordas: 3ª, 1ª, 4ª, 2ª nota (ex.: 5 na corda 5, 5 na corda 6, 7 na corda 5, 8 na corda 6). Depois sobe uma corda.'}};
-const seqsFor=f=>Object.keys(SEQS).filter(q=>!SEQS[q].pent||f[0]==='p');
-function scaleSeq(f,t){const up=[];f.s.forEach((frs,si)=>frs.forEach(fr=>up.push([si,fr])));if(!t||t==='reta'||!SEQS[t])return up.concat(up.slice(1,-1).reverse());
+const seqsFor=f=>FORMS[f].arp?['reta']:Object.keys(SEQS).filter(q=>!SEQS[q].pent||'pb'.includes(f[0]));
+function scaleSeq(f,t){const up=f.ord?f.ord.slice():[];if(!f.ord)f.s.forEach((frs,si)=>frs.forEach(fr=>up.push([si,fr])));if(!t||t==='reta'||!SEQS[t])return up.concat(up.slice(1,-1).reverse());
  const dn=up.slice().reverse(),out=[];
  if(t==='vv'||t==='zz'){[up,dn].forEach(arr=>{for(let k=0;k+(t==='vv'?2:3)<arr.length;k+=2)(t==='vv'?[k+1,k,k+2,k+1]:[k+2,k,k+3,k+1]).forEach(i=>out.push(arr[i]))});return out}
  const grp=t==='t3'?k=>[k,k+2]:k=>[...Array(t==='g3'?3:4)].map((_,i)=>k+i),span=t==='t3'?2:t==='g3'?2:3;
  [up,dn].forEach(arr=>{for(let k=0;k+span<arr.length;k++)grp(k).forEach(i=>out.push(arr[i]))});return out}
-function seqForBlock(f){if(FORMS[f].easy)return null;const b=BLOCKS.findIndex(B=>B.forms.includes(f))+1;return b===2?'g3':b===3?'g4':b>=4?'t3':null}
+function seqForBlock(f){if(FORMS[f].easy||FORMS[f].arp)return null;const b=BLOCKS.findIndex(B=>B.forms.includes(f))+1;return b===2?'g3':b===3?'g4':b===5?'vv':b===7?'zz':b>=4?'t3':null}
 function setupPlayer(o){Object.assign(P,{kind:o.kind,form:o.form,prog:o.prog,bpm:o.bpm,sub:o.sub||1,beats:o.beats||4,laps:o.laps||Infinity,demo:!!o.demo,onEnd:o.onEnd||null,st:o.seq||'reta',seq:o.form?scaleSeq(FORMS[o.form],o.seq):null,last:null})}
 /* Mão esquerda vista pela palma (polegar à esquerda, dedos 1→4 da esquerda para a direita, como no braço). Estilo do mascote: vetor chapado, sem contorno,
    cor base + plano de sombra do lado direito + filete de luz do lado esquerdo + sombra suave no chão. */
@@ -749,7 +855,7 @@ function fgBar(f){return fingersOf(f)?`<div class="fgt"><div class="fgs" role="g
 function playerHTML(){if(P.kind==='scale'){const f=FORMS[P.form];
   return `<div class="pl"><div class="ci" id="ci"></div><div class="ro"><div class="ro1" id="ro1">${P.demo?'<small>Olhe e escute</small>':roTxt(P.seq[0],'primeira nota')}</div>${fgBar(f)}</div><div class="ro2" id="ro2">${P.laps===Infinity?'':'Volta 1 de '+P.laps}</div>
   <div class="fb" id="fb">${fretSVG(f,fgOn(f))}</div><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
-  <p class="muted" id="fgleg">${fgOn(f)?'Número = dedo da mão esquerda. ':''}Laranja = ${f.root===9?'Lá (A)':'Dó (C)'}, a tônica.${f.nw?' Amarelo escuro = Si e Fá, as notas que a pentatônica não tem.':''} e = corda 1 (Mi agudo), em cima.</p></div>`}
+  <p class="muted" id="fgleg">${fgOn(f)?'Número = dedo da mão esquerda. ':''}Laranja = ${PTN[f.root]} (${NOTES[f.root]}), a tônica.${f.nw?' Azul claro = '+(f.nw.includes(3)?'Mi♭, a "blue note": toque e siga para a vizinha.':f.nw.map(x=>PTN[x]).join(' e ')+', as notas que a pentatônica não tem.'):''} e = corda 1 (Mi agudo), em cima.</p></div>`}
  if(P.kind==='chord'){const p=P.prog;
   return `<div class="pl"><div class="ci" id="ci"></div><div class="cg"><div class="curc"><div class="cn" id="cn">${esc(p[0])}</div><div id="cd">${chordSVG(p[0])}</div></div>
   <div class="nxc" id="nxc"><span class="muted" style="margin:0">próximo</span><b id="nn">${esc(p[1%p.length])}</b><div id="nd">${chordSVG(p[1%p.length])}</div><span class="nt" id="nt">troca em ${P.beats}</span></div></div>
@@ -766,7 +872,7 @@ function exName(){if(UI.les&&!UI.les.done){const st=UI.les.steps[UI.les.i];if(st
 function ciShow(ci,k){if(!ci)return;const first=!ci.classList.contains('on')||!ci.querySelector('.cnm');
  if(first){const nm=exName();ci.innerHTML=(nm?`<span class="cnm">Agora você vai tocar<b>${esc(nm).split(' · ').join('<br>')}</b></span>`:'')+'<span class="cnum"></span>';ci.classList.add('on')}
  const n=ci.querySelector('.cnum');if(n.textContent!==String(k)){const c=n.cloneNode();c.textContent=k;n.replaceWith(c)}}
-function playerStop(){techStop();M.stop();const fb=$('fb');if(fb)fb.classList.remove('run');const ci=$('ci');if(ci)ci.classList.remove('on')}
+function playerStop(){techStop();M.stop();UI.ig=null;document.querySelectorAll('.les.going,.fb.gapp,.fb.gyou').forEach(x=>x.classList.remove('going','gapp','gyou'));const fb=$('fb');if(fb)fb.classList.remove('run');const ci=$('ci');if(ci)ci.classList.remove('on')}
 function lights(n,cls){document.querySelectorAll('#beats i').forEach((x,i)=>x.classList.toggle('on',cls(i)))}
 function playerStep(s){const CI=P.kind==='click'?0:4*P.sub,ci=$('ci');
  if(s<CI){if(s%P.sub===0&&ci)ciShow(ci,4-s/P.sub);lights(4,i=>i===Math.floor(s/P.sub)%4);return}
@@ -861,6 +967,22 @@ vsw:{name:'Volume swell',short:'Volume swell',grp:2,lvl:14,win:[6,10],sub:1,
 };
 const KL={h:'Hammer-on',po:'Pull-off',sl:'Slide',bd:'Bend',vb:'Vibrato',rl:'Release',pb:'Pré-bend',x:'Nota abafada',pm:'Palm mute',nh:'Harmônico natural',ph:'Pinch harmonic',dv:'Alavanca para baixo',up:'Alavanca de volta',sw:'Volume swell',tap:'Tapping: mão direita',L:'Mão esquerda martela',hold:'Deixe soar'};
 const PKL={d:'⊓ Para baixo',u:'V Para cima',m:'Dedo médio (m)',a:'Dedo anelar (a)'};
+/* Troca de corda na palhetada alternada, nas cordas soltas. Fonte: mini-curso de guitarra em docs/Modelos,
+   "Exercícios de Palhetada": números = cordas (1 = Mi agudo), sempre ida e volta, grupos de 5, "dois dias cada grupo",
+   começando para baixo e depois para cima. Grupo A = exercícios A–E, B = F–J, C = L–P, D = Q, R, S, T e V
+   (o U está ilegível no original). Não entram na lista de técnicas (hide). */
+const XC={A:['1-2-3-4-5-6','1-1-2-2-3-3-4-4-5-5-6-6','1-1-1-2-2-2-3-3-3-4-4-4-5-5-5-6-6-6','1-1-1-1-2-2-2-2-3-3-3-3-4-4-4-4-5-5-5-5-6-6-6-6','1-2-1-2-2-3-2-3-3-4-3-4-4-5-4-5-5-6-5-6'],
+ B:['2-1-2-1-3-2-3-2-4-3-4-3-5-4-5-4-6-5-6-5','1-2-3-2-2-3-4-3-3-4-5-4-4-5-6','4-4-5-6-3-3-4-5-2-2-3-4-1-1-2-3','1-2-1-2-3-2-3-2-2-3-2-3-4-3-4-3-3-4-5-4-5-4-4-5-4-5-5-6','1-2-1-2-3-2-3-2-3-4-3-4-5-4-5-4-5-6-5-6'],
+ C:['1-2-2-3-4-4-5-6-6','1-1-2-3-3-4-5-5-6','1-2-2-2-3-4-4-4-5-6-6-6','1-1-1-2-3-3-3-4-5-5-5-6','6-5-4-5-4-3-4-3-2-3-2-1'],
+ D:['4-5-6-3-4-5-2-3-4-1-2-3','6-5-4-3-5-4-3-2-4-3-2-1','3-4-5-6-2-3-4-5-1-2-3-4','1-1-2-3-4-4-5-6','1-1-2-3-2-2-3-4-3-3-4-5-4-4-5-6']};
+/* ida e volta sem repetir as pontas; número par de notas para a palhetada alternar certinho ao recomeçar */
+function xcCycle(str){const a=str.split('-').map(Number),r=a.slice().reverse(),run=(x,v)=>{let n=0;while(n<x.length&&x[n]===v)n++;return n};
+ const ld=run(r,a[a.length-1]),tr=run(a,a[0]);
+ for(const c of [a.concat(r.slice(ld,r.length-tr)),a.concat(r.slice(ld)),a.concat(r)])if(c.length%2===0)return c}
+Object.keys(XC).forEach((g,gi)=>{const mk=(str,i,up)=>({name:'Troca de corda · grupo '+g+', nº '+(i+1)+(up?' (para cima)':''),short:'Troca de corda',grp:0,lvl:5+gi,win:[0,4],sub:2,hide:1,bpm:[60,70],
+  n:xcCycle(str).map((c,j)=>NN(c,0,(j%2)^up?'u':'d')),cap:'A palheta sempre alterna, até quando pula de corda.',
+  lead:'Siga a tablatura: cordas soltas, ida e volta.',chal:'Mais rápido, com todas as notas no mesmo volume.'});
+ XC[g].forEach((str,i)=>TECHS['x'+g+i]=mk(str,i,0));TECHS['x'+g+'u']=mk(XC[g][0],0,1)});
 const TG={id:null,raf:0,T0:0,d:1,e:1,loops:2,mode:'',onEnd:null,last:-1,lastLoop:-1};
 const ease=x=>x<0?0:x>1?1:1-(1-x)*(1-x);
 const isNew=m=>!CONT.includes(m.k);
@@ -973,26 +1095,29 @@ function nodesOf(n){const B=BLOCKS[n-1];const fs=B.forms.map(f=>({k:'f:'+f,ic:'s
  const ps=B.progs.map(p=>{const st=S.progs[pk(p)]||0;return{k:'p:'+pk(p),ic:'chord',lab:progLabel(p),done:st>=2,sub:st===1?' · 1 de 2':''}});
  const out=[];for(let i=0;i<Math.max(fs.length,ps.length);i++){if(fs[i])out.push(fs[i]);if(ps[i])out.push(ps[i])}
  (B.techs||[]).forEach(t=>out.push({k:'t:'+t,ic:'tec',lab:TECHS[t].short,done:!!(S.tech||{})[t]}));
+ if(B.xc)out.push({k:'x:'+B.xc,ic:'tec',lab:'Troca de corda',done:!!S.xc[B.xc]});
+ if(B.guide)out.push({k:'g:'+B.guide,ic:'play',lab:GUIDE[B.guide].short,done:!!S.gi[B.guide]});
  if(n===S.block&&out.every(x=>x.done))out.push({k:'d',ic:'flame',lab:'Treino do dia',done:!!(S.treino||{})[today()]});
  out.push({k:'q',ic:'quiz',lab:'Quiz do nível',done:(S.quiz[n]||0)>=80});out.push({k:'v',ic:'trophy',lab:'Prova do nível '+n,done:S.block>n});return out}
-function nextNode(){if(S.block>4)return null;const ns=nodesOf(S.block);return ns.find(x=>!x.done)||ns[ns.length-1]}
+function nextNode(){if(S.block>BLOCKS.length)return null;const ns=nodesOf(S.block);return ns.find(x=>!x.done)||ns[ns.length-1]}
 function buildTreino(){const b=curB(),B=BLOCKS[b-1],d=Object.keys(S.treino||{}).length,rot=a=>a[d%a.length];
- const fs=B.forms.filter(f=>!FORMS[f].easy).length?B.forms.filter(f=>!FORMS[f].easy):B.forms,f1=rot(fs),f2=fs[(d+1)%fs.length],sq=seqForBlock(f1)||(b>1?'g3':'reta');
+ const sc=B.forms.filter(f=>!FORMS[f].easy&&!FORMS[f].arp),nz=B.forms.filter(f=>!FORMS[f].easy),fs=sc.length?sc:nz.length?nz:B.forms,f1=rot(fs),f2=fs[(d+1)%fs.length],sq=FORMS[f1].arp?'reta':seqForBlock(f1)||(b>1?'g3':'reta');
  const pr=rot(B.progs),tc=(B.techs||[]).filter(t=>t!=='alt'),pent=FORMS[f1].root===9,st=pent?(d%2?'blues':'rock'):'pop',sec=b===1?60:120;
+ const okI=f=>f!=='m0'&&!FORMS[f].noimp&&STY[st].fam.includes(FORMS[f].fam||f[0]),fi=[f1,...unlocked('forms').reverse()].find(okI)||'p1';
  const nmF=f=>FORMS[f].name,steps=[
   {t:'tplay',title:'Aquecimento',lead:'1-2-3-4 em todas as cordas e volta 4-3-2-1, bem devagar, para soltar as duas mãos.',tech:'cro',bpm:60,laps:2,ex:'Aquecimento · 1-2-3-4'},
   {t:'play',title:'Escala do dia',lead:nmF(f1)+(sq!=='reta'?' em '+SEQS[sq].n.toLowerCase()+'. '+SEQS[sq].l:'. '+SEQS.reta.l),kind:'scale',form:f1,bpm:70,sub:1,laps:1,seq:sq,ex:nmF(f1)+(sq!=='reta'?' · '+SEQS[sq].n:'')},
   {t:'play',title:'No tempo da prova',lead:nmF(f2)+' com duas notas por clique, a '+TARGET+' bpm.',kind:'scale',form:f2,bpm:TARGET,sub:2,laps:2,ex:nmF(f2)+' · '+TARGET+' bpm'},
   {t:'play',title:'Trocas do dia',lead:'Dois tempos por acorde. Troque quando o cartão da direita ficar amarelo.',kind:'chord',prog:pr,bpm:70,beats:2,laps:2,ex:progLabel(pr)}];
  if(tc.length){const t=rot(tc);steps.push({t:'tplay',title:'Técnica do dia',lead:TECHS[t].lead,tech:t,bpm:(TECHS[t].bpm||[60,80])[1],laps:4,ex:TECHS[t].name})}
- steps.push({t:'imp',title:'Improviso',lead:'Invente frases com a '+nmF(f1)+' sobre a base, por '+(sec/60)+' minuto'+(sec>60?'s':'')+'. Termine nas notas do acorde de agora.',style:st,form:pent?f1:f1,sec,ex:'Improviso · '+STY[st].n});
+ steps.push({t:'imp',title:'Improviso',lead:'Invente frases com a '+nmF(fi)+' sobre a base, por '+(sec/60)+' minuto'+(sec>60?'s':'')+'. Termine nas notas do acorde de agora.',style:st,form:fi,sec,ex:'Improviso · '+STY[st].n});
  return{k:'d',title:'Treino do dia',steps}}
-function impStart(s){UI.istyle=s.style;UI.iform=s.form;const bpm=STY[s.style].bpm,BS=styBS(s.style),lim=BS*(1+Math.round(s.sec*bpm*styPer(s.style)/60/BS));
- M.start({bpm,sub:styPer(s.style),cb:x=>{if(x>=lim){playerStop();if(UI.les){UI.les.phase='judge';renderAct()}return}impStep(x)},band:bandFor(s.style)});const fb=$('fb');if(fb)fb.classList.add('run');wake(true)}
+function impStart(s){const le=document.querySelector('.les');if(le)le.classList.add('going');UI.istyle=s.style;UI.iform=s.form;UI.ig=s.g?gSetup(s):null;const bpm=STY[s.style].bpm,BS=styBS(s.style),lim=s.bars?BS*(1+s.bars):BS*(1+Math.round(s.sec*bpm*styPer(s.style)/60/BS));
+ M.start({bpm,sub:styPer(s.style),tone:UI.ig?impTone:null,cb:x=>{if(x>=lim){playerStop();document.querySelectorAll('.fd.hit').forEach(d=>d.classList.remove('hit'));if(UI.les){UI.les.phase=s.demo?'seen':'judge';renderAct()}return}impStep(x)},band:bandFor(s.style)});const fb=$('fb');if(fb)fb.classList.add('run');wake(true)}
 function buildLesson(k){
  if(k==='d')return buildTreino();
  if(k.startsWith('f:')){const f=k.slice(2),n=FORMS[f].name;return{k,title:n,steps:[
-  {t:'see',title:FORMS[f].easy?'As 7 notas de Dó maior':'Pronto para tocar?',lead:FORMS[f].easy?'Dó, Ré, Mi, Fá, Sol, Lá, Si, Dó: subindo só pela corda 5 (Lá). É dessa escala que saem os acordes do campo de Dó.':'Já sabe a forma? Toque em Começar. Quer lembrar o caminho? Ver e ouvir.',kind:'scale',form:f,bpm:60,sub:1,laps:1,demo:true},
+  {t:'see',title:FORMS[f].easy?'As 7 notas de Dó maior':'Pronto para tocar?',lead:FORMS[f].lead?FORMS[f].lead:FORMS[f].easy?'Dó, Ré, Mi, Fá, Sol, Lá, Si, Dó: subindo só pela corda 5 (Lá). É dessa escala que saem os acordes do campo de Dó.':'Já sabe a forma? Toque em Começar. Quer lembrar o caminho? Ver e ouvir.',kind:'scale',form:f,bpm:60,sub:1,laps:1,demo:true},
   {t:'play',title:'Toque junto',lead:FORMS[f].easy?'Toque a nota acesa a cada clique, subindo e descendo a corda 5 (Lá).':'Toque a nota acesa a cada clique. Sobe até a corda 1 (Mi agudo) e volta.',kind:'scale',form:f,bpm:60,sub:1,laps:2},
   {t:'play',title:'Acelera',lead:'Mesma coisa, um pouco mais rápido.',kind:'scale',form:f,bpm:70,sub:1,laps:2},
   ...(seqForBlock(f)?[{t:'play',title:SEQS[seqForBlock(f)].n,lead:SEQS[seqForBlock(f)].l,kind:'scale',form:f,bpm:60,sub:1,laps:1,seq:seqForBlock(f)}]:[]),
@@ -1001,6 +1126,11 @@ function buildLesson(k){
   steps.push({t:'play',title:'Trocas',lead:'Troque quando o cartão da direita ficar amarelo. Trocar no tempo vale mais que acorde perfeito.',kind:'chord',prog:p,bpm:60,beats:4,laps:2,pass:'s1'});
   steps.push({t:'play',title:'Desafio',lead:'Agora 2 tempos por acorde. Conseguiu sem parar? Fica dourado.',kind:'chord',prog:p,bpm:70,beats:2,laps:2,pass:'s2'});
   return{k,title:progLabel(p),steps}}
+ if(k.startsWith('x:')){const g=k.slice(2),ids=XC[g].map((_,i)=>'x'+g+i);return{k,title:'Troca de corda · grupo '+g,steps:[
+  {t:'tdemo',title:'Veja e ouça',lead:'Só a mão da palheta, cordas soltas. Treine este grupo por 2 dias.',tech:ids[0]},
+  ...ids.map((id,i)=>({t:'tplay',title:'Exercício '+(i+1)+' de '+ids.length,lead:TECHS[id].lead,tech:id,bpm:60,laps:2})),
+  {t:'tplay',title:'Desafio: começando para cima',lead:'O exercício 1 de novo, agora com a primeira palhetada para cima. Cada exercício vale dois: começando para baixo e para cima.',tech:'x'+g+'u',bpm:70,laps:2,pass:'xc',xc:g}]}}
+ if(k.startsWith('g:')){const id=k.slice(2),G=GUIDE[id];return{k,title:G.n,steps:G.steps.map((x,i,a)=>Object.assign({t:'imp',style:G.style,form:G.form,g:id},x,i===a.length-1?{pass:'gi',gi:id}:{}))}}
  if(k.startsWith('t:')){const id=k.slice(2),T=TECHS[id];return{k,title:T.name,steps:[
   {t:'tdemo',title:'Veja e ouça',lead:T.lead,tech:id},
   {t:'tplay',title:'Toque junto',lead:'Faça junto com a animação, no tempo do clique.',tech:id,bpm:(T.bpm||[60,80])[0],laps:4},
@@ -1013,6 +1143,8 @@ function setStep(){const L=UI.les,s=L.steps[L.i];L.phase=s.t==='learn'?'learn':'
 function passStep(){const L=UI.les,s=L.steps[L.i];chime();
  if(s.pass==='form'&&(S.forms[s.form]||0)<TARGET){S.forms[s.form]=TARGET;addXP(5,'Meta: '+FORMS[s.form].name);L.gain+=5;L.gold=true}
  if(s.pass==='tech'&&!S.tech[s.tech]){S.tech[s.tech]=1;addXP(5,'Técnica: '+TECHS[s.tech].name);L.gain+=5;L.gold=true}
+ if(s.pass==='xc'&&!S.xc[s.xc]){S.xc[s.xc]=1;addXP(5,'Troca de corda: grupo '+s.xc);L.gain+=5;L.gold=true}
+ if(s.pass==='gi'&&!S.gi[s.gi]){S.gi[s.gi]=1;addXP(5,'Improviso: '+GUIDE[s.gi].n);L.gain+=5;L.gold=true}
  if(s.pass==='s1'&&(S.progs[pk(s.prog)]||0)<1){S.progs[pk(s.prog)]=1;save()}
  if(s.pass==='s2'&&(S.progs[pk(s.prog)]||0)<2){S.progs[pk(s.prog)]=2;addXP(5,'Acordes: '+s.prog.join('-'));L.gain+=5;L.gold=true}
  nextStep()}
@@ -1027,13 +1159,15 @@ function vLesson(){const L=UI.les;
  if(s.t==='learn')return `<div class="les">${top}<div class="lh"><h2>${s.title}</h2>${mascot('hop',58)}</div><p class="lead">Monte o acorde, toque uma vez e aperte Montei.</p><div class="learn"><div class="cn">${esc(s.chord)}</div>${chordSVG(s.chord)}</div></div><div class="act" id="act"></div>`;
  if(s.t==='tdemo'||s.t==='tplay'){const sp=s.t==='tdemo'?[`<button class="tsl ${UI.slow?'on':''}" data-act="slow">${UI.slow?'Câmera lenta: ligada':'Câmera lenta'}</button>`,'<span>2 voltas</span>']:[`<span>${s.bpm} bpm</span>`,`<span>${TECHS[s.tech].sub===1?'1 nota por clique':TECHS[s.tech].sub+' notas por clique'}</span>`,`<span>${s.laps} voltas</span>`];
   return `<div class="les">${top}<div class="lh"><h2>${s.title}</h2>${mascot('hop',58)}</div><p class="lead">${s.lead}</p><div class="spec">${sp.join('')}</div>${techHTML(s.tech)}</div><div class="act" id="act"></div>`}
- if(s.t==='imp')return `<div class="les">${top}<div class="lh"><h2>${s.title}</h2>${mascot('hop',58)}</div><p class="lead">${s.lead}</p><div class="spec"><span>${STY[s.style].n}</span><span>${STY[s.style].bpm} bpm</span><span>${s.sec/60} min</span></div>${impHTML(s.style,s.form)}</div><div class="act" id="act"></div>`;
+ if(s.t==='imp')return `<div class="les">${top}<div class="lh"><h2>${s.title}</h2>${mascot('hop',58)}</div><p class="lead">${s.lead}</p><div class="spec"><span>${STY[s.style].n}</span><span>${STY[s.style].bpm} bpm</span><span>${s.bars?dur(s):s.sec/60+' min'}</span></div>${impHTML(s.style,s.form,s)}</div><div class="act" id="act"></div>`;
  const spec=s.kind==='scale'?[s.bpm+' bpm',s.sub===2?'2 notas por clique':'1 nota por clique',s.laps+(s.laps>1?' voltas':' volta')]:[s.bpm+' bpm',s.beats+' tempos por acorde',s.laps+' voltas'];
  return `<div class="les">${top}<div class="lh"><h2>${s.title}</h2>${mascot('hop',58)}</div><p class="lead">${s.lead}</p><div class="spec">${spec.map(x=>`<span>${x}</span>`).join('')}</div>${playerHTML()}</div><div class="act" id="act"></div>`}
 function renderAct(){const el=$('act');if(!el||!UI.les)return;const L=UI.les,s=L.steps[L.i];el.className='act';let h='';
  if(s.t==='quiz'){const Q=L.quiz;if(Q.ans===null){el.innerHTML='';el.style.display='none';return}el.style.display='';const ok=Q.qs[Q.i].opts[Q.ans]===Q.qs[Q.i].a;el.className='act '+(ok?'good':'bad');
   h=`<p>${ok?'Certo!':'Resposta: '+esc(Q.qs[Q.i].a)}</p><button class="btn ${ok?'ok':'main'} full" data-act="qnext">Continuar</button>`}
  else if(L.phase==='learn')h=`<button class="btn main full" data-act="learned">Montei</button>`;
+ else if(L.phase==='ready'&&s.t==='imp'&&s.demo)h=`<button class="btn main full" data-act="pgo">Ouvir</button>`;
+ else if(L.phase==='seen'&&s.t==='imp')h=`<div class="row" style="margin:0"><button class="btn" data-act="pgo">Ouvir de novo</button><button class="btn main" data-act="skipgo">Agora eu toco</button></div>`;
  else if(L.phase==='ready')h=(s.t==='see'||s.t==='tdemo')?`<div class="row" style="margin:0"><button class="btn" data-act="pgo">Ver e ouvir</button><button class="btn main" data-act="skipgo">Começar</button></div>`:`<button class="btn main full" data-act="pgo">Começar</button>`;
  else if(L.phase==='run')h=`<button class="btn full" data-act="pstop">Parar</button>`;
  else if(L.phase==='seen')h=`<div class="row" style="margin:0"><button class="btn" data-act="pgo">Ver de novo</button><button class="btn main" data-act="skipgo">Agora eu toco</button></div>`;
@@ -1074,17 +1208,17 @@ function vHome(){const t=today(),wx=weekXP(),m=minsToday(),nx=nextNode();const O
  return `<header class="top"><div class="chips"><span class="chip" aria-label="Meta de hoje">${miniRing(m/S.goal)}${m}/${S.goal} min</span><button class="chip" data-act="streak" aria-label="Ver ofensiva">${svgI('flame')}${streak()} ${streak()===1?'dia':'dias'}</button><span class="chip">${svgI('bolt')}${xpTotal()} XP</span><span class="chip">${svgI('gift')}${wx>=100?'Prêmio liberado!':wx+'/100'}</span></div></header>
  <div class="wrap home" style="padding-bottom:190px"><div><div class="daily2"><div class="dm">${mascot(m>=S.goal?'cheer':'hop',62)}</div><div class="bub"><b>${greet()}</b><span>${sub}</span></div>${ring(m/S.goal,m>=S.goal?'✓':m+'/'+S.goal)}</div>
  </div><div class="cont"><div>${nx?`<button class="btn main full" data-act="node" data-arg="${esc(nx.k)}">Continuar: ${esc(nx.lab)}</button>`:`<button class="btn main full" data-act="go" data-arg="prac">Trilha completa: praticar livre</button>`}</div></div>
- ${html}<details class="later"><summary class="unit"><h2>Mais ${ROAD.length} níveis pela frente</h2><p>Toque para ver o que vem depois</p></summary>${ROAD.map((r,i)=>`<div class="unit"><h2>Nível ${i+5} · ${r[0]}</h2><p>${r[1]}</p></div>`).join('')}</details></div>`}
-function impHTML(st,f){const P0=STY[st].prog;return `<div class="pl"><div class="ci" id="ci"></div><div class="cg"><div class="curc"><span class="muted" style="margin:0">agora</span><div class="cn" id="icn">${esc(P0[0])}</div></div><div class="nxc"><span class="muted" style="margin:0">depois</span><b id="inx">${esc(P0[1])}</b><span class="nt" id="ibar" style="white-space:normal;font-size:13px">Compasso 1 de ${P0.length}</span></div></div>
- <div class="fb" id="fb">${fretSVG(Object.assign({},FORMS[f],{root:STY[st].root}))}</div><div class="beats" id="beats">${'<i></i>'.repeat(styM(st).n)}</div>
- <p class="muted">Escala sugerida: ${esc(STY[st].esc)}. Contorno amarelo = notas do acorde de agora; termine suas frases nelas.</p></div>`}
+ ${html}<details class="later"><summary class="unit"><h2>Mais ${ROAD.length} níveis pela frente</h2><p>Toque para ver o que vem depois</p></summary>${ROAD.map((r,i)=>`<div class="unit"><h2>Nível ${i+BLOCKS.length+1} · ${r[0]}</h2><p>${r[1]}</p></div>`).join('')}</details></div>`}
+function impHTML(st,f,gs){const P0=STY[st].prog;return `<div class="pl"><div class="ci" id="ci"></div><div class="cg"><div class="curc"><span class="muted" style="margin:0">agora</span><div class="cn" id="icn">${esc(P0[0])}</div></div><div class="nxc"><span class="muted" style="margin:0">depois</span><b id="inx">${esc(P0[1])}</b><span class="nt" id="ibar" style="white-space:normal;font-size:13px">Compasso 1 de ${P0.length}</span></div></div>
+ ${gHTML(gs)}<div class="fb" id="fb">${fretSVG(Object.assign({},FORMS[f],{root:STY[st].root,nw:null}))}</div><div class="beats" id="beats"${gs&&gs.g==='cel'?' hidden':''}>${'<i></i>'.repeat(styM(st).n)}</div>
+ ${gs&&gs.g?'':`<p class="muted">Escala sugerida: ${esc(STY[st].esc)}. Anel dourado = notas do acorde de agora; termine suas frases nelas.</p>`}</div>`}
 const PM={esc:{n:'Escalas',d:'Formas no tempo, com sequências',ic:'scale'},aco:{n:'Acordes',d:'Trocas de acordes no tempo',ic:'chord'},imp:{n:'Improviso',d:'Toque por cima de uma base',ic:'play'},
  tec:{n:'Técnicas',d:'Bend, hammer-on, slide e mais',ic:'tec'},met:{n:'Metrônomo',d:'Só o clique, para tocar livre',ic:'metro'},quiz:{n:'Quiz',d:'10 perguntas rápidas',ic:'quiz'}};
 const fnm=f=>FORMS[f].name.replace('Pentatônica','Penta');
 function pracFix(){const forms=unlocked('forms'),progs=unlockedProgs();
  if(!UI.pform||!forms.includes(UI.pform))UI.pform=forms[0];if(!UI.pprog||!progs.some(p=>pk(p)===pk(UI.pprog)))UI.pprog=progs[0];
  const fi=impForms(forms);if(!UI.iform||!fi.includes(UI.iform))UI.iform=fi[0]||forms[0];return{forms,progs}}
-const impForms=fs=>fs.filter(f=>f!=='m0'&&STY[UI.istyle].fam.includes(f[0]));
+const impForms=fs=>fs.filter(f=>f!=='m0'&&!FORMS[f].noimp&&STY[UI.istyle].fam.includes(FORMS[f].fam||f[0]));
 function pracSum(){const k=UI.prac,easy=FORMS[UI.pform].easy;
  if(k==='esc')return fnm(UI.pform)+(easy?'':' · '+SEQS[UI.pseq].n)+' · '+UI.psub+(UI.psub>1?' notas':' nota')+' por clique';
  if(k==='aco')return progLabel(UI.pprog)+' · '+UI.pbeats+' tempos por acorde';
@@ -1167,8 +1301,8 @@ function vTuner(){const n=TU.tuned.filter(Boolean).length,sel=TU.sel>=0?TU.sel:T
 function tprogTxt(){const n=TU.tuned.filter(Boolean).length;if(n===6)return 'Todas as 6 cordas afinadas! Pode tocar.';const nx=[0,1,2,3,4,5].find(i=>!TU.tuned[i]);return n+' de 6 afinadas · próxima: corda '+STR[nx][1]+' ('+STR[nx][0]+')'}
 function vTechs(){return `<div class="wrap"><button class="back" data-act="go" data-arg="prac">← Praticar</button><h1 style="font-size:32px;margin-top:4px">Técnicas</h1>
  <p class="muted">Cada técnica tem animação, som e prática no tempo. O nível diz quando ela entra na trilha, mas dá para ver qualquer uma agora.</p>
- ${TGRP.map((gn,gi)=>`<p class="lbl" style="font-size:15px;color:var(--ink);margin-top:20px">${gn}</p><div class="list">${Object.keys(TECHS).filter(k=>TECHS[k].grp===gi).sort((a,b)=>TECHS[a].lvl-TECHS[b].lvl).map(k=>`<button class="item" data-act="tnode" data-arg="${k}"><span>${TECHS[k].name}</span><span class="tag ${(S.tech||{})[k]?'ok':''}">${(S.tech||{})[k]?'dourada':'nível '+TECHS[k].lvl}</span></button>`).join('')}</div>`).join('')}</div>`}
-function vProva(){if(S.block>4)return `<div class="wrap"><button class="back" data-act="home">← Trilha</button><div class="card cele"><div class="big">4/4</div><h2>Trilha completa!</h2><p>Próximas trilhas possíveis: pentatônica em outros tons, acordes com pestana, campo harmônico menor, empréstimo modal e modos.</p></div></div>`;
+ ${TGRP.map((gn,gi)=>`<p class="lbl" style="font-size:15px;color:var(--ink);margin-top:20px">${gn}</p><div class="list">${Object.keys(TECHS).filter(k=>TECHS[k].grp===gi&&!TECHS[k].hide).sort((a,b)=>TECHS[a].lvl-TECHS[b].lvl).map(k=>`<button class="item" data-act="tnode" data-arg="${k}"><span>${TECHS[k].name}</span><span class="tag ${(S.tech||{})[k]?'ok':''}">${(S.tech||{})[k]?'dourada':'nível '+TECHS[k].lvl}</span></button>`).join('')}</div>`).join('')}</div>`}
+function vProva(){if(S.block>BLOCKS.length)return `<div class="wrap"><button class="back" data-act="home">← Trilha</button><div class="card cele"><div class="big">${BLOCKS.length}/${BLOCKS.length}</div><h2>Trilha completa!</h2><p>Os próximos níveis (tétrades, palhetada rápida, modos e mais) chegam numa atualização do app.</p></div></div>`;
  const b=S.block,B=BLOCKS[b-1],r=reqs(b),left=r.filter(x=>!x.ok).length;
  return `<div class="wrap"><button class="back" data-act="home">← Trilha</button><h1 style="font-size:32px;margin-top:4px">Prova do nível ${b}</h1>
  <div class="card"><h2>${left?'Faltam '+left+' itens':'Tudo pronto!'}</h2><p class="muted">${left?'Toque em Treinar para ir direto à lição.':'Chame o pai ou a mãe.'}</p>
@@ -1197,7 +1331,7 @@ const BADGES=[
  {n:'Treino em dia',ic:'sun',c:'#ea580c',v:()=>Object.keys(S.treino||{}).length,t:[1,7,30],u:'treinos do dia',u1:'treino do dia'},
  {n:'Explorador de escalas',ic:'scale',c:'#d6336c',v:()=>Object.keys(FORMS).filter(f=>(S.forms[f]||0)>=TARGET).length,t:[2,5,10],u:'formas dominadas'},
  {n:'Rei das trocas',ic:'chord',c:'#2fb35f',v:()=>Object.values(S.progs).filter(x=>x>=2).length,t:[2,5,10],u:'sequências de acordes'},
- {n:'Mão de ouro',ic:'tec',c:'#7048e8',v:()=>Object.keys(S.tech).length,t:[3,8,Object.keys(TECHS).length],u:'técnicas'}];
+ {n:'Mão de ouro',ic:'tec',c:'#7048e8',v:()=>Object.keys(S.tech).length,t:[3,8,Object.keys(TECHS).filter(k=>!TECHS[k].hide).length],u:'técnicas'}];
 const ROM=['','I','II','III'];
 /* medalha: escudo chapado, base + sombra à direita + filete de luz, fita com o nível */
 function badgeSVG(b,tier,id){const on=tier>0,c=on?b.c:'#c9bfc1',dk=on?`color-mix(in srgb,${b.c} 72%,#000)`:'#b3a8ab',lt=on?`color-mix(in srgb,${b.c} 55%,#fff)`:'#ddd5d7';
@@ -1226,7 +1360,7 @@ function vEu(){const xp=xpTotal(),ri=rankOf(xp),nx=RANKS[ri+1],p=nx?(xp-RANKS[ri
  const tiers=BADGES.map(b=>{const v=b.v();const tier=b.t.filter(x=>v>=x).length;return {b,v,tier}});
  const got=tiers.reduce((a,x)=>a+x.tier,0);let near=-1,nb=-1;tiers.forEach((x,i)=>{if(x.tier<3){const q=x.v/x.b.t[x.tier];if(q>0&&q>nb){nb=q;near=i}}});
  const bl=S.block<=BLOCKS.length?S.block:null,rq=bl?reqs(bl):[],rqd=rq.filter(r=>r.ok).length;
- const tk=Object.keys(TECHS);
+ const tk=Object.keys(TECHS).filter(k=>!TECHS[k].hide);
  return `<div class="eu">
  <div class="euh"><div class="euav">${mascot('cheer',92)}</div><div class="eun"><h1>${esc(S.name||'Guitarrista')}</h1><p>Tocando desde ${since}</p><div class="eufl">${FLAME}<b>${streak()}</b><span>${streak()===1?'dia':'dias'} de<br>ofensiva</span></div></div>
   <p class="eust">${S.sess[today()]?'Ofensiva garantida hoje!':streak()?`Toque 5 min hoje para chegar a ${streak()+1} dias!`:'Toque 5 min hoje para acender sua chama!'}</p>
@@ -1252,14 +1386,14 @@ function vPais(){const back='<button class="back" data-act="go" data-arg="eu">�
  <div class="card"><h3>Últimos 7 dias</h3><ul class="check">${last7}</ul></div>
  <div class="card"><h3>Ajustes</h3><label for="pgoal">Meta diária</label><select id="pgoal">${[10,15,20,30].map(v=>`<option value="${v}" ${S.goal===v?'selected':''}>${v} minutos tocando</option>`).join('')}</select>
  <label for="pw">Prêmio da semana (100 XP)</label><input id="pw" value="${esc(S.prizes.week)}">
- ${[1,2,3,4].map(n=>`<label for="p${n}">Prêmio do nível ${n}: ${BLOCKS[n-1].t}</label><input id="p${n}" value="${esc(S.prizes[n])}">`).join('')}
+ ${BLOCKS.map((_,i)=>i+1).map(n=>`<label for="p${n}">Prêmio do nível ${n}: ${BLOCKS[n-1].t}</label><input id="p${n}" value="${esc(S.prizes[n])}">`).join('')}
  <label for="pname">Nome</label><input id="pname" value="${esc(S.name)}"><label for="pnew">Nova senha (deixe vazio para manter)</label><input id="pnew" type="password" inputmode="numeric" maxlength="6">
  <div class="row"><button class="btn main" data-act="savepais">Salvar</button></div><p id="pmsg" class="muted"></p></div>
  <div class="card"><h3>Últimos pontos</h3><ul class="check">${act||'<li><span class="muted">Nenhum treino ainda.</span></li>'}</ul></div>
  <div class="card"><h3>Cópia de segurança</h3><p class="muted">O progresso fica salvo neste aparelho${docRef?' e na conta Claude':''}. Copie o código e guarde para restaurar se trocar de celular.</p>
  <textarea id="bk" readonly>${esc(btoa(unescape(encodeURIComponent(JSON.stringify(S)))))}</textarea><div class="row"><button class="btn" data-act="copybk">Copiar código</button></div>
  <label for="rst">Restaurar a partir de um código</label><textarea id="rst"></textarea><div class="row"><button class="btn" data-act="restore">Restaurar</button></div><p id="bmsg" class="muted"></p></div>
- <div class="card"><h3>Outros</h3><div class="row"><button class="btn" data-act="skip" ${S.block>4?'disabled':''}>Liberar próximo nível sem prova</button></div>
+ <div class="card"><h3>Outros</h3><div class="row"><button class="btn" data-act="skip" ${S.block>BLOCKS.length?'disabled':''}>Liberar próximo nível sem prova</button></div>
  <label for="rz">Para apagar tudo, digite APAGAR</label><input id="rz" autocomplete="off"><div class="row"><button class="btn" data-act="reset">Apagar progresso</button></div></div></div>`}
 function render(){let h;
  if(!S.pin)h=vSetup();else if(UI.les)h=vLesson();else h={home:vHome,prac:vPrac,prova:vProva,pais:vPais,eu:vEu,tuner:vTuner,techs:vTechs}[UI.view]();
@@ -1327,12 +1461,12 @@ const A={
  unlockpais:()=>askPin('Área dos pais',()=>{UI.parent=true;render()}),
  pinok:()=>{const v=$('pinx').value;if(v!==S.pin){$('perr').textContent='Senha errada.';return}closeModal();const f=pinOk;pinOk=null;f&&f()},
  close:closeModal,
- savepais:()=>{S.goal=Number($('pgoal').value)||20;S.prizes.week=$('pw').value.slice(0,80);[1,2,3,4].forEach(n=>S.prizes[n]=$('p'+n).value.slice(0,80));
+ savepais:()=>{S.goal=Number($('pgoal').value)||20;S.prizes.week=$('pw').value.slice(0,80);BLOCKS.forEach((_,i)=>S.prizes[i+1]=$('p'+(i+1)).value.slice(0,80));
   S.name=$('pname').value.trim().slice(0,30);const np=$('pnew').value;
   if(np&&!/^\d{4,6}$/.test(np)){$('pmsg').textContent='A nova senha precisa ter de 4 a 6 números.';return}if(np)S.pin=np;save();render();$('pmsg').textContent='Salvo.'},
  copybk:()=>{const t=$('bk').value,m=$('bmsg');try{navigator.clipboard.writeText(t).then(()=>m.textContent='Código copiado.',()=>{$('bk').select();m.textContent='Selecione e copie o código acima.'})}catch(e){m.textContent='Selecione e copie o código acima.'}},
  restore:()=>{const m=$('bmsg');try{const o=JSON.parse(decodeURIComponent(escape(atob($('rst').value.trim()))));if(!o||!o.pin||!o.xp)throw 0;S=Object.assign(blank(),o);save();render();toast('Progresso restaurado')}catch(e){m.textContent='Código inválido.'}},
- skip:()=>{if(S.block>4)return;S.log.push({d:today(),b:S.block,skip:1});S.block++;S.lv[S.block]=today();save();render()},
+ skip:()=>{if(S.block>BLOCKS.length)return;S.log.push({d:today(),b:S.block,skip:1});S.block++;S.lv[S.block]=today();save();render()},
  reset:()=>{if($('rz').value.trim()!=='APAGAR')return;S=blank();UI.parent=false;UI.view='home';save();render()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(f)f(b.dataset.arg,b)});
@@ -1342,6 +1476,8 @@ if("scrollRestoration" in history)history.scrollRestoration="manual";
 render();if(UI.view==="home")scrollCur();
 /* app instalável (PWA): só registra fora do Claude, em HTTPS */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+/* gancho só para os testes automáticos (abre com ?test) */
+if(/[?&]test(&|=|$)/.test(location.search))window.T={get S(){return S},get UI(){return UI}};
 }
 </script>
 </body>

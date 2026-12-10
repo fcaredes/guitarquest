@@ -51,7 +51,6 @@ Exercício-chave: tocar uma progressão só com o arpejo de cada acorde, trocand
 ## Saúde (regras do app)
 
 - Aquecimento de 2 min antes da primeira lição do dia.
-- Aviso de pausa a cada 20–30 min seguidos.
 - Meta diária só aumenta se os pais mudarem; no máximo +10 min por vez.
 - Em bend, pestana, tapping e sweep, lembrar: "Doeu? Pare. Ardor na ponta dos dedos no começo é normal; dor no punho ou no braço não é."
 
