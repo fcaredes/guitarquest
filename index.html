@@ -315,7 +315,8 @@ nav button.on{color:var(--pri)}
 .sheet .hs{flex-wrap:wrap;overflow:visible;padding-top:8px}
 .sheet .lbl{font-size:14px;font-weight:700;color:var(--muted);margin:16px 0 0}
 .ph .btn{min-height:44px;padding:6px 14px}
-.bigbeats i{width:44px;height:44px}
+.bigbeats{flex-wrap:nowrap;gap:6px;justify-content:center}.bigbeats i{width:36px;height:36px;flex:0 0 auto}.bigbeats i.a0{transform:scale(.72)}.bigbeats i.a1{transform:scale(.86)}
+.mtr{font-size:56px;font-weight:800;line-height:1;color:var(--pri)}
 .tempo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 .sq{width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;font-weight:700}
 .tempo output{font-size:32px;font-weight:800;min-width:60px;text-align:center}
@@ -556,16 +557,23 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
  document.body.appendChild(el);setTimeout(()=>el.remove(),3200)}
 
 /* ---------- metrônomo (com subdivisão e som de nota) ---------- */
-const M={ctx:null,on:false,bpm:60,sub:1,step:0,next:0,t:null,cb:null,tone:null,
- start(o){this.stop();Object.assign(this,{bpm:o.bpm,sub:o.sub||1,cb:o.cb,tone:o.tone||null,band:o.band||null,step:0,on:true});
+/* Compassos. acc: 2 = tempo forte, 1 = começo de grupo, 0 = fraco. Os de oitavos contam a colcheia.
+   6/8 = 3+3; 7/8 = 2+2+3 ("1 2 · 1 2 · 1 2 3"); 5/4 = 3+2. Fontes: musictheoryforguitar.com (contar compassos
+   ímpares em grupos de 2 e 3), soundbrenner.com (7/8). Ordem na trilha: 3/4 e 2/4 no nível 5, 6/8 no 7, 5/4 e 7/8 no 12
+   (3/4 e 6/8 aparecem cedo nos exames da Rockschool; 5/4 e 7/8 são tratados como "complexos"). */
+const METERS={'4/4':{n:4,u:4,acc:[2,0,0,0],lvl:1},'3/4':{n:3,u:4,acc:[2,0,0],lvl:5},'2/4':{n:2,u:4,acc:[2,0],lvl:5},
+ '6/8':{n:6,u:8,acc:[2,0,0,1,0,0],lvl:7,g:'3+3'},'5/4':{n:5,u:4,acc:[2,0,0,1,0],lvl:12,g:'3+2'},'7/8':{n:7,u:8,acc:[2,0,1,0,1,0,0],lvl:12,g:'2+2+3'}};
+const meterOk=k=>S.block>=METERS[k].lvl||Object.keys(S.lv||{}).some(b=>+b>=METERS[k].lvl);
+const M={ctx:null,on:false,bpm:60,sub:1,step:0,next:0,t:null,cb:null,tone:null,mt:METERS['4/4'],
+ start(o){this.stop();Object.assign(this,{bpm:o.bpm,sub:o.sub||1,cb:o.cb,tone:o.tone||null,band:o.band||null,step:0,on:true,mt:METERS[o.meter||'4/4']});
   try{if(!this.ctx)this.ctx=new(window.AudioContext||window.webkitAudioContext)();this.ctx.resume()}catch(e){this.ctx=null}
   if(this.ctx){this.next=this.ctx.currentTime+.1;this.t=setInterval(()=>this.tick(),25)}
   else this.t=setInterval(()=>{this.cb&&this.cb(this.step++)},60000/this.bpm/this.sub);
   sndTip();wake(true)},
- tick(){const c=this.ctx;while(this.next<c.currentTime+.12){const s=this.step;if(this.band)this.band(s,this.next);else if(s%this.sub===0)this.click(this.next,(s/this.sub)%4===0);
+ tick(){const c=this.ctx;while(this.next<c.currentTime+.12){const s=this.step;if(this.band)this.band(s,this.next);else if(s%this.sub===0)this.click(this.next,this.mt.acc[(s/this.sub)%this.mt.n]);
   const f=this.tone&&this.tone(s);if(f)this.pluck(this.next,f);
   setTimeout(()=>{if(this.on&&this.cb)this.cb(s)},Math.max(0,(this.next-c.currentTime)*1000));this.next+=60/this.bpm/this.sub;this.step++}},
- click(t,acc){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.value=acc?1700:1050;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(acc?.7:.4,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.06)},
+ click(t,acc){acc=acc===true?2:acc||0;const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.value=[1050,1380,1700][acc];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime([.4,.55,.7][acc],t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.06)},
  pluck(t,f){const c=this.ctx,o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type='triangle';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=2400;
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.7);o.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.75)},
  stop(){if(this.on)wake(false);this.on=false;clearInterval(this.t)}};
@@ -581,7 +589,21 @@ const STY={rock:{n:'Rock em Lá menor',prog:['Am','F','C','G'],bpm:90,root:9,fam
  funk:{n:'Funk em Lá menor',prog:['Am7','Am7','D7','D7'],bpm:96,root:9,fam:'p',esc:'Pentatônica de Lá menor (blues)'},
  country:{n:'Country em Dó',prog:['C','C','F','F','G','G','C','C'],bpm:104,root:0,fam:'p',esc:'Penta maior de Dó'},
  metal:{n:'Metal em Lá menor',prog:['Am','Am','F','G'],bpm:112,root:9,fam:'pm',esc:'Lá menor natural (eólio) ou penta de Lá menor'},
- rnr:{n:"Rock'n'roll em Dó",prog:['C','C','C','C','F','F','C','C','G','F','C','G'],bpm:126,root:0,fam:'p',esc:'Penta maior de Dó'}};
+ rnr:{n:"Rock'n'roll em Dó",prog:['C','C','C','C','F','F','C','C','G','F','C','G'],bpm:126,root:0,fam:'p',esc:'Penta maior de Dó'},
+ /* Bases em outros compassos: aparecem a partir do nível do compasso (METERS). */
+ valsa:{n:'Valsa em Dó (3/4)',meter:'3/4',prog:['C','G','G','C','F','C','G','C'],bpm:100,root:0,fam:'pm',esc:'Dó maior ou penta maior de Dó'},
+ b68:{n:'Balada em Lá menor (6/8)',meter:'6/8',prog:['Am','F','C','G'],bpm:132,root:9,fam:'pm',esc:'Pentatônica de Lá menor ou Lá menor natural'},
+ r54:{n:'Rock em 5/4',meter:'5/4',prog:['Am','C','G','Am'],bpm:104,root:9,fam:'pm',esc:'Pentatônica de Lá menor'},
+ r78:{n:'Rock em 7/8',meter:'7/8',prog:['Am','Am','G','F'],bpm:190,root:9,fam:'p',esc:'Pentatônica de Lá menor'}};
+const styM=st=>METERS[STY[st].meter||'4/4'],styPer=st=>styM(st).u===4?2:1,styBS=st=>styM(st).n*styPer(st);
+const styOk=st=>meterOk(STY[st].meter||'4/4');
+/* Bateria genérica para compassos que não são 4/4: tempo forte = bumbo e baixo na tônica; começo de grupo = caixa e
+   baixo na quinta; demais = chimbal. Na valsa, "tum-pá-pá". */
+function meterBeat(st,S0,c,t,e,i,bar,ct,bm,pm){const mt=styM(st),per=styPer(st),BS=styBS(st);if(i%per){Bd.hat(c,t,.08);return}
+ const b=i/per,a=mt.acc[b];Bd.hat(c,t,a?.22:.12);
+ if(st==='valsa'){if(b===0){Bd.kick(c,t);Bd.bass(c,t,bm,e*1.8)}else Bd.pad(c,t,pm,.16,.05);return}
+ if(a===2){Bd.kick(c,t);Bd.bass(c,t,bm,e*per*2.6);Bd.pad(c,t,pm,e*BS,.04)}else if(a===1){Bd.snare(c,t);Bd.bass(c,t,bm+7,e*per*1.8)}
+ if(mt.u===8)M.pluck(t,hz(64+((ct[b%ct.length]-4+12)%12)))}
 const CT={Am7:[9,0,4,7],Em:[4,7,11],Am:[9,0,4],F:[5,9,0],C:[0,4,7],G:[7,11,2],A7:[9,1,4,7],D7:[2,6,9,0],E7:[4,8,11,2]};
 const hz=m=>440*2**((m-69)/12);
 const Bd={noise:null,out:null,
@@ -594,10 +616,11 @@ const Bd={noise:null,out:null,
  hat(c,t,v){this.nz(c,t,'highpass',7000,.04,v||.18)},
  bass(c,t,m,dur){const o=c.createOscillator(),f=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=hz(m);f.type='lowpass';f.frequency.value=420;o.connect(f);f.connect(this.env(c,t,.01,dur,.45));o.start(t);o.stop(t+dur+.05)},
  pad(c,t,ms,dur,v){ms.forEach(m=>{const o=c.createOscillator(),f=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=hz(m);o.detune.value=Math.random()*10-5;f.type='lowpass';f.frequency.value=1100;o.connect(f);f.connect(this.env(c,t,dur>.5?.06:.005,dur,v));o.start(t);o.stop(t+dur+.05)})}};
-function bandFor(st){const S0=STY[st];return(s,t)=>{const c=M.ctx;if(!c)return;Bd.init(c);const e=60/M.bpm/2,i=s%8,bar=Math.floor(s/8);
+function bandFor(st){const S0=STY[st],BS=styBS(st);return(s,t)=>{const c=M.ctx;if(!c)return;Bd.init(c);const e=60/M.bpm/styPer(st),i=s%BS,bar=Math.floor(s/BS);
  const tt=t+((S0.swing&&i%2)?e/3:0);
- if(bar===0){if(i%2===0)Bd.hat(c,t,i===0?.5:.35);return}
+ if(bar===0){if(i%styPer(st)===0)Bd.hat(c,t,i===0?.5:.35);return}
  const ch=S0.prog[(bar-1)%S0.prog.length],ct=CT[ch],r=ct[0],bm=36+r,pm=ct.map(p=>52+((p-4+12)%12));
+ if(S0.meter){meterBeat(st,S0,c,t,e,i,bar,ct,bm,pm);return}
  if(st==='rock'){if(i===0||i===4||i===5)Bd.kick(c,t);if(i===2||i===6)Bd.snare(c,t);Bd.hat(c,t);Bd.bass(c,t,bm,e*.9);if(i===0)Bd.pad(c,t,pm,e*8,.05)}
  else if(st==='blues'){const BO=[0,4,7,9,10,9,7,4];if(i===0||i===4)Bd.kick(c,t);if(i===2||i===6)Bd.snare(c,tt);Bd.hat(c,tt);Bd.bass(c,tt,bm+BO[i],e*.9);if(i===2||i===6)Bd.pad(c,t,pm,.18,.06)}
  else if(st==='balada'){if(i===0)Bd.kick(c,t);if(i===4)Bd.snare(c,t);if(i%2===0)Bd.hat(c,t,.08);if(i===0)Bd.bass(c,t,bm,e*7.6);if(i===0)Bd.pad(c,t,pm,e*8,.045);if(i%2===0)M.pluck(t,hz(64+((ct[(i/2)%ct.length]-4+12)%12)))}
@@ -606,9 +629,9 @@ function bandFor(st){const S0=STY[st];return(s,t)=>{const c=M.ctx;if(!c)return;B
  else if(st==='metal'){Bd.kick(c,t);if(i===2||i===6)Bd.snare(c,t);if(i%2===0)Bd.hat(c,t,.12);Bd.bass(c,t,bm,e*.5);Bd.pad(c,t,[bm+12,bm+19],e*.45,.05)}
  else if(st==='rnr'){const BO=[0,4,7,9,10,9,7,4];if(i===0||i===4)Bd.kick(c,t);if(i===2||i===6)Bd.snare(c,t);Bd.hat(c,t);Bd.bass(c,t,bm+BO[i],e*.9);if(i===2||i===6)Bd.pad(c,t,pm,.14,.05)}
  else{if(i===0||i===5)Bd.kick(c,t);if(i===4)Bd.snare(c,t);if(i%2===0)Bd.hat(c,t,.1);if(i===0)Bd.bass(c,t,bm,e*3.8);if(i===4)Bd.bass(c,t,bm+7,e*3.8);if(i===0)Bd.pad(c,t,pm,e*8,.035);M.pluck(t,hz(64+((ct[i%ct.length]-4+12)%12)))}}}
-function impStep(s){const S0=STY[UI.istyle],ci=$('ci'),bar=Math.floor(s/8),i=s%8;
- if(bar===0){if(ci&&i%2===0)ciShow(ci,4-i/2);lights(4,k=>k===i/2);return}
- if(ci)ci.classList.remove('on');if(i%2===0)lights(4,k=>k===i/2);if(i!==0)return;
+function impStep(s){const S0=STY[UI.istyle],ci=$('ci'),BS=styBS(UI.istyle),per=styPer(UI.istyle),n=styM(UI.istyle).n,bar=Math.floor(s/BS),i=s%BS;
+ if(bar===0){if(ci&&i%per===0)ciShow(ci,n-i/per);lights(n,k=>k===i/per);return}
+ if(ci)ci.classList.remove('on');if(i%per===0)lights(n,k=>k===i/per);if(i!==0)return;
  const L=S0.prog.length,c=(bar-1)%L,ch=S0.prog[c],nx=S0.prog[(c+1)%L];$('icn').textContent=ch;$('inx').textContent=nx;$('ibar').textContent='Compasso '+(c+1)+' de '+L;
  const ct=CT[ch];document.querySelectorAll('.fd').forEach(g=>{const [si,fr]=g.id.slice(2).split('_').map(Number);g.classList.toggle('ct',ct.includes((OPEN[si]+fr)%12))})}
 function tone(f){let c=M.ctx;try{if(!c){c=M.ctx=new(window.AudioContext||window.webkitAudioContext)()}c.resume()}catch(e){return}const t=c.currentTime+.02;
@@ -748,7 +771,7 @@ function lights(n,cls){document.querySelectorAll('#beats i').forEach((x,i)=>x.cl
 function playerStep(s){const CI=P.kind==='click'?0:4*P.sub,ci=$('ci');
  if(s<CI){if(s%P.sub===0&&ci)ciShow(ci,4-s/P.sub);lights(4,i=>i===Math.floor(s/P.sub)%4);return}
  if(ci)ci.classList.remove('on');const j=s-CI;
- if(P.kind==='click'){lights(4,i=>i===j%4);return}
+ if(P.kind==='click'){const n=M.mt.n;lights(n,i=>i===j%n);return}
  if(P.kind==='scale'){const L=P.seq.length;if(j>=L*P.laps){playerStop();P.onEnd&&P.onEnd();return}
   const [si,fr]=P.seq[j%L],[ns,nf]=P.seq[(j+1)%L];document.querySelectorAll('.fd.hit,.fd.nx').forEach(e=>e.classList.remove('hit','nx'));
   const h=$('fd'+si+'_'+fr),n=$('fd'+ns+'_'+nf);if(n&&!(ns===si&&nf===fr))n.classList.add('nx');if(h)h.classList.add('hit');
@@ -945,7 +968,7 @@ function techLoop(){const c=M.ctx;if(!c){TG.raf=0;return}TG.raf=requestAnimation
  if(j!==TG.last){TG.last=j;const cp=$('tcap'),l=techLabel(T,j);if(cp)cp.innerHTML=capHTML(T,l);document.querySelectorAll('#ttab i').forEach(e=>e.classList.toggle('on',+e.dataset.j===j))}}
 
 /* ---------- lições ---------- */
-const UI={view:'home',les:null,parent:false,istyle:'rock',iform:null,prac:'esc',pform:null,pprog:null,pbpm:60,psub:1,pbeats:4,pseq:'reta'};
+const UI={view:'home',les:null,parent:false,istyle:'rock',iform:null,prac:'esc',pform:null,pprog:null,pbpm:60,psub:1,pbeats:4,pseq:'reta',meter:'4/4'};
 function nodesOf(n){const B=BLOCKS[n-1];const fs=B.forms.map(f=>({k:'f:'+f,ic:'scale',lab:FORMS[f].name.replace('Pentatônica','Penta'),done:(S.forms[f]||0)>=TARGET}));
  const ps=B.progs.map(p=>{const st=S.progs[pk(p)]||0;return{k:'p:'+pk(p),ic:'chord',lab:progLabel(p),done:st>=2,sub:st===1?' · 1 de 2':''}});
  const out=[];for(let i=0;i<Math.max(fs.length,ps.length);i++){if(fs[i])out.push(fs[i]);if(ps[i])out.push(ps[i])}
@@ -964,8 +987,8 @@ function buildTreino(){const b=curB(),B=BLOCKS[b-1],d=Object.keys(S.treino||{}).
  if(tc.length){const t=rot(tc);steps.push({t:'tplay',title:'Técnica do dia',lead:TECHS[t].lead,tech:t,bpm:(TECHS[t].bpm||[60,80])[1],laps:4,ex:TECHS[t].name})}
  steps.push({t:'imp',title:'Improviso',lead:'Invente frases com a '+nmF(f1)+' sobre a base, por '+(sec/60)+' minuto'+(sec>60?'s':'')+'. Termine nas notas do acorde de agora.',style:st,form:pent?f1:f1,sec,ex:'Improviso · '+STY[st].n});
  return{k:'d',title:'Treino do dia',steps}}
-function impStart(s){UI.istyle=s.style;UI.iform=s.form;const bpm=STY[s.style].bpm,lim=8*(1+Math.round(s.sec*bpm/240));
- M.start({bpm,sub:2,cb:x=>{if(x>=lim){playerStop();if(UI.les){UI.les.phase='judge';renderAct()}return}impStep(x)},band:bandFor(s.style)});const fb=$('fb');if(fb)fb.classList.add('run');wake(true)}
+function impStart(s){UI.istyle=s.style;UI.iform=s.form;const bpm=STY[s.style].bpm,BS=styBS(s.style),lim=BS*(1+Math.round(s.sec*bpm*styPer(s.style)/60/BS));
+ M.start({bpm,sub:styPer(s.style),cb:x=>{if(x>=lim){playerStop();if(UI.les){UI.les.phase='judge';renderAct()}return}impStep(x)},band:bandFor(s.style)});const fb=$('fb');if(fb)fb.classList.add('run');wake(true)}
 function buildLesson(k){
  if(k==='d')return buildTreino();
  if(k.startsWith('f:')){const f=k.slice(2),n=FORMS[f].name;return{k,title:n,steps:[
@@ -1053,7 +1076,7 @@ function vHome(){const t=today(),wx=weekXP(),m=minsToday(),nx=nextNode();const O
  </div><div class="cont"><div>${nx?`<button class="btn main full" data-act="node" data-arg="${esc(nx.k)}">Continuar: ${esc(nx.lab)}</button>`:`<button class="btn main full" data-act="go" data-arg="prac">Trilha completa: praticar livre</button>`}</div></div>
  ${html}<details class="later"><summary class="unit"><h2>Mais ${ROAD.length} níveis pela frente</h2><p>Toque para ver o que vem depois</p></summary>${ROAD.map((r,i)=>`<div class="unit"><h2>Nível ${i+5} · ${r[0]}</h2><p>${r[1]}</p></div>`).join('')}</details></div>`}
 function impHTML(st,f){const P0=STY[st].prog;return `<div class="pl"><div class="ci" id="ci"></div><div class="cg"><div class="curc"><span class="muted" style="margin:0">agora</span><div class="cn" id="icn">${esc(P0[0])}</div></div><div class="nxc"><span class="muted" style="margin:0">depois</span><b id="inx">${esc(P0[1])}</b><span class="nt" id="ibar" style="white-space:normal;font-size:13px">Compasso 1 de ${P0.length}</span></div></div>
- <div class="fb" id="fb">${fretSVG(Object.assign({},FORMS[f],{root:STY[st].root}))}</div><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
+ <div class="fb" id="fb">${fretSVG(Object.assign({},FORMS[f],{root:STY[st].root}))}</div><div class="beats" id="beats">${'<i></i>'.repeat(styM(st).n)}</div>
  <p class="muted">Escala sugerida: ${esc(STY[st].esc)}. Contorno amarelo = notas do acorde de agora; termine suas frases nelas.</p></div>`}
 const PM={esc:{n:'Escalas',d:'Formas no tempo, com sequências',ic:'scale'},aco:{n:'Acordes',d:'Trocas de acordes no tempo',ic:'chord'},imp:{n:'Improviso',d:'Toque por cima de uma base',ic:'play'},
  tec:{n:'Técnicas',d:'Bend, hammer-on, slide e mais',ic:'tec'},met:{n:'Metrônomo',d:'Só o clique, para tocar livre',ic:'metro'},quiz:{n:'Quiz',d:'10 perguntas rápidas',ic:'quiz'}};
@@ -1065,14 +1088,15 @@ const impForms=fs=>fs.filter(f=>f!=='m0'&&STY[UI.istyle].fam.includes(f[0]));
 function pracSum(){const k=UI.prac,easy=FORMS[UI.pform].easy;
  if(k==='esc')return fnm(UI.pform)+(easy?'':' · '+SEQS[UI.pseq].n)+' · '+UI.psub+(UI.psub>1?' notas':' nota')+' por clique';
  if(k==='aco')return progLabel(UI.pprog)+' · '+UI.pbeats+' tempos por acorde';
- if(k==='imp')return STY[UI.istyle].n+' · '+fnm(UI.iform);return ''}
+ if(k==='imp')return STY[UI.istyle].n+' · '+fnm(UI.iform);if(k==='met')return 'Compasso '+UI.meter;return ''}
 function pracSheet(){const{forms,progs}=pracFix(),k=UI.prac,ch=(lab,items)=>`<p class="lbl">${lab}</p><div class="hs">${items}</div>`;let h='';
  if(k==='esc'){h=ch('Forma',forms.map(f=>`<button class="${UI.pform===f?'on':''} ${(S.forms[f]||0)>=TARGET?'ok':''}" data-act="pform" data-arg="${f}">${fnm(f)}</button>`).join(''));
   if(!FORMS[UI.pform].easy)h+=ch('Sequência',seqsFor(UI.pform).map(q=>`<button class="${UI.pseq===q?'on':''}" data-act="pseq" data-arg="${q}">${SEQS[q].n}</button>`).join(''));
   h+=ch('Notas por clique',[1,2].map(n=>`<button class="${UI.psub===n?'on':''}" data-act="psub" data-arg="${n}">${n} ${n>1?'notas':'nota'}</button>`).join(''))}
  else if(k==='aco'){h=ch('Progressão',progs.map(p=>`<button class="${pk(UI.pprog)===pk(p)?'on':''} ${(S.progs[pk(p)]||0)>=2?'ok':''}" data-act="pprog" data-arg="${esc(pk(p))}">${esc(progLabel(p))}</button>`).join(''));
   h+=ch('Tempos por acorde',[4,2].map(n=>`<button class="${UI.pbeats===n?'on':''}" data-act="pbeats" data-arg="${n}">${n} tempos</button>`).join(''))}
- else if(k==='imp'){h=ch('Base',Object.keys(STY).map(q=>`<button class="${UI.istyle===q?'on':''}" data-act="istyle" data-arg="${q}">${STY[q].n}</button>`).join(''));
+ else if(k==='met'){h=ch('Compasso',Object.keys(METERS).filter(meterOk).map(q=>`<button class="${UI.meter===q?'on':''}" data-act="pmeter" data-arg="${q}">${q}</button>`).join(''));const fut=Object.keys(METERS).filter(q=>!meterOk(q));if(fut.length)h+=`<p class="muted" style="margin:8px 0 0">Nos próximos níveis: ${fut.join(', ')}.</p>`}
+ else if(k==='imp'){h=ch('Base',Object.keys(STY).filter(styOk).map(q=>`<button class="${UI.istyle===q?'on':''}" data-act="istyle" data-arg="${q}">${STY[q].n}</button>`).join(''));
   h+=`<p class="muted" style="margin:8px 0 0">Escala sugerida: <b>${esc(STY[UI.istyle].esc)}</b></p>`;h+=ch('Escala no braço',impForms(forms).map(f=>`<button class="${UI.iform===f?'on':''}" data-act="iform" data-arg="${f}">${fnm(f)}</button>`).join(''))}
  return `<div class="card sheet"><h2>${PM[k].n}</h2>${h}<div class="row"><button class="btn main full" data-act="shclose">Pronto</button></div></div>`}
 function vPrac(){
@@ -1082,10 +1106,10 @@ function vPrac(){
  if(k==='esc')setupPlayer({kind:'scale',form:UI.pform,bpm:UI.pbpm,sub:UI.psub,seq:FORMS[UI.pform].easy?'reta':UI.pseq});
  else if(k==='aco')setupPlayer({kind:'chord',prog:UI.pprog,bpm:UI.pbpm,beats:UI.pbeats});
  else if(k==='met')setupPlayer({kind:'click',bpm:UI.pbpm});
- const body=k==='imp'?impHTML(UI.istyle,UI.iform):k==='met'?`<div class="card" style="text-align:center;margin-top:16px"><p class="muted">Use para tocar músicas ou exercícios no tempo.</p><div class="beats bigbeats" id="beats"><i></i><i></i><i></i><i></i></div></div>`:playerHTML();
+ const body=k==='imp'?impHTML(UI.istyle,UI.iform):k==='met'?`<div class="card" style="text-align:center;margin-top:16px"><div class="mtr">${UI.meter}</div><p class="muted">${METERS[UI.meter].g?'Conte em grupos: '+METERS[UI.meter].g.split('+').map(x=>[...Array(+x)].map((_,i)=>i+1).join(' ')).join(' · '):'Use para tocar músicas ou exercícios no tempo.'}</p><div class="beats bigbeats" id="beats">${METERS[UI.meter].acc.map(a=>`<i class="a${a}"></i>`).join('')}</div></div>`:playerHTML();
  const pre=[60,70,80,100].map(v=>`<button class="${UI.pbpm===v?'on':''}" data-act="pset" data-arg="${v}">${v}</button>`).join('');
  return `<div class="wrap prac full" style="padding-bottom:170px"><div class="pt"><button class="x" data-act="pexit" aria-label="Voltar para Praticar">${svgI('x')}</button><h2>${PM[k].n}</h2></div>
- ${k!=='met'?`<button class="psum" data-act="psheet"><span>${esc(pracSum())}</span><b>Trocar ▾</b></button>`:''}
+ <button class="psum" data-act="psheet"><span>${esc(pracSum())}</span><b>Trocar ▾</b></button>
  ${body}</div>
  <div class="dock full"><div class="pre">${pre}</div><div><button class="sq" data-act="pbpm" data-arg="-5" aria-label="Mais lento">−</button><div class="bpmb"><output id="bpmv">${UI.pbpm}</output><span>batidas por minuto</span></div><button class="sq" data-act="pbpm" data-arg="5" aria-label="Mais rápido">+</button>
  <button class="playb" data-act="ptoggle" id="ptg" aria-label="${M.on?'Parar':'Tocar'}">${M.on?'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>'}</button></div></div>`}
@@ -1284,6 +1308,7 @@ const A={
  pprog:v=>{M.stop();UI.pprog=v.split('-');render()},
  psub:v=>{M.stop();UI.psub=Number(v);render()},
  pseq:v=>{M.stop();UI.pseq=v;render()},
+ pmeter:v=>{M.stop();UI.meter=v;render()},
  pbeats:v=>{M.stop();UI.pbeats=Number(v);render()},
  pbpm:d=>{UI.pbpm=Math.max(40,Math.min(200,UI.pbpm+Number(d)));M.bpm=UI.pbpm;P.bpm=UI.pbpm;$('bpmv').textContent=UI.pbpm;document.querySelectorAll('.pre button').forEach(b=>b.classList.toggle('on',Number(b.dataset.arg)===UI.pbpm))},
  micon:()=>micStart(),
@@ -1296,7 +1321,7 @@ const A={
  istyle:v=>{M.stop();UI.istyle=v;UI.pbpm=STY[v].bpm;if(UI.iform&&!STY[v].fam.includes(UI.iform[0]))UI.iform=null;render()},
  iform:v=>{M.stop();UI.iform=v;render()},
  goimp:f=>{M.stop();UI.les=null;UI.view='prac';UI.prac='imp';UI.pfull=true;if(f)UI.iform=f;UI.pbpm=STY[UI.istyle].bpm;render();window.scrollTo(0,0)},
- ptoggle:()=>{if(M.on){playerStop();P.last=null;render();maybeStreak();return}if(UI.prac==='imp'&&UI.view==='prac'){M.start({bpm:UI.pbpm,sub:2,cb:impStep,band:bandFor(UI.istyle)});$('fb').classList.add('run')}else if(P.kind==='click')M.start({bpm:P.bpm,sub:1,cb:playerStep});else playerStart();const b=$('ptg');if(b){b.innerHTML='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';b.setAttribute('aria-label','Parar')}},
+ ptoggle:()=>{if(M.on){playerStop();P.last=null;render();maybeStreak();return}if(UI.prac==='imp'&&UI.view==='prac'){M.start({bpm:UI.pbpm,sub:styPer(UI.istyle),cb:impStep,band:bandFor(UI.istyle)});$('fb').classList.add('run')}else if(P.kind==='click')M.start({bpm:P.bpm,sub:1,cb:playerStep,meter:UI.meter});else playerStart();const b=$('ptg');if(b){b.innerHTML='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';b.setAttribute('aria-label','Parar')}},
  approve:()=>askPin('Aprovar a prova do nível '+S.block,()=>{const b=S.block;S.log.push({d:today(),b});S.block++;S.lv[S.block]=today();addXP(50,'Prova do nível '+b+' aprovada');save();
   UI.view='home';render();modal(`<div class="card cele" style="padding-top:20px">${mascot('cheer',120)}<div class="big">+50 XP</div><h2>Nível ${b} aprovado!</h2><p>Prêmio: ${esc(S.prizes[b])}</p><div class="row"><button class="btn main" data-act="close">Continuar</button></div></div>`);confetti()}),
  unlockpais:()=>askPin('Área dos pais',()=>{UI.parent=true;render()}),
