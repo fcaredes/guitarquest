@@ -216,20 +216,29 @@ nav button.on{color:var(--pri)}
 .playb{width:68px;height:68px;border-radius:50%;border:0;background:var(--pri);color:#fff;display:grid;place-items:center;box-shadow:0 5px 0 var(--pri2);flex:none}
 .playb:active{transform:translateY(3px);box-shadow:0 2px 0 var(--pri2)}
 .playb svg{width:30px;height:30px}
-.tmeter{position:relative;text-align:center;padding:10px 0 4px}
-.tmeter svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
-.tneedle{transform-origin:170px 170px;transition:transform .12s linear}
-.tnote{font-size:84px;font-weight:800;line-height:1;margin-top:-2px;color:var(--ink)}
+.tcirc{position:relative;width:176px;height:176px;margin:4px auto 0}
+.tcirc svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.tcirc .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.tnote{font-size:80px;font-weight:800;color:var(--ink);transition:color .15s}
 .tnote.ok{color:var(--ok)}
-.tinfo{color:var(--muted);font-weight:700;font-size:14px;margin-top:4px;min-height:21px}
-.tstat{font-size:22px;font-weight:800;margin-top:6px;min-height:30px}
+.tname{font-size:14px;font-weight:700;color:var(--muted);margin-top:4px}
+#tring{transition:stroke-dashoffset .1s linear}
+.ttrack{position:relative;height:16px;margin:22px 22px 0;border-radius:8px;background:var(--line)}
+.ttrack .z{position:absolute;left:45%;width:10%;top:-4px;bottom:-4px;border-radius:6px;background:color-mix(in srgb,var(--ok) 35%,transparent);border:2px solid var(--ok)}
+.ttrack .c{position:absolute;left:50%;top:-10px;bottom:-10px;width:2px;margin-left:-1px;background:var(--ok)}
+.tball{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--muted);border:3px solid #fff;box-shadow:0 2px 6px rgb(0 0 0/.25);opacity:0;transition:left .15s ease-out,background .15s,opacity .2s}
+.tball.ok{background:var(--ok)}.tball.near{background:var(--gold)}.tball.far{background:var(--pri)}
+.tlab{display:flex;justify-content:space-between;margin:10px 10px 0;font-size:13px;font-weight:700;color:var(--muted)}
+.tinfo{color:var(--muted);font-weight:700;font-size:13px;margin-top:6px;min-height:20px;text-align:center}
+.tstat{font-size:22px;font-weight:800;margin-top:4px;min-height:30px;text-align:center;line-height:1.2}
 .tstat.ok{color:var(--ok)}.tstat.lo,.tstat.hi{color:var(--pri)}
-.head{position:relative;margin-top:14px;background:linear-gradient(#5a3a28,#3b2418);border-radius:22px 60px 60px 22px;padding:16px 12px}
-.pegs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.peg{aspect-ratio:1;min-height:48px;border-radius:50%;border:3px solid #d9cbb8;background:#f3ead9;color:#3b2418;font-weight:800;font-size:20px;display:grid;place-items:center;position:relative}
-.peg.sel{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 45%,transparent)}
-.peg.done{background:var(--ok);border-color:var(--ok);color:#fff}
-.peg small{position:absolute;bottom:-20px;left:0;right:0;font-size:11px;color:#f3ead9;font-weight:700}
+.hst{position:relative;height:232px;margin:14px auto 0;max-width:340px}
+.hst svg{position:absolute;left:50%;top:0;width:130px;height:232px;margin-left:-65px}
+.peg{position:absolute;width:58px;height:58px;margin-top:-29px;border-radius:50%;border:3px solid #d9cbb8;border-bottom-width:5px;background:#f3ead9;color:#3b2418;font-weight:800;font-size:22px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.peg small{font-size:10px;font-weight:700;color:#7a6650;margin-top:2px}
+.peg.l{right:calc(50% + 58px)}.peg.r{left:calc(50% + 58px)}
+.peg.sel{border-color:var(--pri);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 35%,transparent)}
+.peg.done{background:var(--ok);border-color:var(--ok);color:#fff}.peg.done small{color:#fff}
 .tgl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 6px;border-radius:24px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
 .tgl i{width:40px;height:24px;border-radius:12px;background:var(--line);position:relative;transition:background .15s}
 .tgl i::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
@@ -368,7 +377,7 @@ const I={flame:'<path d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5
  x:'<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
  home:'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
  play:'<path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>',
- pais:'<rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/>'};
+ tuner:'<path d="M9 3v8a3 3 0 0 0 6 0V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 14v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',pais:'<rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/>'};
 const svgI=(k,extra='')=>`<svg viewBox="0 0 24 24" ${extra}>${I[k]}</svg>`;
 function mascot(mode,w){const open=mode==='cheer';
  return `<svg class="pick ${mode}" style="width:${w}px" viewBox="-10 -12 82 84" aria-hidden="true"><ellipse class="sh" cx="31" cy="68" rx="16" ry="3.5" fill="#1d1416" opacity=".14"/>
@@ -438,6 +447,7 @@ async function micStart(){TU.err='';try{let c=M.ctx;if(!c)c=M.ctx=new(window.Aud
  catch(e){TU.err='mic';TU.on=false;render()}}
 function micStop(){cancelAnimationFrame(TU.raf);if(TU.stream)TU.stream.getTracks().forEach(t=>t.stop());TU.stream=null;TU.on=false}
 function tunStop(){micStop()}
+document.addEventListener('visibilitychange',()=>{if(UI.view!=='tuner')return;if(document.hidden)micStop();else if(!TU.on)micStart()});
 function tuLoop(){if(!TU.on)return;TU.raf=requestAnimationFrame(tuLoop);if(++TU.fr%2)return;
  TU.an.getFloatTimeDomainData(TU.buf);const f0=yin(TU.buf,M.ctx.sampleRate);
  if(f0<0){if(performance.now()-(TU.last||0)>900){TU.hist=[];TU.hold=0;tuShow(null)}return}
@@ -445,15 +455,16 @@ function tuLoop(){if(!TU.on)return;TU.raf=requestAnimationFrame(tuLoop);if(++TU.
  TU.hist.push(f0);if(TU.hist.length>5)TU.hist.shift();const f=[...TU.hist].sort((a,b)=>a-b)[TU.hist.length>>1];
  let i=TU.sel;if(TU.auto||i<0){let best=1e9;STR.forEach((x,k)=>{const c=Math.abs(1200*Math.log2(f/hz(x[3])));if(c<best){best=c;i=k}})}
  tuShow({i,f,c:1200*Math.log2(f/hz(STR[i][3]))})}
-function tuShow(r){const nd=$('tneedle');if(!nd)return;const st=$('tstat'),inf=$('tinfo'),nt=$('tnote');
- if(!r){nd.style.transform='rotate(0deg)';nd.style.opacity=.35;st.className='tstat';st.textContent='Toque uma corda';inf.textContent='';nt.classList.remove('ok');return}
- const c=Math.max(-50,Math.min(50,r.c));nd.style.opacity=1;nd.style.transform=`rotate(${c*.9}deg)`;
- if(TU.cur!==r.i){TU.cur=r.i;document.querySelectorAll('.peg').forEach((p,k)=>p.classList.toggle('sel',k===r.i))}
- nt.textContent=STR[r.i][0];inf.textContent=`corda ${STR[r.i][1]} · ${r.f.toFixed(1).replace('.',',')} Hz · ${r.c>0?'+':''}${Math.round(r.c)} cents`;
- const ok=Math.abs(r.c)<5;nt.classList.toggle('ok',ok);
- if(ok){st.className='tstat ok';st.textContent='Afinado!';if(!TU.hold)TU.hold=performance.now();
-  if(performance.now()-TU.hold>600&&!TU.tuned[r.i]){TU.tuned[r.i]=1;chime();const p=document.querySelectorAll('.peg')[r.i];if(p){p.classList.add('done');p.innerHTML='✓<small>'+STR[r.i][0]+'</small>'}const n=TU.tuned.filter(Boolean).length;$('tprog').textContent=n===6?'Todas as 6 cordas afinadas! Pode tocar.':n+' de 6 cordas afinadas';if(n===6)confetti()}}
- else{TU.hold=0;if(r.c<0){st.className='tstat lo';st.textContent='Grave demais: aperte a tarraxa ↑'}else{st.className='tstat hi';st.textContent='Agudo demais: afrouxe a tarraxa ↓'}}}
+function tuShow(r){const bl=$('tball');if(!bl)return;const st=$('tstat'),inf=$('tinfo'),nt=$('tnote'),nm=$('tname'),rg=$('tring');
+ if(!r){bl.style.left='50%';bl.style.opacity=0;bl.className='tball';st.className='tstat';st.textContent='Toque uma corda';inf.textContent='';nt.classList.remove('ok');TU.hold=0;rg.style.strokeDashoffset=RING;return}
+ const c=Math.max(-50,Math.min(50,r.c)),a=Math.abs(r.c),ok=a<5;bl.style.left=(50+c)+'%';bl.style.opacity=1;bl.className='tball '+(ok?'ok':a<15?'near':'far');
+ if(TU.cur!==r.i){TU.cur=r.i;document.querySelectorAll('.peg').forEach(p=>p.classList.toggle('sel',+p.dataset.arg===r.i))}
+ nt.textContent=STR[r.i][0];nm.textContent=STR[r.i][2]+' · corda '+STR[r.i][1];inf.textContent=`${r.f.toFixed(1).replace('.',',')} Hz · ${r.c>0?'+':''}${Math.round(r.c)} cents`;
+ nt.classList.toggle('ok',ok);
+ if(ok){if(!TU.hold)TU.hold=performance.now();const k=Math.min(1,(performance.now()-TU.hold)/800);rg.style.strokeDashoffset=RING*(1-(TU.tuned[r.i]?1:k));
+  st.className='tstat ok';st.textContent=TU.tuned[r.i]?'Afinado!':'Isso! Segure…';
+  if(k>=1&&!TU.tuned[r.i]){TU.tuned[r.i]=1;chime();const p=document.querySelector('.peg[data-arg="'+r.i+'"]');if(p){p.classList.add('done');p.firstChild.textContent='✓'}$('tprog').textContent=tprogTxt();st.textContent='Afinado!';if(TU.tuned.every(Boolean))confetti()}}
+ else{TU.hold=0;rg.style.strokeDashoffset=RING;if(r.c<0){st.className='tstat lo';st.textContent=a<15?'Quase! Aperte só um pouquinho':'Grave: aperte a tarraxa'}else{st.className='tstat hi';st.textContent=a<15?'Quase! Afrouxe só um pouquinho':'Agudo: afrouxe a tarraxa'}}}
 let wl=null;
 async function wake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen')}else if(!on&&wl){await wl.release();wl=null}}catch(e){wl=null}}
 function sndTip(){if(!S.sndTip&&/iPhone|iPad/.test(navigator.userAgent)){S.sndTip=1;save();toast('Sem som? Desligue o modo silencioso do iPhone.')}}
@@ -749,8 +760,8 @@ function vQuizQ(){const Q=UI.les.quiz,q=Q.qs[Q.i];let top='';
  return `<p class="muted" style="margin-top:14px">Pergunta ${Q.i+1} de 10</p><h2 style="margin-top:4px">${esc(q.q)}</h2>${top}<div class="opts ${q.type==='shape'||q.type==='dia'?'g2':''}">${opts}</div>`}
 
 /* ---------- telas ---------- */
-function nav(){const v=['home','prac','pais'],l=['Trilha','Praticar','Pais'],ic=['home','play','pais'];
- $('nav').innerHTML=S.pin&&!UI.les?v.map((k,i)=>`<button class="${UI.view===k||(k==='home'&&UI.view==='prova')||(k==='prac'&&(UI.view==='tuner'||UI.view==='techs'))?'on':''}" data-act="go" data-arg="${k}">${svgI(ic[i])}${l[i]}</button>`).join(''):''}
+function nav(){const v=['home','prac','tuner','pais'],l=['Trilha','Praticar','Afinador','Pais'],ic=['home','play','tuner','pais'];
+ $('nav').innerHTML=S.pin&&!UI.les?v.map((k,i)=>`<button class="${UI.view===k||(k==='home'&&UI.view==='prova')||(k==='prac'&&UI.view==='techs')?'on':''}" data-act="go" data-arg="${k}">${svgI(ic[i])}${l[i]}</button>`).join(''):''}
 function vSetup(){return `<div class="wrap"><div class="card" style="margin-top:24px"><h2>Trilha da Guitarra</h2><p>Esta parte é para o pai ou a mãe. A senha aprova as provas de nível e protege os prêmios.</p>
  <label for="sname">Nome do guitarrista</label><input id="sname" autocomplete="off">
  <label for="spin">Senha de pai/mãe (4 a 6 números)</label><input id="spin" type="password" inputmode="numeric" maxlength="6">
@@ -786,7 +797,7 @@ function vPrac(){const forms=unlocked('forms'),progs=unlockedProgs();
  <div class="fb" id="fb">${fretSVG(FORMS[UI.iform])}</div><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
  <p class="muted">Contorno amarelo = notas do acorde de agora. Termine suas frases nelas que soa bem.</p></div>`:'';
  const pre=[60,70,80,100].map(v=>`<button class="${UI.pbpm===v?'on':''}" data-act="pset" data-arg="${v}">${v}</button>`).join('');
- return `<div class="wrap prac" style="padding-bottom:250px"><div class="ph"><h1 style="font-size:32px">Praticar</h1><div style="display:flex;gap:8px"><button class="btn" data-act="go" data-arg="techs">Técnicas</button><button class="btn" data-act="go" data-arg="tuner">Afinador</button></div></div>
+ return `<div class="wrap prac" style="padding-bottom:250px"><div class="ph"><h1 style="font-size:32px">Praticar</h1><div style="display:flex;gap:8px"><button class="btn" data-act="go" data-arg="techs">Técnicas</button></div></div>
  <div class="seg"><button class="${UI.prac==='esc'?'on':''}" data-act="prac" data-arg="esc">Escalas</button><button class="${UI.prac==='aco'?'on':''}" data-act="prac" data-arg="aco">Acordes</button><button class="${UI.prac==='imp'?'on':''}" data-act="prac" data-arg="imp">Improviso</button><button class="${UI.prac==='met'?'on':''}" data-act="prac" data-arg="met">Metrônomo</button></div>
  ${sel?`<p class="lbl">${UI.prac==='esc'?'Qual forma?':UI.prac==='imp'?'Qual base?':'Qual progressão?'}</p><div class="hs">${sel}</div>`:''}
  ${opt}${UI.prac==='imp'?imp:UI.prac==='met'?`<div class="card" style="text-align:center"><p class="muted">Use para tocar músicas ou exercícios no tempo.</p><div class="beats bigbeats" id="beats"><i></i><i></i><i></i><i></i></div></div>`:playerHTML()}
@@ -794,19 +805,26 @@ function vPrac(){const forms=unlocked('forms'),progs=unlockedProgs();
  <div class="dock"><div class="pre">${pre}</div><div><button class="sq" data-act="pbpm" data-arg="-5" aria-label="Mais lento">−</button><div class="bpmb"><output id="bpmv">${UI.pbpm}</output><span>batidas por minuto</span></div><button class="sq" data-act="pbpm" data-arg="5" aria-label="Mais rápido">+</button>
  <button class="playb" data-act="ptoggle" id="ptg" aria-label="${M.on?'Parar':'Tocar'}">${M.on?'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>'}</button></div></div>`}
 const STR=[['E','6','Mi grave',40],['A','5','Lá',45],['D','4','Ré',50],['G','3','Sol',55],['B','2','Si',59],['E','1','Mi agudo',64]];
-function vTuner(){const n=TU.tuned.filter(Boolean).length;let tk='';for(let k=-50;k<=50;k+=10){const a=(k*.9-90)*Math.PI/180,r1=k%50===0?120:128;tk+=`<line x1="${170+r1*Math.cos(a)}" y1="${170+r1*Math.sin(a)}" x2="${170+140*Math.cos(a)}" y2="${170+140*Math.sin(a)}" stroke="var(--muted)" stroke-width="${k===0?3:1.5}"/>`}
- const arc=(c1,c2,col,w)=>{const p=c=>{const a=(c*.9-90)*Math.PI/180;return[170+148*Math.cos(a),170+148*Math.sin(a)]};const[a1,b1]=p(c1),[a2,b2]=p(c2);return `<path d="M${a1} ${b1}A148 148 0 0 1 ${a2} ${b2}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`};
- return `<div class="wrap"><button class="back" data-act="go" data-arg="prac">← Praticar</button>
- <div class="ph" style="padding-top:4px"><h1 style="font-size:32px">Afinador</h1><button class="tgl ${TU.auto?'on':''}" data-act="tauto"><i></i>Automático</button></div>
- <div class="card"><div class="tmeter"><svg viewBox="0 0 340 186" aria-hidden="true">${arc(-50,50,'var(--line)',14)}${arc(-5,5,'var(--ok)',14)}${tk}
- <text x="38" y="180" font-size="13" font-weight="700" fill="var(--muted)">grave</text><text x="302" y="180" font-size="13" font-weight="700" fill="var(--muted)" text-anchor="end">agudo</text>
- <g class="tneedle" id="tneedle" style="opacity:.35"><line x1="170" y1="170" x2="170" y2="36" stroke="var(--pri)" stroke-width="5" stroke-linecap="round"/><circle cx="170" cy="170" r="10" fill="var(--pri)"/></g></svg>
- <div class="tnote" id="tnote">${TU.sel>=0?STR[TU.sel][0]:'–'}</div><div class="tinfo" id="tinfo"></div><div class="tstat" id="tstat">${TU.on?'Toque uma corda':TU.err?'Afine pelo som':'Ligue o microfone'}</div></div>
- ${TU.on?'':TU.err?`<p class="muted" style="text-align:center">Nesta versão o app não pode usar o microfone. Toque numa tarraxa abaixo para ouvir a nota certa e afine de ouvido. Na versão instalável, o ponteiro funciona sozinho.</p>`:`<div class="row"><button class="btn main full" data-act="micon">Ligar microfone</button></div>`}
- <div class="head"><div class="pegs">${STR.map((x,i)=>`<button class="peg ${TU.tuned[i]?'done':''} ${TU.sel===i||TU.cur===i?'sel':''}" data-act="tpeg" data-arg="${i}" aria-label="Corda ${x[1]}, ${x[2]}: ouvir a nota">${TU.tuned[i]?'✓':x[0]}<small>${TU.tuned[i]?x[0]:'corda '+x[1]}</small></button>`).join('')}</div><div style="height:16px"></div></div>
- <p class="muted" id="tprog" style="text-align:center;font-weight:700">${n===6?'Todas as 6 cordas afinadas! Pode tocar.':n+' de 6 cordas afinadas'}</p>
- <p class="muted" style="text-align:center">Toque numa tarraxa para ouvir a nota certa${TU.on?' e travar o afinador nela':''}. Afine sempre subindo até a nota.</p></div>
+const PEGPOS=[[0,'l',158],[1,'l',104],[2,'l',50],[3,'r',50],[4,'r',104],[5,'r',158]];
+const RING=2*Math.PI*80;
+function vTuner(){const n=TU.tuned.filter(Boolean).length,sel=TU.sel>=0?TU.sel:TU.cur;
+ const nut=i=>53+i*4.8,post=(side,y)=>[side==='l'?34:96,y];
+ let hs='<path d="M30 8C14 10 8 24 10 44L18 176C20 196 36 214 46 226H84C94 214 110 196 112 176L120 44C122 24 116 10 100 8Z" fill="#5a3a28"/><path d="M30 8C14 10 8 24 10 44L18 176C20 196 36 214 46 226H84C94 214 110 196 112 176L120 44C122 24 116 10 100 8Z" fill="none" stroke="#3b2418" stroke-width="3"/><rect x="44" y="224" width="42" height="7" rx="2" fill="#efe6d2"/>';
+ PEGPOS.forEach(([i,side,y])=>{const[x]=post(side,y),on=i===sel,dn=TU.tuned[i];
+  hs+=`<line x1="${side==='l'?0:130}" y1="${y}" x2="${x}" y2="${y}" stroke="#c9b9a1" stroke-width="6"/><line x1="${x}" y1="${y}" x2="${nut(i)}" y2="226" stroke="${dn?'var(--ok)':on?'var(--pri)':'#d9cbb8'}" stroke-width="${on?3:1.6+(5-i)*.25}"/><circle cx="${x}" cy="${y}" r="7" fill="#c9b9a1" stroke="#8d7a60" stroke-width="2"/>`});
+ const msg=TU.on?'Toque uma corda':TU.err?'Microfone desligado':'Ligando o microfone…';
+ return `<div class="wrap"><div class="ph"><h1 style="font-size:32px">Afinador</h1><button class="tgl ${TU.auto?'on':''}" data-act="tauto"><i></i>Automático</button></div>
+ <div class="tcirc"><svg viewBox="0 0 176 176" aria-hidden="true"><circle cx="88" cy="88" r="80" fill="var(--card)" stroke="var(--line)" stroke-width="10"/><circle id="tring" cx="88" cy="88" r="80" fill="none" stroke="var(--ok)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${RING}" stroke-dashoffset="${RING}"/></svg>
+ <div class="in"><div class="tnote" id="tnote">${sel>=0?STR[sel][0]:'–'}</div><div class="tname" id="tname">${sel>=0?STR[sel][2]+' · corda '+STR[sel][1]:'qualquer corda'}</div></div></div>
+ <div class="ttrack" aria-hidden="true"><div class="z"></div><div class="c"></div><div class="tball" id="tball"></div></div>
+ <div class="tlab"><span>◀ grave</span><span>agudo ▶</span></div>
+ <div class="tstat" id="tstat">${msg}</div><div class="tinfo" id="tinfo"></div>
+ ${TU.err?`<p class="muted" style="text-align:center;margin:6px 0 0">O app não conseguiu usar o microfone. Libere o microfone para este site nas configurações do navegador, ou toque numa tarraxa para ouvir a nota e afinar de ouvido.</p><div class="row"><button class="btn full" data-act="micon">Tentar de novo</button></div>`:''}
+ <div class="hst"><svg viewBox="0 0 130 232" aria-hidden="true">${hs}</svg>${PEGPOS.map(([i,side,y])=>`<button class="peg ${side} ${TU.tuned[i]?'done':''} ${i===sel?'sel':''}" style="top:${y}px" data-act="tpeg" data-arg="${i}" aria-label="Corda ${STR[i][1]}, ${STR[i][2]}: ouvir a nota">${TU.tuned[i]?'✓':STR[i][0]}<small>corda ${STR[i][1]}</small></button>`).join('')}</div>
+ <p class="muted" id="tprog" style="text-align:center;font-weight:700;margin:12px 0 0">${tprogTxt()}</p>
+ <p class="muted" style="text-align:center;margin:4px 0 0">Toque numa tarraxa para ouvir a nota certa. Afine sempre subindo até a nota.</p>
  ${n?'<div class="row"><button class="btn full" data-act="treset">Recomeçar</button></div>':''}</div>`}
+function tprogTxt(){const n=TU.tuned.filter(Boolean).length;if(n===6)return 'Todas as 6 cordas afinadas! Pode tocar.';const nx=[0,1,2,3,4,5].find(i=>!TU.tuned[i]);return n+' de 6 afinadas · próxima: corda '+STR[nx][1]+' ('+STR[nx][0]+')'}
 function vTechs(){return `<div class="wrap"><button class="back" data-act="go" data-arg="prac">← Praticar</button><h1 style="font-size:32px;margin-top:4px">Técnicas</h1>
  <p class="muted">Cada técnica tem animação, som e prática no tempo. O nível diz quando ela entra na trilha, mas dá para ver qualquer uma agora.</p>
  ${TGRP.map((gn,gi)=>`<p class="lbl" style="font-size:15px;color:var(--ink);margin-top:20px">${gn}</p><div class="list">${Object.keys(TECHS).filter(k=>TECHS[k].grp===gi).sort((a,b)=>TECHS[a].lvl-TECHS[b].lvl).map(k=>`<button class="item" data-act="tnode" data-arg="${k}"><span>${TECHS[k].name}</span><span class="tag ${(S.tech||{})[k]?'ok':''}">${(S.tech||{})[k]?'dourada':'nível '+TECHS[k].lvl}</span></button>`).join('')}</div>`).join('')}</div>`}
@@ -846,7 +864,7 @@ function askPin(title,ok){pinOk=ok;modal(`<div class="card"><h2>${title}</h2><la
 
 /* ---------- ações ---------- */
 const A={
- go:v=>{M.stop();tunStop();UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();window.scrollTo(0,0)},
+ go:v=>{M.stop();tunStop();UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();window.scrollTo(0,0);if(v==='tuner')micStart()},
  home:()=>{M.stop();UI.les=null;UI.view='home';render();window.scrollTo(0,0)},
  node:k=>openNode(k),
  tnode:id=>openNode('t:'+id,'techs'),

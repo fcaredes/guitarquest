@@ -56,10 +56,10 @@ async def main(mic):
         await pg.click('[data-act=ptoggle]'); await pg.wait_for_timeout(4000)
         await pg.screenshot(path=f'{OUT}/03_improviso.png'); await pg.click('[data-act=ptoggle]')
         # afinador
-        await pg.click('[data-act=go][data-arg=tuner]'); await pg.click('[data-act=micon]'); await pg.wait_for_timeout(2500)
+        await pg.click('[data-act=go][data-arg=tuner]'); await pg.wait_for_timeout(2500)  # o microfone liga sozinho
         await pg.screenshot(path=f'{OUT}/04_afinador.png')
         if mic:
-            info = await pg.evaluate("document.getElementById('tinfo').textContent+' | '+document.getElementById('tstat').textContent")
+            info = await pg.evaluate("document.getElementById('tname').textContent+' · '+document.getElementById('tinfo').textContent+' | '+document.getElementById('tstat').textContent")
             print('afinador ouviu:', info)
             if 'corda 5' not in info:
                 errs.append('afinador não detectou a corda 5')
