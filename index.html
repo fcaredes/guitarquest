@@ -126,8 +126,12 @@ nav button.on{color:var(--pri)}
 .act.good{background:color-mix(in srgb,var(--ok) 16%,var(--bg))}.act.good p{color:var(--ok)}
 .act.bad{background:color-mix(in srgb,var(--bad) 13%,var(--bg))}.act.bad p{color:var(--bad)}
 .pl{position:relative;margin-top:14px}
-.ci{position:absolute;inset:-6px;display:none;place-items:center;font-size:130px;font-weight:800;color:var(--pri);background:color-mix(in srgb,var(--bg) 88%,transparent);z-index:3;border-radius:18px;line-height:1}
-.ci.on{display:grid}
+.ci{position:absolute;inset:-6px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;text-align:center;font-size:130px;font-weight:800;color:var(--pri);background:color-mix(in srgb,var(--bg) 88%,transparent);z-index:3;border-radius:18px;line-height:1}
+.ci.on{display:flex}
+.ci .cnum{display:block;font-size:120px;animation:npop .45s cubic-bezier(.3,1.8,.5,1)}
+.ci .cnm{display:block;font-size:15px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;animation:nmin .6s cubic-bezier(.3,1.5,.5,1) both}
+.ci .cnm b{display:block;font-size:34px;line-height:1.05;color:var(--ink);text-transform:none;letter-spacing:-.01em;margin-top:4px;text-wrap:balance}
+@keyframes nmin{0%{opacity:0;transform:translateY(-24px) scale(.6) rotate(-4deg)}60%{opacity:1;transform:translateY(4px) scale(1.08) rotate(1deg)}100%{transform:none}}
 .ro{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
 .ro1{font-size:28px;font-weight:800;line-height:1.1}
 .ro1 b{color:var(--pri);font-size:40px}
@@ -471,7 +475,7 @@ function bandFor(st){const S0=STY[st];return(s,t)=>{const c=M.ctx;if(!c)return;B
  else if(st==='blues'){const BO=[0,4,7,9,10,9,7,4];if(i===0||i===4)Bd.kick(c,t);if(i===2||i===6)Bd.snare(c,tt);Bd.hat(c,tt);Bd.bass(c,tt,bm+BO[i],e*.9);if(i===2||i===6)Bd.pad(c,t,pm,.18,.06)}
  else{if(i===0||i===5)Bd.kick(c,t);if(i===4)Bd.snare(c,t);if(i%2===0)Bd.hat(c,t,.1);if(i===0)Bd.bass(c,t,bm,e*3.8);if(i===4)Bd.bass(c,t,bm+7,e*3.8);if(i===0)Bd.pad(c,t,pm,e*8,.035);M.pluck(t,hz(64+((ct[i%ct.length]-4+12)%12)))}}}
 function impStep(s){const S0=STY[UI.istyle],ci=$('ci'),bar=Math.floor(s/8),i=s%8;
- if(bar===0){if(ci&&i%2===0){ci.textContent=4-i/2;ci.classList.add('on')}lights(4,k=>k===i/2);return}
+ if(bar===0){if(ci&&i%2===0)ciShow(ci,4-i/2);lights(4,k=>k===i/2);return}
  if(ci)ci.classList.remove('on');if(i%2===0)lights(4,k=>k===i/2);if(i!==0)return;
  const L=S0.prog.length,c=(bar-1)%L,ch=S0.prog[c],nx=S0.prog[(c+1)%L];$('icn').textContent=ch;$('inx').textContent=nx;$('ibar').textContent='Compasso '+(c+1)+' de '+L;
  const ct=CT[ch];document.querySelectorAll('.fd').forEach(g=>{const [si,fr]=g.id.slice(2).split('_').map(Number);g.classList.toggle('ct',ct.includes((OPEN[si]+fr)%12))})}
@@ -539,10 +543,17 @@ function playerHTML(){if(P.kind==='scale'){const f=FORMS[P.form];
 function playerStart(){const CI=4*P.sub;
  const tone=P.demo?s=>{const j=s-CI;if(j<0||j>=P.seq.length*P.laps)return 0;const [si,fr]=P.seq[j%P.seq.length];return 440*2**((MIDI[si]+fr-69)/12)}:null;
  M.start({bpm:P.bpm,sub:P.sub,cb:playerStep,tone});const fb=$('fb');if(fb)fb.classList.add('run')}
+function exName(){if(UI.les&&!UI.les.done){const st=UI.les.steps[UI.les.i];if(st&&st.tech)return TECHS[st.tech].name;return UI.les.title}
+ if(TG.raf&&TG.id)return TECHS[TG.id].name;
+ if(UI.view==='prac'&&UI.prac==='imp')return STY[UI.istyle].n+' · '+FORMS[UI.iform].name;
+ if(P.kind==='scale'&&P.form)return FORMS[P.form].name;if(P.kind==='chord'&&P.prog)return progLabel(P.prog);return ''}
+function ciShow(ci,k){if(!ci)return;const first=!ci.classList.contains('on')||!ci.querySelector('.cnm');
+ if(first){const nm=exName();ci.innerHTML=(nm?`<span class="cnm">Agora você vai tocar<b>${esc(nm)}</b></span>`:'')+'<span class="cnum"></span>';ci.classList.add('on')}
+ const n=ci.querySelector('.cnum');if(n.textContent!==String(k)){const c=n.cloneNode();c.textContent=k;n.replaceWith(c)}}
 function playerStop(){techStop();M.stop();const fb=$('fb');if(fb)fb.classList.remove('run');const ci=$('ci');if(ci)ci.classList.remove('on')}
 function lights(n,cls){document.querySelectorAll('#beats i').forEach((x,i)=>x.classList.toggle('on',cls(i)))}
 function playerStep(s){const CI=P.kind==='click'?0:4*P.sub,ci=$('ci');
- if(s<CI){if(s%P.sub===0&&ci){ci.textContent=4-s/P.sub;ci.classList.add('on')}lights(4,i=>i===Math.floor(s/P.sub)%4);return}
+ if(s<CI){if(s%P.sub===0&&ci)ciShow(ci,4-s/P.sub);lights(4,i=>i===Math.floor(s/P.sub)%4);return}
  if(ci)ci.classList.remove('on');const j=s-CI;
  if(P.kind==='click'){lights(4,i=>i===j%4);return}
  if(P.kind==='scale'){const L=P.seq.length;if(j>=L*P.laps){playerStop();P.onEnd&&P.onEnd();return}
@@ -727,7 +738,7 @@ function techStart(s){const L=UI.les;techStop();let c=M.ctx;try{if(!c)c=M.ctx=ne
  wake(true);TG.raf=requestAnimationFrame(techLoop)}
 function techStop(){if(TG.raf){cancelAnimationFrame(TG.raf);TG.raf=0;if(TG.mode==='play')M.stop();const ci=$('ci');if(ci)ci.classList.remove('on')}}
 function techLoop(){const c=M.ctx;if(!c){TG.raf=0;return}TG.raf=requestAnimationFrame(techLoop);const T=TECHS[TG.id],L=T.n.length,t=c.currentTime-TG.T0,ci=$('ci');
- if(t<0){if(TG.mode==='play'&&ci){const k=Math.min(4,Math.ceil(-t/TG.d));ci.textContent=k;ci.classList.add('on');lights(4,i=>i===4-k)}return}
+ if(t<0){if(TG.mode==='play'&&ci){const k=Math.min(4,Math.ceil(-t/TG.d));ciShow(ci,k);lights(4,i=>i===4-k)}return}
  if(ci)ci.classList.remove('on');const step=Math.floor(t/TG.e),loop=Math.floor(step/L),j=step%L,fr=t/TG.e-step;
  if(loop>=TG.loops){cancelAnimationFrame(TG.raf);TG.raf=0;if(TG.mode==='play')M.stop();TG.onEnd&&TG.onEnd();return}
  if(TG.mode==='demo'&&loop!==TG.lastLoop){TG.lastLoop=loop;techAudio(TG.id,c,TG.T0+loop*L*TG.e,TG.e)}
