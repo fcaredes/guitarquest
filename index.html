@@ -259,6 +259,25 @@ input,textarea,select{width:100%;font:inherit;font-size:16px;padding:12px;border
 textarea{min-height:90px;font-size:13px}
 .modal{position:fixed;inset:0;background:rgb(0 0 0/.55);display:grid;place-items:center;padding:16px;z-index:10}
 .modal .card{width:100%;max-width:420px;margin:0}
+button.chip{border:0;color:inherit;font-family:inherit;cursor:pointer}
+.stk{text-align:center;padding-top:8px}
+.stk .fl{width:120px;height:132px;margin:0 auto;display:block;transform-origin:50% 90%}
+.stk.go .fl{animation:flin .7s cubic-bezier(.3,1.6,.5,1) both,flick 1.6s .7s ease-in-out infinite}
+.stk .num{font-size:72px;font-weight:800;line-height:1;color:#ff8a00;-webkit-text-stroke:2px #c25e00;margin-top:-6px}
+.stk.go .num.pop{animation:npop .5s cubic-bezier(.3,1.8,.5,1)}
+.stk h2{font-size:26px;margin-top:6px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:16px 0 6px}
+.wk div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.wk i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font-style:normal;font-size:12px}
+.wk i svg{width:22px;height:22px}
+.wk .on i{background:#fff1dc;border-color:#ff8a00}
+.wk .td i{border-color:#ff8a00;border-style:dashed}
+.wk .td.on i{border-style:solid}
+.stk.go .wk .td.on i{animation:npop .6s .9s cubic-bezier(.3,1.8,.5,1) both}
+.wk .off i{color:var(--muted)}
+@keyframes flin{from{transform:scale(.2);opacity:0}}
+@keyframes flick{50%{transform:scale(1.04,.97) rotate(-1.5deg)}}
+@keyframes npop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
 .err{color:var(--bad);font-weight:700;font-size:14px;margin-top:6px}
 .back{border:0;background:none;color:var(--pri);font-weight:700;min-height:44px;padding:0;margin-top:10px}
 a{color:var(--pri);font-weight:700}
@@ -314,7 +333,7 @@ const pk=p=>p.join('-');
 const $=id=>document.getElementById(id);
 
 /* ---------- estado ---------- */
-function blank(){return {v:2,name:'',pin:'',block:1,xp:[],sess:{},play:{},goal:20,goalHit:{},forms:{},progs:{},quiz:{},seen:{},tech:{},lv:{1:today()},quizDay:{},sndTip:0,prizes:{week:'Escolher o jantar de sexta',1:'Palhetas novas',2:'Uma música à escolha para aprender',3:'Um jogo de cordas novo',4:'Prêmio grande combinado com a família'},log:[],upd:0}}
+function blank(){return {v:2,name:'',pin:'',block:1,xp:[],sess:{},play:{},goal:20,goalHit:{},forms:{},progs:{},quiz:{},seen:{},tech:{},lv:{1:today()},quizDay:{},sndTip:0,streakSeen:'',prizes:{week:'Escolher o jantar de sexta',1:'Palhetas novas',2:'Uma música à escolha para aprender',3:'Um jogo de cordas novo',4:'Prêmio grande combinado com a família'},log:[],upd:0}}
 let S=blank();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
 let docRef=null,remoteOk=false,pushT=null,chain=Promise.resolve();
@@ -336,6 +355,24 @@ const weekXP=()=>{const w=weekStart(new Date());return S.xp.filter(x=>x.d>=w).re
 function addXP(n,w){if(n>0){S.xp.push({d:today(),n,w});save()}}
 function streak(){let d=new Date();if(!S.sess[dstr(d)])d.setDate(d.getDate()-1);let n=0;
  for(let i=0;i<400;i++){const k=dstr(d);if(S.sess[k])n++;else if(d.getDay()!==0)break;d.setDate(d.getDate()-1)}return n}
+function bestStreak(){const ks=Object.keys(S.sess).sort();if(!ks.length)return 0;let best=0,n=0;const d=new Date(ks[0]+'T12:00:00'),end=new Date();
+ while(d<=end){const k=dstr(d);if(S.sess[k]){n++;best=Math.max(best,n)}else if(d.getDay()!==0&&k!==today())n=0;d.setDate(d.getDate()+1)}return Math.max(best,streak())}
+const MARCOS=[3,7,14,30,50,100,200,365];
+const FLAME='<svg class="fl" viewBox="0 0 24 26" aria-hidden="true"><path d="M12 1c1.2 4.6 6 6.4 6 12.2A6 6 0 0 1 6 13.4c0-2.4 1.2-4.2 2.4-5.4 0 2.4 1.2 3.6 2.4 3.6C10.8 8 9.6 5.6 12 1z" fill="#ff8a00"/><path d="M12 12.5c1.8 1.8 3 3 3 4.8a3 3 0 0 1-6 0c0-1.8 1.2-3 3-4.8z" fill="#ffd84d"/></svg>';
+function streakHTML(go){const n=streak(),t=today(),best=bestStreak(),nx=MARCOS.find(m=>m>n),marco=MARCOS.includes(n);
+ const d0=new Date();d0.setDate(d0.getDate()-d0.getDay());
+ const wk=[...Array(7)].map((_,i)=>{const d=new Date(d0);d.setDate(d0.getDate()+i);const k=dstr(d),on=!!S.sess[k],td=k===t,fut=k>t;
+  const ic=on?svgI('flame'):(!fut&&!td&&d.getDay()===0)?'folga':'';
+  return `<div class="${on?'on':''} ${td?'td':''} ${!on&&!fut&&!td&&d.getDay()===0?'off':''}"><i>${ic}</i>${['D','S','T','Q','Q','S','S'][i]}</div>`}).join('');
+ const tit=n<=1?(S.sess[t]?'A ofensiva começou!':'Comece sua ofensiva'):marco?`Marco de ${n} dias!`:`${n} dias de ofensiva!`;
+ const sub=S.sess[t]?(nx?`Próximo marco: ${nx} dias (faltam ${nx-n}).`:'Você é uma lenda.'):'Toque 5 minutos hoje para manter a chama acesa.';
+ return `<div class="card stk ${go?'go':''}">${FLAME}<div class="num" id="stkn">${go&&n>1?n-1:n}</div><h2>${tit}</h2>
+ <div class="wk">${wk}</div><p class="muted" style="margin:6px 0 0">${sub} Domingo de folga não apaga a chama.</p>
+ <p class="muted" style="margin:4px 0 0;font-weight:700">Recorde: ${best} ${best===1?'dia':'dias'}</p>
+ <div class="row"><button class="btn main full" data-act="close">Continuar</button></div></div>`}
+function showStreak(go){modal(streakHTML(go));if(!go)return;chime();if(MARCOS.includes(streak()))confetti();
+ setTimeout(()=>{const e=$('stkn');if(e){e.textContent=streak();e.classList.add('pop')}},700)}
+function maybeStreak(){const t=today();if(S.sess[t]&&S.streakSeen!==t&&!UI.les){S.streakSeen=t;save();showStreak(true)}}
 const minsToday=()=>Math.floor((S.play[today()]||0)/60);
 const curB=()=>Math.min(S.block,4);
 const unlocked=key=>{const out=[];BLOCKS.slice(0,curB()).forEach(b=>b[key].forEach(x=>{if(!out.includes(x))out.push(x)}));return out};
@@ -473,7 +510,7 @@ function toast(t){const el=$('toast');el.innerHTML=`<div class="toast">${esc(t)}
 
 /* minutos tocando: contam com o metrônomo ligado */
 setInterval(()=>{if(!M.on||!S.pin)return;const t=today();S.play[t]=(S.play[t]||0)+1;const s=S.play[t];
- if(s===300&&!S.sess[t]){S.sess[t]='short';save();toast('5 minutos! Sequência garantida hoje.')}
+ if(s===300&&!S.sess[t]){S.sess[t]='short';save();toast('5 minutos! Ofensiva garantida hoje 🔥')}
  if(s>=S.goal*60&&!S.goalHit[t]){S.goalHit[t]=1;S.sess[t]='full';addXP(10,'Meta do dia');toast('Meta do dia batida! +10 XP')}
  if(s%15===0)save()},1000);
 
@@ -775,8 +812,8 @@ function vHome(){const t=today(),wx=weekXP(),m=minsToday(),nx=nextNode();const O
    const masc=j===cur?`<span style="position:absolute;${off>0?'right':'left'}:calc(100% + 26px);top:0;color:var(--ink)">${mascot('idle',64)}</span>`:'';
    html+=`<div class="nw" style="--x:${off}px;--c:${UCOL[i]}">${j===cur?'<span class="go1">COMEÇAR</span>':''}${masc}<button class="node ${st}" data-act="node" data-arg="${esc(x.k)}" ${lock?'disabled':''} aria-label="${esc(x.lab)}"><svg viewBox="0 0 24 24">${ic}</svg></button><div class="nl">${esc(x.lab)}${x.sub||''}</div></div>`});
   html+='</div>'});
- const sub=m>=S.goal?'Meta batida! Tudo o que tocar agora é extra.':(S.play[t]||0)>=300?'Sequência garantida hoje. Bora bater a meta?':'5 minutos já garantem a sequência.';
- return `<header class="top"><h1>Oi${S.name?', '+esc(S.name):''}!</h1><div class="chips"><span class="chip">${svgI('flame')}${streak()} dias</span><span class="chip">${svgI('bolt')}${xpTotal()} XP</span><span class="chip">${svgI('gift')}${wx>=100?'Prêmio liberado!':wx+'/100'}</span></div></header>
+ const sub=m>=S.goal?'Meta batida! Tudo o que tocar agora é extra.':(S.play[t]||0)>=300?'Ofensiva garantida hoje. Bora bater a meta?':'5 minutos já garantem a ofensiva.';
+ return `<header class="top"><h1>Oi${S.name?', '+esc(S.name):''}!</h1><div class="chips"><button class="chip" data-act="streak" aria-label="Ver ofensiva">${svgI('flame')}${streak()} dias</button><span class="chip">${svgI('bolt')}${xpTotal()} XP</span><span class="chip">${svgI('gift')}${wx>=100?'Prêmio liberado!':wx+'/100'}</span></div></header>
  <div class="wrap"><div class="card"><div class="daily">${ring(m/S.goal,m+'/'+S.goal)}<div><h2>${m>=S.goal?'Meta do dia batida':'Meta de hoje: '+S.goal+' min'}</h2><p class="muted" style="margin:2px 0 0">${sub}</p></div></div>
  ${nx?`<div class="row"><button class="btn main full" data-act="node" data-arg="${esc(nx.k)}">Continuar: ${esc(nx.lab)}</button></div>`:`<div class="row"><button class="btn main full" data-act="go" data-arg="prac">Trilha completa: praticar livre</button></div>`}</div>
  ${html}<div class="later">${ROAD.map((r,i)=>`<div class="unit"><h2>Nível ${i+5} · ${r[0]}</h2><p>Em breve: ${r[1]}</p></div>`).join('')}</div></div>`}
@@ -864,8 +901,9 @@ function askPin(title,ok){pinOk=ok;modal(`<div class="card"><h2>${title}</h2><la
 
 /* ---------- ações ---------- */
 const A={
- go:v=>{M.stop();tunStop();UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();window.scrollTo(0,0);if(v==='tuner')micStart()},
- home:()=>{M.stop();UI.les=null;UI.view='home';render();window.scrollTo(0,0)},
+ go:v=>{M.stop();tunStop();UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();window.scrollTo(0,0);if(v==='tuner')micStart();else maybeStreak()},
+ home:()=>{M.stop();UI.les=null;UI.view='home';render();window.scrollTo(0,0);maybeStreak()},
+ streak:()=>showStreak(false),
  node:k=>openNode(k),
  tnode:id=>openNode('t:'+id,'techs'),
  quit:()=>modal(`<div class="card"><h2>Sair da lição?</h2><p class="muted">Os minutos que você já tocou continuam valendo.</p><div class="row"><button class="btn" data-act="quitok">Sair</button><button class="btn main" data-act="close">Continuar lição</button></div></div>`),
@@ -899,7 +937,7 @@ const A={
  istyle:v=>{M.stop();UI.istyle=v;UI.pbpm=STY[v].bpm;render()},
  iform:v=>{M.stop();UI.iform=v;render()},
  goimp:f=>{M.stop();UI.les=null;UI.view='prac';UI.prac='imp';if(f)UI.iform=f;UI.pbpm=STY[UI.istyle].bpm;render();window.scrollTo(0,0)},
- ptoggle:()=>{if(M.on){playerStop();P.last=null;render();return}if(UI.prac==='imp'&&UI.view==='prac'){M.start({bpm:UI.pbpm,sub:2,cb:impStep,band:bandFor(UI.istyle)});$('fb').classList.add('run')}else if(P.kind==='click')M.start({bpm:P.bpm,sub:1,cb:playerStep});else playerStart();const b=$('ptg');if(b){b.innerHTML='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';b.setAttribute('aria-label','Parar')}},
+ ptoggle:()=>{if(M.on){playerStop();P.last=null;render();maybeStreak();return}if(UI.prac==='imp'&&UI.view==='prac'){M.start({bpm:UI.pbpm,sub:2,cb:impStep,band:bandFor(UI.istyle)});$('fb').classList.add('run')}else if(P.kind==='click')M.start({bpm:P.bpm,sub:1,cb:playerStep});else playerStart();const b=$('ptg');if(b){b.innerHTML='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';b.setAttribute('aria-label','Parar')}},
  approve:()=>askPin('Aprovar a prova do nível '+S.block,()=>{const b=S.block;S.log.push({d:today(),b});S.block++;S.lv[S.block]=today();addXP(50,'Prova do nível '+b+' aprovada');save();
   UI.view='home';render();modal(`<div class="card cele" style="padding-top:20px">${mascot('cheer',120)}<div class="big">+50 XP</div><h2>Nível ${b} aprovado!</h2><p>Prêmio: ${esc(S.prizes[b])}</p><div class="row"><button class="btn main" data-act="close">Continuar</button></div></div>`);confetti()}),
  unlockpais:()=>askPin('Área dos pais',()=>{UI.parent=true;render()}),
