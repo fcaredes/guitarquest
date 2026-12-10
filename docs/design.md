@@ -8,7 +8,7 @@ Toda entrega visual (tela nova, desenho, ícone, animação) passa por esta revi
 - **Três tons por superfície:** cor base, um plano de sombra do lado direito (mais escuro) e um filete de luz do lado esquerdo (mais claro).
 - **Sombra suave no chão** quando o objeto "apoia" em algo.
 - **Paleta da marca:** laranja `#ea580c` (`--pri`), sombra `#c2410c`, dourado `#ffc928` / `#f2b400`, tinta `#1d1416`, verde `--ok` para "certo". Pele: `#f7c9a3` / sombra `#e4a67c` / luz `#ffe3cc`. Madeira: `#f2cf96` / `#d9a865` / luz `#fff1d6`.
-- **Anatomia e objetos reais têm que estar certos.** Mão esquerda vista pelas costas = polegar à esquerda; guitarra elétrica = tarraxas 6 em linha; corda 1 (Mi agudo, "e") em cima na tablatura. Na dúvida, procure foto ou referência antes de desenhar.
+- **Anatomia e objetos reais têm que estar certos.** Mão esquerda vista pela palma = polegar à esquerda (pelas costas, o polegar fica à direita); guitarra elétrica = tarraxas 6 em linha; corda 1 (Mi agudo, "e") em cima na tablatura. Na dúvida, procure foto ou referência antes de desenhar.
 - **Ícones de interface:** traço de 2 px no grid 24×24, `currentColor`, pontas arredondadas, mesmo peso em todos.
 - Antes de desenhar do zero, procure se existe algo pronto e livre (ícones, ilustrações) que caiba no estilo.
 

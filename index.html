@@ -73,17 +73,17 @@ button{font:inherit;cursor:pointer}
 .node.lock{--c:light-dark(#d6cdcf,#3d3336);color:light-dark(#9d9194,#6e6064)}
 .node.cur::after{content:'';position:absolute;inset:-11px;border-radius:50%;border:6px solid color-mix(in srgb,var(--c) 32%,transparent)}
 /* volta da lição: nó feito pula e fica dourado, o mascote salta para o próximo */
-.nw.pop .node{animation:npop .75s cubic-bezier(.3,1.6,.5,1) .3s both}
+.nw.pop .node{animation:npop .6s cubic-bezier(.3,1.6,.5,1) .15s both}
 @keyframes npop{0%{transform:scale(.7);filter:grayscale(1) brightness(1.1)}45%{transform:scale(1.22);filter:none}100%{transform:none}}
 .burst{position:absolute;left:50%;top:36px;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;pointer-events:none;z-index:2;
  background:radial-gradient(circle,#ffc928 0 3.5px,transparent 4.5px) 50% 0/14px 14px no-repeat,radial-gradient(circle,#ffc928 0 3.5px,transparent 4.5px) 50% 100%/14px 14px no-repeat,radial-gradient(circle,#ea580c 0 3px,transparent 4px) 0 50%/14px 14px no-repeat,radial-gradient(circle,#ea580c 0 3px,transparent 4px) 100% 50%/14px 14px no-repeat,radial-gradient(circle,#ffc928 0 3px,transparent 4px) 12% 12%/14px 14px no-repeat,radial-gradient(circle,#ffc928 0 3px,transparent 4px) 88% 88%/14px 14px no-repeat,radial-gradient(circle,#ea580c 0 3px,transparent 4px) 88% 12%/14px 14px no-repeat,radial-gradient(circle,#ea580c 0 3px,transparent 4px) 12% 88%/14px 14px no-repeat;
- box-shadow:0 0 0 6px #ffc928 inset;animation:burst .8s ease-out .5s both}
+ box-shadow:0 0 0 6px #ffc928 inset;animation:burst .7s ease-out .3s both}
 @keyframes burst{0%{transform:scale(.8);opacity:0}15%{opacity:1}100%{transform:scale(2.1);opacity:0}}
-.nw.arr .masc{animation:hopin .8s cubic-bezier(.3,1.5,.5,1) 1s both}
+.nw.arr .masc{animation:hopin .65s cubic-bezier(.3,1.5,.5,1) .6s both}
 @keyframes hopin{0%{transform:translateY(-90px) scale(.5);opacity:0}50%{opacity:1}75%{transform:translateY(4px) scaleY(.9)}100%{transform:none}}
-.nw.arr .node{animation:nbump .5s ease 1.3s}
+.nw.arr .node{animation:nbump .4s ease .9s}
 @keyframes nbump{40%{transform:scale(1.14)}}
-.nw.arr .go1{animation:fadein .4s ease 1.6s both}
+.nw.arr .go1{animation:fadein .3s ease 1.1s both}
 @keyframes fadein{from{opacity:0;transform:translate(-50%,6px)}}
 .nl{margin-top:12px;font-size:13px;font-weight:700;color:var(--muted);max-width:140px;text-align:center;line-height:1.2}
 .go1{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);background:var(--bg);border:2px solid var(--line);color:var(--c);font-weight:800;padding:6px 14px;border-radius:12px;white-space:nowrap;animation:bob 1.6s ease-in-out infinite;pointer-events:none}
@@ -147,8 +147,8 @@ nav button.on{color:var(--pri)}
 @keyframes nmin{0%{opacity:0;transform:translateY(-24px) scale(.6) rotate(-4deg)}60%{opacity:1;transform:translateY(4px) scale(1.08) rotate(1deg)}100%{transform:none}}
 .ro{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
 .ro1{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:800;line-height:1.1}
-.ro1 b{color:var(--pri);font-size:46px;min-width:1.1em}
-.ro1 .dg{color:var(--ink);font-size:18px;font-weight:800}
+.ro1 b{color:var(--pri);font-size:60px;min-width:1em}
+.ro1 .dg{color:var(--ink);font-size:22px;font-weight:800}
 .ro1 small{font-size:16px;font-weight:700;color:var(--muted);line-height:1.25}
 .ro{align-items:center;flex-wrap:nowrap}
 .ro2 .dg{color:var(--ink);font-size:20px}
@@ -158,7 +158,7 @@ nav button.on{color:var(--pri)}
 .fgt{display:flex;align-items:center;gap:8px;flex:none}
 .fgs{display:flex;gap:2px;background:var(--card);padding:3px;border-radius:13px}
 .fgs button{width:44px;height:40px;border:0;border-radius:10px;background:none;color:var(--muted);display:grid;place-items:center;padding:0}
-.fgs button.on{background:var(--bg);box-shadow:0 1px 4px rgb(0 0 0/.15);color:var(--pri)}
+.fgs button.on{background:var(--bg);box-shadow:0 0 0 2px var(--pri),0 1px 4px rgb(0 0 0/.15);color:var(--pri)}
 .fgs i{font-style:normal;font-weight:800;font-size:17px;width:24px;height:24px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:13px}
 .fgs svg{width:22px;height:22px}
 .fgt .help{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-size:18px;flex:none}
@@ -271,8 +271,8 @@ nav button.on{color:var(--pri)}
 .tstat{font-size:22px;font-weight:800;margin-top:4px;min-height:30px;text-align:center;line-height:1.2}
 .tstat.ok{color:var(--ok)}.tstat.lo,.tstat.hi{color:var(--pri)}
 .hst{position:relative;height:350px;margin:14px auto 0;max-width:360px}
-.hst svg{position:absolute;left:50%;top:0;width:96px;height:344px;margin-left:-16px}
-.peg{position:absolute;right:calc(50% + 14px);width:112px;height:44px;margin-top:-22px;border-radius:22px;border:0;padding:0 14px 0 8px;background:linear-gradient(180deg,#f7f9fb 0%,#dde2e8 55%,#c3cad2 100%);box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 #a7b0ba,0 3px 6px rgb(29 20 22/.18);color:#1d1416;display:flex;align-items:center;gap:8px}
+.hst svg{position:absolute;left:50%;top:0;width:96px;height:344px;margin-left:-80px;transform:scaleX(-1)}
+.peg{position:absolute;left:calc(50% + 14px);flex-direction:row-reverse;justify-content:space-between;width:112px;height:44px;margin-top:-22px;border-radius:22px;border:0;padding:0 14px 0 8px;background:linear-gradient(180deg,#f7f9fb 0%,#dde2e8 55%,#c3cad2 100%);box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 #a7b0ba,0 3px 6px rgb(29 20 22/.18);color:#1d1416;display:flex;align-items:center;gap:8px}
 .peg:active{transform:translateY(1px)}
 .peg b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1d1416;color:#fff;font-size:16px;font-weight:800}
 .peg small{font-size:13px;font-weight:700;color:#4b4f55}
@@ -604,7 +604,7 @@ function scaleSeq(f,t){const up=[];f.s.forEach((frs,si)=>frs.forEach(fr=>up.push
  [up,dn].forEach(arr=>{for(let k=0;k+span<arr.length;k++)grp(k).forEach(i=>out.push(arr[i]))});return out}
 function seqForBlock(f){if(FORMS[f].easy)return null;const b=BLOCKS.findIndex(B=>B.forms.includes(f))+1;return b===2?'g3':b===3?'g4':b>=4?'t3':null}
 function setupPlayer(o){Object.assign(P,{kind:o.kind,form:o.form,prog:o.prog,bpm:o.bpm,sub:o.sub||1,beats:o.beats||4,laps:o.laps||Infinity,demo:!!o.demo,onEnd:o.onEnd||null,st:o.seq||'reta',seq:o.form?scaleSeq(FORMS[o.form],o.seq):null,last:null})}
-/* Mão esquerda vista pelas costas (polegar à esquerda, sem linhas da palma). Estilo do mascote: vetor chapado, sem contorno,
+/* Mão esquerda vista pela palma (polegar à esquerda, dedos 1→4 da esquerda para a direita, como no braço). Estilo do mascote: vetor chapado, sem contorno,
    cor base + plano de sombra do lado direito + filete de luz do lado esquerdo + sombra suave no chão. */
 function handSVG(){
  const SK='#f7c9a3',SH='#e4a67c',HL='#ffe3cc',CR='#d9956b';
@@ -634,6 +634,8 @@ function handSVG(){
  // palma (cobre a base dos dedos)
  g+=`<path d="M68 140C68 126 76 120 88 120H148C162 120 170 130 168 144L163 192C161 210 148 220 132 220H104C86 220 74 210 72 194Z" fill="${SK}"/>`;
  g+=`<path d="M168 140C167 158 165 176 163 192C161 210 148 220 132 220H126C142 213 150 200 152 186L157 154C159 146 163 141 168 140Z" fill="${SH}"/>`;
+ g+=`<path d="M74 168C70 182 74 204 92 214L104 196C96 186 88 176 74 168Z" fill="${SK}"/>`;
+ g+=`<path d="M84 150q30 -8 66 4M88 168q16 6 22 30M100 176q22 -4 40 6" stroke="${CR}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>`;
  g+=`<path d="M78 138q2 -10 12 -12" stroke="${HL}" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".9"/>`;
  // números nas pontas
  F.forEach(([x,y,a,L],i)=>{const[px,py]=pt(x,y,a,L-17);
@@ -643,13 +645,13 @@ function handHTML(){return `<div class="card" style="text-align:center"><h2>Dedo
  <ul class="fgl">${[1,2,3,4].map(n=>`<li><b>${n}</b>${FGN[n]}</li>`).join('')}</ul>
  <p class="muted" style="margin:12px 0 0">O número na bolinha diz qual dedo aperta aquela casa. O polegar fica sem número.</p>
  <div class="row"><button class="btn main full" data-act="close">Entendi</button></div></div>`}
-function roTxt(n,pre){if(!n)return '';const[si,fr]=n;return `<b>${NOTES[(OPEN[si]+fr)%12]}</b><small>${pre?pre+'<br>':''}corda ${SNM(si)} · ${fr?'casa '+fr:'solta'}</small>`}
+function roTxt(n,pre){if(!n)return '';const[si,fr]=n;return `<b>${NOTES[(OPEN[si]+fr)%12]}</b><small>${pre?pre+'<br>':''}corda ${6-si} · ${fr?'casa '+fr:'solta'}</small>`}
 function fgOn(f){return !!(S.fgView&&fingersOf(f))}
 function fgBar(f){return fingersOf(f)?`<div class="fgt"><div class="fgs" role="group" aria-label="Mostrar nas bolinhas"><button class="${S.fgView?'':'on'}" data-act="fgv" data-arg="0" aria-label="Notas" title="Notas"><i>A</i></button><button class="${S.fgView?'on':''}" data-act="fgv" data-arg="1" aria-label="Dedos" title="Dedos"><svg viewBox="0 0 24 24">${I.hand}</svg></button></div><button class="help" data-act="hand" aria-label="Quais são os dedos?">?</button></div>`:''}
 function playerHTML(){if(P.kind==='scale'){const f=FORMS[P.form];
   return `<div class="pl"><div class="ci" id="ci"></div><div class="ro"><div class="ro1" id="ro1">${P.demo?'<small>Olhe e escute</small>':roTxt(P.seq[0],'primeira nota')}</div>${fgBar(f)}</div><div class="ro2" id="ro2">${P.laps===Infinity?'':'Volta 1 de '+P.laps}</div>
   <div class="fb" id="fb">${fretSVG(f,fgOn(f))}</div><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
-  <p class="muted" id="fgleg">${fgOn(f)?'Número = dedo da mão esquerda. ':''}Laranja = ${f.root===9?'Lá (A)':'Dó (C)'}, a tônica.${f.nw?' Amarelo escuro = Si e Fá, as notas que a pentatônica não tem.':''} Corda e (Mi agudo) em cima.</p></div>`}
+  <p class="muted" id="fgleg">${fgOn(f)?'Número = dedo da mão esquerda. ':''}Laranja = ${f.root===9?'Lá (A)':'Dó (C)'}, a tônica.${f.nw?' Amarelo escuro = Si e Fá, as notas que a pentatônica não tem.':''} e = corda 1 (Mi agudo), em cima.</p></div>`}
  if(P.kind==='chord'){const p=P.prog;
   return `<div class="pl"><div class="ci" id="ci"></div><div class="cg"><div class="curc"><div class="cn" id="cn">${esc(p[0])}</div><div id="cd">${chordSVG(p[0])}</div></div>
   <div class="nxc" id="nxc"><span class="muted" style="margin:0">próximo</span><b id="nn">${esc(p[1%p.length])}</b><div id="nd">${chordSVG(p[1%p.length])}</div><span class="nt" id="nt">troca em ${P.beats}</span></div></div>
@@ -887,8 +889,8 @@ function impStart(s){UI.istyle=s.style;UI.iform=s.form;const bpm=STY[s.style].bp
 function buildLesson(k){
  if(k==='d')return buildTreino();
  if(k.startsWith('f:')){const f=k.slice(2),n=FORMS[f].name;return{k,title:n,steps:[
-  {t:'see',title:FORMS[f].easy?'As 7 notas de Dó maior':'Pronto para tocar?',lead:FORMS[f].easy?'Dó, Ré, Mi, Fá, Sol, Lá, Si, Dó: subindo só pela corda A. É dessa escala que saem os acordes do campo de Dó.':'Já sabe a forma? Toque em Começar. Quer lembrar o caminho? Ver e ouvir.',kind:'scale',form:f,bpm:60,sub:1,laps:1,demo:true},
-  {t:'play',title:'Toque junto',lead:FORMS[f].easy?'Toque a nota acesa a cada clique, subindo e descendo a corda A.':'Toque a nota acesa a cada clique. Sobe até a corda e (Mi agudo) e volta.',kind:'scale',form:f,bpm:60,sub:1,laps:2},
+  {t:'see',title:FORMS[f].easy?'As 7 notas de Dó maior':'Pronto para tocar?',lead:FORMS[f].easy?'Dó, Ré, Mi, Fá, Sol, Lá, Si, Dó: subindo só pela corda 5 (Lá). É dessa escala que saem os acordes do campo de Dó.':'Já sabe a forma? Toque em Começar. Quer lembrar o caminho? Ver e ouvir.',kind:'scale',form:f,bpm:60,sub:1,laps:1,demo:true},
+  {t:'play',title:'Toque junto',lead:FORMS[f].easy?'Toque a nota acesa a cada clique, subindo e descendo a corda 5 (Lá).':'Toque a nota acesa a cada clique. Sobe até a corda 1 (Mi agudo) e volta.',kind:'scale',form:f,bpm:60,sub:1,laps:2},
   {t:'play',title:'Acelera',lead:'Mesma coisa, um pouco mais rápido.',kind:'scale',form:f,bpm:70,sub:1,laps:2},
   ...(seqForBlock(f)?[{t:'play',title:SEQS[seqForBlock(f)].n,lead:SEQS[seqForBlock(f)].l,kind:'scale',form:f,bpm:60,sub:1,laps:1,seq:seqForBlock(f)}]:[]),
   FORMS[f].easy?{t:'play',title:'Desafio',lead:'Uma nota por clique, sem parar. Conseguiu limpo? Fica dourada.',kind:'scale',form:f,bpm:70,sub:1,laps:2,pass:'form'}:{t:'play',title:'Desafio',lead:'Duas notas por clique. Conseguiu limpo? A forma fica dourada.',kind:'scale',form:f,bpm:TARGET,sub:2,laps:2,pass:'form'}]}}
@@ -1097,7 +1099,7 @@ function askPin(title,ok){pinOk=ok;modal(`<div class="card"><h2>${title}</h2><la
 /* ---------- ações ---------- */
 const A={
  go:v=>{M.stop();tunStop();if(v==='prac'){UI.pfull=false;UI.sheet=false}UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();if(v==='home')scrollCur();else window.scrollTo(0,0);if(v==='tuner')micStart();else maybeStreak()},
- home:()=>{M.stop();const L=UI.les;UI.jd=L&&L.done?L.k:null;UI.les=null;UI.view='home';render();UI.jd=null;scrollCur();if(document.querySelector('.nw.pop'))setTimeout(maybeStreak,1900);else maybeStreak()},
+ home:()=>{M.stop();const L=UI.les;UI.jd=L&&L.done?L.k:null;UI.les=null;UI.view='home';render();UI.jd=null;scrollCur();if(document.querySelector('.nw.pop'))setTimeout(maybeStreak,1500);else maybeStreak()},
  streak:()=>showStreak(false),
  fgv:v=>{S.fgView=+v;save();const f=FORMS[P.form];const fb=$('fb');if(fb){const run=fb.classList.contains('run');fb.innerHTML=fretSVG(f,fgOn(f));if(run)fb.classList.add('run')}
   document.querySelectorAll('[data-act=fgv]').forEach(b=>b.classList.toggle('on',+b.dataset.arg===S.fgView));const lg=$('fgleg');if(lg)lg.innerHTML=lg.innerHTML.replace(/^Número = dedo da mão esquerda\. /,'').replace(/^/,S.fgView?'Número = dedo da mão esquerda. ':'')},
