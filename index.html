@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trilha da Guitarra</title>
-<meta name="claude:search" content="App de estudo de guitarra no estilo Duolingo: trilha de lições em zigue-zague com bolinhas coloridas por nível e um mascote de palheta. Cada lição é guiada: o metrônomo acende no braço a nota da vez e na troca de acordes mostra o próximo acorde com contagem regressiva. Biblioteca de 20 técnicas animadas com som e prática no tempo (palhetada alternada, economia, sweep, tremolo, palm mute, hammer-on, slide, bend, tapping, harmônicos, pinch harmonic, alavanca e mais). Afinador com ponteiro, modo automático e som de referência. Base de improviso com bateria, baixo e acordes gerados no app. Meta diária em minutos tocando, XP, sequência de dias, quiz de acordes e graus, treino livre e prova de nível aprovada com a senha do pai ou da mãe.">
+<meta name="claude:search" content="App de estudo de guitarra no estilo Duolingo: trilha de lições em zigue-zague com bolinhas coloridas por nível e um mascote de palheta. Cada lição é guiada: o metrônomo acende no braço a nota da vez e na troca de acordes mostra o próximo acorde com contagem regressiva. Biblioteca de 20 técnicas animadas com som e prática no tempo (palhetada alternada, economia, sweep, tremolo, palm mute, hammer-on, slide, bend, tapping, harmônicos, pinch harmonic, alavanca e mais). Afinador com ponteiro, modo automático e som de referência. Base de improviso com bateria, baixo e acordes gerados no app. Meta diária em minutos tocando, XP, sequência de dias, quiz de acordes e graus, treino livre e prova de nível aprovada com a senha do coordenador.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ea580c">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -313,7 +313,7 @@ nav button.on{color:var(--pri)}
 .modal:has(.sheet){place-items:end center;padding:0}
 .sheet{border-radius:22px 22px 0 0!important;max-height:86vh;overflow-y:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .sheet .hs{flex-wrap:wrap;overflow:visible;padding-top:8px}
-.sheet .shok{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom,0px));margin:16px -16px 0;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));background:var(--card);box-shadow:0 -8px 16px -10px rgba(0,0,0,.25)}
+.sheet .hs:last-of-type{padding-bottom:4px}.sheet .shok{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom,0px));margin:16px -16px 0;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));background:var(--card);box-shadow:0 -8px 16px -10px rgba(0,0,0,.25)}
 .sheet>h2{position:sticky;top:-16px;margin:-16px -16px 0;padding:16px 16px 6px;background:var(--card);z-index:1;border-radius:22px 22px 0 0}
 .sheet .lbl{font-size:14px;font-weight:700;color:var(--muted);margin:16px 0 0}
 .ph .btn{min-height:44px;padding:6px 14px}
@@ -472,12 +472,15 @@ const BAR={Bb:1,Gm:1,Cm:1};
    maior relativo (Si menor → Ré maior). Bases: "rock@11" = mesma base, acordes e tônica movidos. */
 const TOMS=[9,4,2,7,11,0,6],FMC={},SYC={},KS0=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],KF0=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'],TFL=t=>[2,7,0,5,10].includes(t);
 const bid=id=>String(id).split('@')[0];
-const TRok=f=>{const F=FORMS[bid(f)];return !!F&&!F.arp&&bid(f)!=='pg'};
+const TRok=f=>{const F=FORMS[bid(f)];return !!F&&bid(f)!=='pg'};
 const tomRep=(x,t)=>x.replace(/Lá menor|de Lá|em Lá|Dó maior|de Dó|em Dó/g,m=>({'Lá menor':PTN[t]+' menor','de Lá':'de '+PTN[t],'em Lá':'em '+PTN[t],'Dó maior':PTF[(t+3)%12]+' maior','de Dó':'de '+PTF[(t+3)%12],'em Dó':'em '+PTF[(t+3)%12]})[m]);
 function FM(id){if(!String(id).includes('@'))return FORMS[id];if(FMC[id])return FMC[id];const [b,ts]=id.split('@'),F=FORMS[b],t=+ts,tr=(t-9+12)%12,lo=Math.min(...F.s.flat());
  let k=tr;if(lo+k>12)k-=12;if(lo+k<1)k+=12;const o=Object.assign({},F,{s:F.s.map(a=>a.map(fr=>fr+k)),root:(F.root+tr)%12,_fg:undefined,base:b});
  if(F._fg){o._fg={};for(const q in F._fg){const [si,fr]=q.split('_');o._fg[si+'_'+(+fr+k)]=F._fg[q]}}
  if(F.ord)o.ord=F.ord.map(([si,fr])=>[si,fr+k]);
+ /* escala numa corda: corda 5 ou 6, a que começar mais baixo */
+ if(F.easy){const T=o.root,f5=(T-9+12)%12||12,f6=(T-4+12)%12||12,st=f6<f5?0:1,f0=Math.min(f5,f6),iv=[0,2,4,5,7,9,11,12];o.s=[[],[],[],[],[],[]];o.s[st]=iv.map(x=>x+f0);
+  o.lead=(st?'Corda 5 (Lá)':'Corda 6 (Mi grave)')+', começando na casa '+f0+'.'}
  const n=F.name,t2=tomRep(n,t);o.name=t2!==n?t2:n+' em '+PTN[t]+' menor';return FMC[id]=o}
 function trChord(c,tr,fl){const m=c.match(/^([A-G])([#b]?)(.*)$/);if(!m)return c;const pc=(NOTES.indexOf(m[1])+(m[2]==='#'?1:m[2]==='b'?11:0))%12,n=(fl?KF0:KS0)[(pc+tr)%12]+m[3];
  if(!CT[n]&&CT[c])CT[n]=CT[c].map(x=>(x+tr)%12);return n}
@@ -487,8 +490,8 @@ function SY(id){if(!String(id).includes('@'))return STY[id];if(SYC[id])return SY
    UI.tm (das menores); null = tom em que o desenho foi ensinado. Nos acordes: UI.cM / UI.cm, pelo tipo da sequência. */
 const STYPE=[{n:'Pentatônica menor',q:'m',fs:['p1','p2','p3','p4','p5','pd']},{n:'Escala maior',q:'M',fs:['m0','m1','m2','m3','m4','m5']},
  {n:'Menor natural',q:'m',fs:['n1','n2']},{n:'Escala blues',q:'m',fs:['b1']},{n:'Pentatônica maior',q:'M',fs:['pM']},
- {n:'Arpejos e tríades',q:'',fs:['aC','aAm','tC','tAm','aAm2','aC2']}];
-const FL={p1:'Forma 1',p2:'Forma 2',p3:'Forma 3',p4:'Forma 4',p5:'Forma 5',pd:'De ponta a ponta',m0:'Numa corda',m1:'Forma 1',m2:'Forma 2',m3:'Forma 3',m4:'Forma 4',m5:'Forma 5',n1:'Forma 1',n2:'Forma 2',b1:'Forma 1',pM:'Forma 1'};
+ {n:'Arpejo maior',q:'M',fs:['aC','aC2']},{n:'Arpejo menor',q:'m',fs:['aAm','aAm2']},{n:'Tríades maiores',q:'M',fs:['tC']},{n:'Tríades menores',q:'m',fs:['tAm']}];
+const FL={p1:'Forma 1',p2:'Forma 2',p3:'Forma 3',p4:'Forma 4',p5:'Forma 5',pd:'De ponta a ponta',m0:'Numa corda',m1:'Forma 1',m2:'Forma 2',m3:'Forma 3',m4:'Forma 4',m5:'Forma 5',n1:'Forma 1',n2:'Forma 2',b1:'Forma 1',pM:'Forma 1',aC:'Forma 1',aC2:'Forma 2',aAm:'Forma 1',aAm2:'Forma 2',tC:'Três posições',tAm:'Três posições'};
 const NAT=[0,2,4,5,7,9,11],keyOn=()=>curB()>=5;
 const stOf=f=>STYPE.find(x=>x.fs.includes(bid(f)));
 const tq=q=>q==='M'?UI.tM:UI.tm;
@@ -500,7 +503,7 @@ const styT=st=>{if(!keyOn())return null;const T=tq(styQ(st));return T==null?null
 /* tom escolhido aplicado a uma forma ('f'), a uma base ('s') ou à escala no braço do improviso ('i') */
 const stK=q=>{const t=styT(q);return t==null||t===9?q:q+'@'+t};
 const K=(id,ty)=>{if(String(id).includes('@'))return id;if(ty==='f')return fKey(id);const t=styT(UI.istyle);if(t==null||t===9)return id;return ty==='s'?id+'@'+t:TRok(id)?id+'@'+t:id};
-const keyName=(T,q)=>PTN[T]+(q==='m'?' menor':' maior');
+const keyName=(T,q)=>LTS[T]+(q==='m'?'m':'')+' ('+PTN[T]+(q==='m'?' menor':' maior')+')';
 const DEG=['I','ii','iii','IV','V','vi','vii°'];
 const QUAL=['maior','menor','menor','maior','maior','menor','diminuto'];
 const FIELDS={'Dó':['C','Dm','Em','F','G','Am','B°'],'Sol':['G','Am','Bm','C','D','Em','F#°']};
@@ -1255,9 +1258,9 @@ function vQuizQ(){const Q=UI.les.quiz,q=Q.qs[Q.i];let top='';
 /* ---------- telas ---------- */
 function nav(){const v=['home','prac','tuner','eu'],l=['Trilha','Praticar','Afinador','Eu'],ic=['home','play','tuner','user'];
  $('nav').innerHTML=S.pin&&!UI.les&&!(UI.view==='prac'&&UI.pfull)?v.map((k,i)=>`<button class="${UI.view===k||(k==='home'&&UI.view==='prova')||(k==='prac'&&UI.view==='techs')||(k==='eu'&&UI.view==='pais')?'on':''}" data-act="go" data-arg="${k}">${svgI(ic[i])}${l[i]}</button>`).join(''):''}
-function vSetup(){return `<div class="wrap"><div class="card" style="margin-top:24px"><h2>Trilha da Guitarra</h2><p>Esta parte é para o pai ou a mãe. A senha aprova as provas de nível e protege os prêmios.</p>
+function vSetup(){return `<div class="wrap"><div class="card" style="margin-top:24px"><h2>Trilha da Guitarra</h2><p>Esta parte é para o coordenador (quem acompanha e aprova as provas). A senha aprova as provas de nível e protege os prêmios.</p>
  <label for="sname">Nome do guitarrista</label><input id="sname" autocomplete="off">
- <label for="spin">Senha de pai/mãe (4 a 6 números)</label><input id="spin" type="password" inputmode="numeric" maxlength="6">
+ <label for="spin">Senha do coordenador (4 a 6 números)</label><input id="spin" type="password" inputmode="numeric" maxlength="6">
  <label for="spin2">Repita a senha</label><input id="spin2" type="password" inputmode="numeric" maxlength="6">
  <div id="serr" class="err"></div><div class="row"><button class="btn main" data-act="setup">Começar a trilha</button></div></div></div>`}
 function vHome(){const t=today(),wx=weekXP(),m=minsToday(),nx=nextNode();const OFF=[0,52,84,52,0,-52,-84,-52];let html='',idx=0;
@@ -1302,7 +1305,7 @@ function pracSheet(){const{forms,progs}=pracFix(),k=UI.prac,ch=(lab,items)=>`<p 
   h+=ch('Notas por clique',[1,2].map(n=>`<button class="${UI.psub===n?'on':''}" data-act="psub" data-arg="${n}">${n} ${n>1?'notas':'nota'}</button>`).join(''))}
  else if(k==='aco'){const seen={},pl=progs.filter(p=>{const q=KPq(p);if(!q)return false;const x=pk(q);if(seen[x])return false;return seen[x]=1}),cur=pk(KPp(UI.pprog));
   if(keyOn()){h=ch('Tom',[['o','Original'],['M','Maior'],['m','Menor']].map(([v,l])=>`<button class="${(UI.cmode||'o')===v?'on':''}" data-act="cmode" data-arg="${v}">${l}</button>`).join(''));
-   if(UI.cmode==='M'||UI.cmode==='m')h+=`<div class="hs" style="padding-top:8px">${NAT.map(T=>`<button class="${cT()===T?'on':''}" data-act="ctom" data-arg="${T}">${PTN[T]}</button>`).join('')}</div>`}
+   if(UI.cmode==='M'||UI.cmode==='m')h+=`<div class="hs" style="padding-top:8px">${NAT.map(T=>`<button class="${cT()===T?'on':''}" data-act="ctom" data-arg="${T}">${keyName(T,UI.cmode)}</button>`).join('')}</div>`}
   h+=ch('Sequência de acordes',pl.map(p=>`<button class="${pk(KPp(p))===cur?'on':''} ${(S.progs[pk(p)]||0)>=2?'ok':''}" data-act="pprog" data-arg="${esc(pk(p))}">${esc(progLabel(KPp(p)))}</button>`).join(''));
   if(keyOn()&&UI.cmode&&UI.cmode!=='o')h+=`<p class="muted" style="margin:6px 0 0">Só aparecem as sequências que dá para tocar em ${PTN[cT()]} ${UI.cmode==='M'?'maior':'menor'}. Acorde com pestana mostra ao lado a casa.</p>`;
   h+=ch('Tempos por acorde',[4,2].map(n=>`<button class="${UI.pbeats===n?'on':''}" data-act="pbeats" data-arg="${n}">${n} tempos</button>`).join(''))}
@@ -1383,10 +1386,10 @@ function vTechs(){return `<div class="wrap"><button class="back" data-act="go" d
 function vProva(){if(S.block>BLOCKS.length)return `<div class="wrap"><button class="back" data-act="home">← Trilha</button><div class="card cele"><div class="big">${BLOCKS.length}/${BLOCKS.length}</div><h2>Trilha completa!</h2><p>Os próximos níveis (tétrades, palhetada rápida, modos e mais) chegam numa atualização do app.</p></div></div>`;
  const b=S.block,B=BLOCKS[b-1],r=reqs(b),left=r.filter(x=>!x.ok).length;
  return `<div class="wrap"><button class="back" data-act="home">← Trilha</button><h1 style="font-size:32px;margin-top:4px">Prova do nível ${b}</h1>
- <div class="card"><h2>${left?'Faltam '+left+' itens':'Tudo pronto!'}</h2><p class="muted">${left?'Toque em Treinar para ir direto à lição.':'Chame o pai ou a mãe.'}</p>
+ <div class="card"><h2>${left?'Faltam '+left+' itens':'Tudo pronto!'}</h2><p class="muted">${left?'Toque em Treinar para ir direto à lição.':'Chame o coordenador.'}</p>
  <ul class="check">${r.map(x=>`<li class="${x.ok?'ok':''}"><b>${x.ok?'✓':''}</b><span>${esc(x.t)}</span>${!x.ok&&x.k?`<button class="go" data-act="node" data-arg="${esc(x.k)}">Treinar</button>`:''}</li>`).join('')}</ul></div>
  <div class="card"><h3>O que tocar na prova</h3><ul class="check">${B.prova.map((x,i)=>`<li><b>${i+1}</b><span>${esc(x)}</span></li>`).join('')}</ul>
- <p class="muted">Prêmio deste nível: <b>${esc(S.prizes[b])}</b></p><div class="row"><button class="btn ${left?'':'main'}" data-act="approve">Pai/mãe: aprovar com senha</button></div></div></div>`}
+ <p class="muted">Prêmio deste nível: <b>${esc(S.prizes[b])}</b></p><div class="row"><button class="btn ${left?'':'main'}" data-act="approve">Coordenador: aprovar com senha</button></div></div></div>`}
 /* ===== Aba "Eu": perfil do aluno (inspirado no perfil do Duolingo: título, estatísticas, conquistas com níveis) ===== */
 const RANKS=[[0,'Aprendiz'],[150,'Roqueiro de garagem'],[500,'Guitarrista de banda'],[1200,'Solista'],[2500,'Virtuoso'],[5000,'Lenda da guitarra']];
 function rankOf(x){let i=0;RANKS.forEach((r,j)=>{if(x>=r[0])i=j});return i}
@@ -1454,13 +1457,13 @@ function vEu(){const xp=xpTotal(),ri=rankOf(xp),nx=RANKS[ri+1],p=nx?(xp-RANKS[ri
   return `<div class="eubr${i===near?' near':''}">${badgeSVG(b,tier,i)}<div><b>${b.n}${i===near?'<em>quase lá!</em>':''}</b><small>${done?`Completa! ${v} ${b.u}`:`Próximo: ${goal} ${goal===1&&b.u1?b.u1:b.u}`}</small><div class="bar" style="--bc:${b.c}"><i style="width:${Math.round(100*Math.min(1,v/goal))}%" class="${v?'':'z'}"></i></div><small class="eubn">${Math.min(v,goal)}/${goal}</small></div></div>`}).join('')}</div>
  <h2 class="eut">Minhas técnicas <span>${Object.keys(S.tech).length} de ${tk.length}</span></h2>
  <div class="eutc">${tk.filter(k=>S.tech[k]).map(k=>`<span class="on"><svg viewBox="0 0 24 24">${I.check}</svg>${esc(TECHS[k].short||TECHS[k].name)}</span>`).join('')}${tk.length-Object.keys(S.tech).length?`<button class="more" data-act="go" data-arg="techs">+${tk.length-Object.keys(S.tech).length} para descobrir</button>`:''}</div>
- <button class="btn full eupa" data-act="go" data-arg="pais">${svgI('lock')}Área dos pais</button>
+ <button class="btn full eupa" data-act="go" data-arg="pais">${svgI('lock')}Área do coordenador</button>
  </div></div>`}
 
-function vPais(){const back='<button class="back" data-act="go" data-arg="eu">‹ Voltar</button>';if(!UI.parent)return `<div class="wrap">${back}<div class="card" style="margin-top:24px"><h2>Área dos pais</h2><p class="muted">Prêmios, meta diária, senha e cópia de segurança.</p><div class="row"><button class="btn main" data-act="unlockpais">Entrar com a senha</button></div></div></div>`;
+function vPais(){const back='<button class="back" data-act="go" data-arg="eu">‹ Voltar</button>';if(!UI.parent)return `<div class="wrap">${back}<div class="card" style="margin-top:24px"><h2>Área do coordenador</h2><p class="muted">Prêmios, meta diária, senha e cópia de segurança.</p><div class="row"><button class="btn main" data-act="unlockpais">Entrar com a senha</button></div></div></div>`;
  const act=S.xp.slice(-8).reverse().map(x=>`<li><b>+${x.n}</b><span>${esc(x.d.split('-').reverse().join('/'))}: ${esc(x.w)}</span></li>`).join('');
  const last7=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=dstr(d);return `<li><b>${Math.floor((S.play[k]||0)/60)}</b><span>${['dom','seg','ter','qua','qui','sex','sáb'][d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)}: minutos tocando</span></li>`}).join('');
- return `<div class="wrap">${back}<h1 style="font-size:32px;padding-top:4px">Área dos pais</h1>
+ return `<div class="wrap">${back}<h1 style="font-size:32px;padding-top:4px">Área do coordenador</h1>
  <div class="card"><h3>Últimos 7 dias</h3><ul class="check">${last7}</ul></div>
  <div class="card"><h3>Ajustes</h3><label for="pgoal">Meta diária</label><select id="pgoal">${[10,15,20,30].map(v=>`<option value="${v}" ${S.goal===v?'selected':''}>${v} minutos tocando</option>`).join('')}</select>
  <label for="pw">Prêmio da semana (100 XP)</label><input id="pw" value="${esc(S.prizes.week)}">
@@ -1481,7 +1484,7 @@ function render(){let h;
 function modal(html){$('modal').innerHTML=`<div class="modal">${html}</div>`}
 const closeModal=()=>{$('modal').innerHTML=''};
 let pinOk=null;
-function askPin(title,ok){pinOk=ok;modal(`<div class="card"><h2>${title}</h2><label for="pinx">Senha de pai/mãe</label><input id="pinx" type="password" inputmode="numeric" maxlength="6"><div id="perr" class="err"></div><div class="row"><button class="btn" data-act="close">Cancelar</button><button class="btn main" data-act="pinok">Confirmar</button></div></div>`);
+function askPin(title,ok){pinOk=ok;modal(`<div class="card"><h2>${title}</h2><label for="pinx">Senha do coordenador</label><input id="pinx" type="password" inputmode="numeric" maxlength="6"><div id="perr" class="err"></div><div class="row"><button class="btn" data-act="close">Cancelar</button><button class="btn main" data-act="pinok">Confirmar</button></div></div>`);
  setTimeout(()=>{const i=$('pinx');i&&i.focus()},50)}
 
 /* ---------- ações ---------- */
@@ -1542,7 +1545,7 @@ const A={
  ptoggle:()=>{if(M.on){playerStop();P.last=null;render();maybeStreak();return}if(UI.prac==='imp'&&UI.view==='prac'){UI.irun=K(UI.istyle,'s');M.start({bpm:UI.pbpm,sub:styPer(UI.irun),cb:impStep,band:bandFor(UI.irun)});$('fb').classList.add('run')}else if(P.kind==='click')M.start({bpm:P.bpm,sub:1,cb:playerStep,meter:UI.meter});else playerStart();const b=$('ptg');if(b){b.innerHTML='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';b.setAttribute('aria-label','Parar')}},
  approve:()=>askPin('Aprovar a prova do nível '+S.block,()=>{const b=S.block;S.log.push({d:today(),b});S.block++;S.lv[S.block]=today();addXP(50,'Prova do nível '+b+' aprovada');save();
   UI.view='home';render();modal(`<div class="card cele" style="padding-top:20px">${mascot('cheer',120)}<div class="big">+50 XP</div><h2>Nível ${b} aprovado!</h2><p>Prêmio: ${esc(S.prizes[b])}</p><div class="row"><button class="btn main" data-act="close">Continuar</button></div></div>`);confetti()}),
- unlockpais:()=>askPin('Área dos pais',()=>{UI.parent=true;render()}),
+ unlockpais:()=>askPin('Área do coordenador',()=>{UI.parent=true;render()}),
  pinok:()=>{const v=$('pinx').value;if(v!==S.pin){$('perr').textContent='Senha errada.';return}closeModal();const f=pinOk;pinOk=null;f&&f()},
  close:closeModal,
  savepais:()=>{S.goal=Number($('pgoal').value)||20;S.prizes.week=$('pw').value.slice(0,80);BLOCKS.forEach((_,i)=>S.prizes[i+1]=$('p'+(i+1)).value.slice(0,80));
