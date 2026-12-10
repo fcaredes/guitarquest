@@ -72,6 +72,19 @@ button{font:inherit;cursor:pointer}
 .node.done{--c:#f2b400;color:#4a3300}
 .node.lock{--c:light-dark(#d6cdcf,#3d3336);color:light-dark(#9d9194,#6e6064)}
 .node.cur::after{content:'';position:absolute;inset:-11px;border-radius:50%;border:6px solid color-mix(in srgb,var(--c) 32%,transparent)}
+/* volta da lição: nó feito pula e fica dourado, o mascote salta para o próximo */
+.nw.pop .node{animation:npop .75s cubic-bezier(.3,1.6,.5,1) .3s both}
+@keyframes npop{0%{transform:scale(.7);filter:grayscale(1) brightness(1.1)}45%{transform:scale(1.22);filter:none}100%{transform:none}}
+.burst{position:absolute;left:50%;top:36px;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;pointer-events:none;z-index:2;
+ background:radial-gradient(circle,#ffc928 0 3.5px,transparent 4.5px) 50% 0/14px 14px no-repeat,radial-gradient(circle,#ffc928 0 3.5px,transparent 4.5px) 50% 100%/14px 14px no-repeat,radial-gradient(circle,#ea580c 0 3px,transparent 4px) 0 50%/14px 14px no-repeat,radial-gradient(circle,#ea580c 0 3px,transparent 4px) 100% 50%/14px 14px no-repeat,radial-gradient(circle,#ffc928 0 3px,transparent 4px) 12% 12%/14px 14px no-repeat,radial-gradient(circle,#ffc928 0 3px,transparent 4px) 88% 88%/14px 14px no-repeat,radial-gradient(circle,#ea580c 0 3px,transparent 4px) 88% 12%/14px 14px no-repeat,radial-gradient(circle,#ea580c 0 3px,transparent 4px) 12% 88%/14px 14px no-repeat;
+ box-shadow:0 0 0 6px #ffc928 inset;animation:burst .8s ease-out .5s both}
+@keyframes burst{0%{transform:scale(.8);opacity:0}15%{opacity:1}100%{transform:scale(2.1);opacity:0}}
+.nw.arr .masc{animation:hopin .8s cubic-bezier(.3,1.5,.5,1) 1s both}
+@keyframes hopin{0%{transform:translateY(-90px) scale(.5);opacity:0}50%{opacity:1}75%{transform:translateY(4px) scaleY(.9)}100%{transform:none}}
+.nw.arr .node{animation:nbump .5s ease 1.3s}
+@keyframes nbump{40%{transform:scale(1.14)}}
+.nw.arr .go1{animation:fadein .4s ease 1.6s both}
+@keyframes fadein{from{opacity:0;transform:translate(-50%,6px)}}
 .nl{margin-top:12px;font-size:13px;font-weight:700;color:var(--muted);max-width:140px;text-align:center;line-height:1.2}
 .go1{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);background:var(--bg);border:2px solid var(--line);color:var(--c);font-weight:800;padding:6px 14px;border-radius:12px;white-space:nowrap;animation:bob 1.6s ease-in-out infinite;pointer-events:none}
 .go1::after{content:'';position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--line)}
@@ -133,18 +146,25 @@ nav button.on{color:var(--pri)}
 .ci .cnm b{display:block;font-size:34px;line-height:1.05;color:var(--ink);text-transform:none;letter-spacing:-.01em;margin-top:4px;text-wrap:balance}
 @keyframes nmin{0%{opacity:0;transform:translateY(-24px) scale(.6) rotate(-4deg)}60%{opacity:1;transform:translateY(4px) scale(1.08) rotate(1deg)}100%{transform:none}}
 .ro{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
-.ro1{font-size:28px;font-weight:800;line-height:1.1}
-.ro1 b{color:var(--pri);font-size:40px}
+.ro1{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:800;line-height:1.1}
+.ro1 b{color:var(--pri);font-size:46px;min-width:1.1em}
+.ro1 .dg{color:var(--ink);font-size:18px;font-weight:800}
+.ro1 small{font-size:16px;font-weight:700;color:var(--muted);line-height:1.25}
+.ro{align-items:center;flex-wrap:nowrap}
 .ro2 .dg{color:var(--ink);font-size:20px}
 .ro2{font-weight:700;color:var(--muted);white-space:nowrap}
 .fb{margin-top:10px;overflow-x:auto;background:var(--card);border-radius:16px;padding:8px 4px}
 .fb svg{display:block;width:100%;min-width:320px;height:auto}
-.fgt{display:flex;align-items:center;gap:8px;margin:8px 0 2px}
-.fgt .mini{margin:0}
+.fgt{display:flex;align-items:center;gap:8px;flex:none}
+.fgs{display:flex;gap:2px;background:var(--card);padding:3px;border-radius:13px}
+.fgs button{width:44px;height:40px;border:0;border-radius:10px;background:none;color:var(--muted);display:grid;place-items:center;padding:0}
+.fgs button.on{background:var(--bg);box-shadow:0 1px 4px rgb(0 0 0/.15);color:var(--pri)}
+.fgs i{font-style:normal;font-weight:800;font-size:17px;width:24px;height:24px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:13px}
+.fgs svg{width:22px;height:22px}
 .fgt .help{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-size:18px;flex:none}
-.hand{display:block;width:100%;max-width:260px;margin:6px auto 0}
+.hand{display:block;width:100%;max-width:250px;margin:6px auto 0}
 .fgl{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-weight:700}
-.fgl b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);margin-right:8px}
+.fgl b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;margin-right:8px}
 .fd{transform-box:fill-box;transform-origin:center;transition:transform .08s}
 .fb.run .fd{opacity:.3}
 .fb .fd.hit,.fb .fd.nx{opacity:1}
@@ -250,10 +270,14 @@ nav button.on{color:var(--pri)}
 .tinfo{color:var(--muted);font-weight:700;font-size:13px;margin-top:6px;min-height:20px;text-align:center}
 .tstat{font-size:22px;font-weight:800;margin-top:4px;min-height:30px;text-align:center;line-height:1.2}
 .tstat.ok{color:var(--ok)}.tstat.lo,.tstat.hi{color:var(--pri)}
-.hst{position:relative;height:282px;margin:14px auto 0;max-width:340px}
-.hst svg{position:absolute;left:50%;top:0;width:92px;height:282px;margin-left:-20px}
-.peg{position:absolute;right:calc(50% + 24px);width:118px;height:40px;margin-top:-20px;border-radius:20px;border:3px solid #d9cbb8;border-bottom-width:5px;background:#f3ead9;color:#3b2418;font-weight:800;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;gap:8px}
-.peg small{font-size:12px;font-weight:700;color:#7a6650}
+.hst{position:relative;height:350px;margin:14px auto 0;max-width:360px}
+.hst svg{position:absolute;left:50%;top:0;width:96px;height:344px;margin-left:-16px}
+.peg{position:absolute;right:calc(50% + 14px);width:112px;height:44px;margin-top:-22px;border-radius:22px;border:0;padding:0 14px 0 8px;background:linear-gradient(180deg,#f7f9fb 0%,#dde2e8 55%,#c3cad2 100%);box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 #a7b0ba,0 3px 6px rgb(29 20 22/.18);color:#1d1416;display:flex;align-items:center;gap:8px}
+.peg:active{transform:translateY(1px)}
+.peg b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1d1416;color:#fff;font-size:16px;font-weight:800}
+.peg small{font-size:13px;font-weight:700;color:#4b4f55}
+.peg.sel{box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 #a7b0ba,0 0 0 3px var(--pri),0 3px 8px rgb(234 88 12/.35)}.peg.sel b{background:var(--pri)}
+.peg.done b{background:var(--ok)}
 .tunb{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin-top:10px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:700;text-align:left}
 .tunb small{display:block;font-size:13px;color:var(--muted);letter-spacing:.06em}
 .tunl{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:60vh;overflow-y:auto}
@@ -261,8 +285,6 @@ nav button.on{color:var(--pri)}
 .tunl button.on{border-color:var(--pri)}
 .tunl small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
 .tunl b{flex:none;max-width:42%;font-size:14px;letter-spacing:.04em;color:var(--muted);text-align:right;word-spacing:2px}
-.peg.sel{border-color:var(--pri);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 35%,transparent)}
-.peg.done{background:var(--ok);border-color:var(--ok);color:#fff}.peg.done small{color:#fff}
 .tgl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 6px;border-radius:24px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
 .tgl i{width:40px;height:24px;border-radius:12px;background:var(--line);position:relative;transition:background .15s}
 .tgl i::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
@@ -331,6 +353,7 @@ a{color:var(--pri);font-weight:700}
 {
 const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const OPEN=[4,9,2,7,11,4],MIDI=[40,45,50,55,59,64];
+const SNM=si=>si===5?'e':NOTES[OPEN[si]]; // corda 1 = e minúsculo (Mi agudo), como na tablatura
 const TARGET=80;
 const FORMS={
 p1:{name:'Pentatônica forma 1',s:[[5,8],[5,7],[5,7],[5,7],[5,8],[5,8]],root:9},
@@ -441,7 +464,7 @@ function fingersOf(f){if(f.easy)return null;if(f._fg)return f._fg;const all=f.s.
 const FGN=['','indicador','médio','anelar','mínimo'];
 function fretSVG(f,showFg){const fg=showFg?fingersOf(f):null;const all=f.s.flat();const lo=Math.min(...all),hi=Math.max(...all);const a=Math.max(0,lo-1),n=hi+1-a;
  const W=380,L=30,R=10,T=20,G=34,H=T+G*5+32,fw=(W-L-R)/n;let g='';
- for(let i=0;i<6;i++){const y=T+i*G;g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--muted)" stroke-width="${1+i*.35}"/><text x="${L-13}" y="${y+4}" font-size="12" text-anchor="middle" fill="var(--muted)">${i+1}</text>`}
+ for(let i=0;i<6;i++){const y=T+i*G;g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--muted)" stroke-width="${1+i*.35}"/><text x="${L-13}" y="${y+4}" font-size="12" text-anchor="middle" fill="var(--muted)" font-weight="700">${SNM(5-i)}</text>`}
  for(let k=0;k<=n;k++){const x=L+k*fw;g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${T+G*5}" stroke="var(--muted)" stroke-width="${a+k===0?5:1.5}"/>`;
   if(k<n)g+=`<text x="${x+fw/2}" y="${T+G*5+21}" font-size="13" font-weight="700" text-anchor="middle" fill="var(--muted)">${a+k+1}</text>`}
  f.s.forEach((frs,si)=>{const y=T+(5-si)*G;frs.forEach(fr=>{const pc=(OPEN[si]+fr)%12;const x=L+(fr-a-.5)*fw;const rt=pc===f.root,nw=f.nw&&f.nw.includes(pc);
@@ -456,7 +479,7 @@ function chordSVG(name){const sh=CH[name];const X0=18,DX=15,Y0=26,DY=19;let g=`<
  return `<svg viewBox="0 0 110 128" role="img" aria-label="Acorde ${esc(name)}">${g}</svg>`}
 function miniRing(p){const C=2*Math.PI*9;return `<svg class="mr" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="12" cy="12" r="9" fill="none" stroke="${p>=1?'var(--ok)':'var(--gold)'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,p))}" transform="rotate(-90 12 12)"/></svg>`}
 function ring(p,txt){const C=2*Math.PI*34;return `<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="${p>=1?'var(--ok)':'var(--gold)'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*Math.min(1,p)} ${C}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">${txt}</text></svg>`}
-const I={flame:'<path d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-9z" fill="#ffb020"/><path d="M12 13c1.5 1.5 2.5 2.5 2.5 4a2.5 2.5 0 0 1-5 0c0-1.5 1-2.5 2.5-4z" fill="#ffe08a"/>',
+const I={hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4a1.5 1.5 0 0 1 3 0v7M14 10.5V5.5a1.5 1.5 0 0 1 3 0V12M17 11V8.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1.2a6 6 0 0 1-4.6-2.2L3.6 15.6a1.6 1.6 0 0 1 2.4-2.1L8 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',flame:'<path d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-9z" fill="#ffb020"/><path d="M12 13c1.5 1.5 2.5 2.5 2.5 4a2.5 2.5 0 0 1-5 0c0-1.5 1-2.5 2.5-4z" fill="#ffe08a"/>',
  bolt:'<path d="M13 2L5 13h6l-1 9 8-11h-6z" fill="#ffd84d"/>',gift:'<rect x="4" y="10" width="16" height="11" rx="2" fill="#ffd84d"/><rect x="3" y="7" width="18" height="4" rx="1.5" fill="#ffc928"/><path d="M12 7v14" stroke="#c81d2b" stroke-width="2.4"/><path d="M12 7C9 7 7 3.5 9.5 3.5S12 7 12 7s.5-3.5 2.5-3.5S15 7 12 7z" fill="none" stroke="#fff" stroke-width="1.6"/>',
  scale:'<path d="M4 19h3.5v-5H4zM10.25 19h3.5v-9h-3.5zM16.5 19H20V5h-3.5z" fill="currentColor"/>',
  chord:'<rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.7 3v18M14.3 3v18M5 9h14M5 15h14" stroke="currentColor" stroke-width="1.5"/><circle cx="9.7" cy="12" r="2.4" fill="currentColor"/><circle cx="14.3" cy="6" r="2.4" fill="currentColor"/>',
@@ -549,12 +572,12 @@ function tuLoop(){if(!TU.on)return;TU.raf=requestAnimationFrame(tuLoop);if(++TU.
 function tuShow(r){const bl=$('tball');if(!bl)return;const st=$('tstat'),inf=$('tinfo'),nt=$('tnote'),nm=$('tname'),rg=$('tring');
  if(!r){bl.style.left='50%';bl.style.opacity=0;bl.className='tball';st.className='tstat';st.textContent='Toque uma corda';inf.textContent='';nt.classList.remove('ok');TU.hold=0;rg.style.strokeDashoffset=RING;return}
  const c=Math.max(-50,Math.min(50,r.c)),a=Math.abs(r.c),ok=a<5;bl.style.left=(50+c)+'%';bl.style.opacity=1;bl.className='tball '+(ok?'ok':a<15?'near':'far');
- if(TU.cur!==r.i){TU.cur=r.i;document.querySelectorAll('.peg').forEach(p=>p.classList.toggle('sel',+p.dataset.arg===r.i))}
+ if(TU.cur!==r.i){TU.cur=r.i;document.querySelectorAll('.peg').forEach(p=>p.classList.toggle('sel',+p.dataset.arg===r.i));const hv=$('hsv');if(hv)hv.innerHTML=headSVG(r.i,TU.tuned)}
  nt.textContent=STR[r.i][0];nm.textContent=STR[r.i][2]+' · corda '+STR[r.i][1];inf.textContent=`${r.f.toFixed(1).replace('.',',')} Hz · ${r.c>0?'+':''}${Math.round(r.c)} cents`;
  nt.classList.toggle('ok',ok);
  if(ok){if(!TU.hold)TU.hold=performance.now();const k=Math.min(1,(performance.now()-TU.hold)/800);rg.style.strokeDashoffset=RING*(1-(TU.tuned[r.i]?1:k));
   st.className='tstat ok';st.textContent=TU.tuned[r.i]?'Afinado!':'Isso! Segure…';
-  if(k>=1&&!TU.tuned[r.i]){TU.tuned[r.i]=1;chime();const p=document.querySelector('.peg[data-arg="'+r.i+'"]');if(p){p.classList.add('done');p.firstChild.textContent='✓'}$('tprog').textContent=tprogTxt();st.textContent='Afinado!';if(TU.tuned.every(Boolean))confetti()}}
+  if(k>=1&&!TU.tuned[r.i]){TU.tuned[r.i]=1;chime();const p=document.querySelector('.peg[data-arg="'+r.i+'"]');if(p){p.classList.add('done');p.firstChild.textContent='✓'}const hv=$('hsv');if(hv)hv.innerHTML=headSVG(r.i,TU.tuned);$('tprog').textContent=tprogTxt();st.textContent='Afinado!';if(TU.tuned.every(Boolean))confetti()}}
  else{TU.hold=0;rg.style.strokeDashoffset=RING;if(r.c<0){st.className='tstat lo';st.textContent=a<15?'Quase! Aperte só um pouquinho':'Grave: aperte a tarraxa'}else{st.className='tstat hi';st.textContent=a<15?'Quase! Afrouxe só um pouquinho':'Agudo: afrouxe a tarraxa'}}}
 let wl=null;
 async function wake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen')}else if(!on&&wl){await wl.release();wl=null}}catch(e){wl=null}}
@@ -581,21 +604,52 @@ function scaleSeq(f,t){const up=[];f.s.forEach((frs,si)=>frs.forEach(fr=>up.push
  [up,dn].forEach(arr=>{for(let k=0;k+span<arr.length;k++)grp(k).forEach(i=>out.push(arr[i]))});return out}
 function seqForBlock(f){if(FORMS[f].easy)return null;const b=BLOCKS.findIndex(B=>B.forms.includes(f))+1;return b===2?'g3':b===3?'g4':b>=4?'t3':null}
 function setupPlayer(o){Object.assign(P,{kind:o.kind,form:o.form,prog:o.prog,bpm:o.bpm,sub:o.sub||1,beats:o.beats||4,laps:o.laps||Infinity,demo:!!o.demo,onEnd:o.onEnd||null,st:o.seq||'reta',seq:o.form?scaleSeq(FORMS[o.form],o.seq):null,last:null})}
-function handHTML(){const F=[[66,58,104],[96,40,96],[126,46,100],[154,70,94]];/* x, topo, comprimento — indicador, médio, anelar, mínimo */
- let g='';
- g+='<path d="M54 160 Q24 140 14 112 Q10 100 22 98 Q34 98 42 112 L62 140 Z" fill="#f1c9a5" stroke="#c98b5a" stroke-width="2.5"/>';
- F.forEach(([x,t,h],i)=>{g+=`<rect x="${x-13}" y="${t}" width="26" height="${h+20}" rx="13" fill="#f1c9a5" stroke="#c98b5a" stroke-width="2.5"/><circle cx="${x}" cy="${t+16}" r="13" fill="var(--ink)"/><text x="${x}" y="${t+21.5}" font-size="16" font-weight="800" text-anchor="middle" fill="#fff">${i+1}</text>`});
- g+='<path d="M52 146 Q50 210 100 222 Q156 230 168 176 L170 146 Z" fill="#f1c9a5"/><path d="M52 146 Q50 210 100 222 Q156 230 168 176 L170 146" fill="none" stroke="#c98b5a" stroke-width="2.5"/>';
- return `<div class="card" style="text-align:center"><h2>Dedos da mão esquerda</h2><svg class="hand" viewBox="0 0 184 236" role="img" aria-label="Mão esquerda com os dedos numerados de 1 a 4">${g}</svg>
+/* Mão esquerda vista pelas costas (polegar à esquerda, sem linhas da palma). Estilo do mascote: vetor chapado, sem contorno,
+   cor base + plano de sombra do lado direito + filete de luz do lado esquerdo + sombra suave no chão. */
+function handSVG(){
+ const SK='#f7c9a3',SH='#e4a67c',HL='#ffe3cc',CR='#d9956b';
+ // dedos: base x,y, ângulo (graus, + = horário), comprimento, largura
+ const F=[[80,128,-13,80,25],[107,120,-3,92,26],[134,124,7,84,25],[158,138,17,64,21]];
+ const pt=(x,y,a,d)=>[x+d*Math.sin(a*Math.PI/180),y-d*Math.cos(a*Math.PI/180)];
+ let defs='',g='';
+ // fundo
+ g+=`<circle cx="118" cy="132" r="104" fill="var(--card)"/>`;
+ g+=``;
+ // manga
+ g+=`<path d="M92 196h52v44H92z" fill="${SK}"/><path d="M130 196h14v44h-14z" fill="${SH}"/>`;g+=`<path d="M78 244a12 12 0 0 1 12-12h56a12 12 0 0 1 12 12v40H78z" fill="#ea580c"/><path d="M138 232h8a12 12 0 0 1 12 12v40h-20z" fill="#c2410c"/><path d="M88 240h42" stroke="#fdba74" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
+ // polegar (atrás da palma)
+ const thumb=(()=>{const x=70,y=190,a=-52,L=70,w=28;
+  defs+=`<clipPath id="hcT"><rect x="${-w/2}" y="${-L}" width="${w}" height="${L+14}" rx="${w/2}"/></clipPath>`;
+  return `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="${-w/2}" y="${-L}" width="${w}" height="${L+14}" rx="${w/2}" fill="${SK}"/>
+   <g clip-path="url(#hcT)"><rect x="${w*.12}" y="${-L}" width="${w}" height="${L+14}" fill="${SH}"/></g>
+   <path d="M${-w*.3} ${-L*.42}q${w*.3} ${4} ${w*.6} 0" stroke="${CR}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"/>
+   <path d="M${-w*.24} ${-L+12}v14" stroke="${HL}" stroke-width="3.2" stroke-linecap="round" opacity=".9"/></g>`})();
+ g+=thumb;
+ // dedos
+ F.forEach(([x,y,a,L,w],i)=>{defs+=`<clipPath id="hc${i}"><rect x="${-w/2}" y="${-L}" width="${w}" height="${L+30}" rx="${w/2}"/></clipPath>`;
+  g+=`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="${-w/2}" y="${-L}" width="${w}" height="${L+30}" rx="${w/2}" fill="${SK}"/>
+   <g clip-path="url(#hc${i})"><rect x="${w*.14}" y="${-L}" width="${w}" height="${L+30}" fill="${SH}"/></g>
+   <path d="M${-w*.3} ${-L*.36}q${w*.3} 3.5 ${w*.6} 0M${-w*.3} ${-L*.68}q${w*.3} 3.5 ${w*.6} 0" stroke="${CR}" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".6"/>
+   <path d="M${-w*.24} ${-L+14}v${Math.round(L*.2)}" stroke="${HL}" stroke-width="3.2" stroke-linecap="round" opacity=".9"/></g>`});
+ // palma (cobre a base dos dedos)
+ g+=`<path d="M68 140C68 126 76 120 88 120H148C162 120 170 130 168 144L163 192C161 210 148 220 132 220H104C86 220 74 210 72 194Z" fill="${SK}"/>`;
+ g+=`<path d="M168 140C167 158 165 176 163 192C161 210 148 220 132 220H126C142 213 150 200 152 186L157 154C159 146 163 141 168 140Z" fill="${SH}"/>`;
+ g+=`<path d="M78 138q2 -10 12 -12" stroke="${HL}" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".9"/>`;
+ // números nas pontas
+ F.forEach(([x,y,a,L],i)=>{const[px,py]=pt(x,y,a,L-17);
+  g+=`<g><circle cx="${px}" cy="${py+2}" r="12.5" fill="#1d1416" opacity=".18"/><circle cx="${px}" cy="${py}" r="12.5" fill="var(--pri)" stroke="#fff" stroke-width="3"/><text x="${px}" y="${py+5.5}" font-size="15" font-weight="800" text-anchor="middle" fill="#fff">${i+1}</text></g>`});
+ return `<svg class="hand" viewBox="0 22 236 250" role="img" aria-label="Mão esquerda com os dedos numerados: 1 indicador, 2 médio, 3 anelar, 4 mínimo"><defs>${defs}</defs>${g}</svg>`}
+function handHTML(){return `<div class="card" style="text-align:center"><h2>Dedos da mão esquerda</h2>${handSVG()}
  <ul class="fgl">${[1,2,3,4].map(n=>`<li><b>${n}</b>${FGN[n]}</li>`).join('')}</ul>
  <p class="muted" style="margin:12px 0 0">O número na bolinha diz qual dedo aperta aquela casa. O polegar fica sem número.</p>
  <div class="row"><button class="btn main full" data-act="close">Entendi</button></div></div>`}
+function roTxt(n,pre){if(!n)return '';const[si,fr]=n;return `<b>${NOTES[(OPEN[si]+fr)%12]}</b><small>${pre?pre+'<br>':''}corda ${SNM(si)} · ${fr?'casa '+fr:'solta'}</small>`}
 function fgOn(f){return !!(S.fgView&&fingersOf(f))}
-function fgBar(f){return fingersOf(f)?`<div class="fgt"><div class="mini"><button class="${S.fgView?'':'on'}" data-act="fgv" data-arg="0">Notas</button><button class="${S.fgView?'on':''}" data-act="fgv" data-arg="1">Dedos</button></div><button class="help" data-act="hand" aria-label="Quais são os dedos?">?</button></div>`:''}
+function fgBar(f){return fingersOf(f)?`<div class="fgt"><div class="fgs" role="group" aria-label="Mostrar nas bolinhas"><button class="${S.fgView?'':'on'}" data-act="fgv" data-arg="0" aria-label="Notas" title="Notas"><i>A</i></button><button class="${S.fgView?'on':''}" data-act="fgv" data-arg="1" aria-label="Dedos" title="Dedos"><svg viewBox="0 0 24 24">${I.hand}</svg></button></div><button class="help" data-act="hand" aria-label="Quais são os dedos?">?</button></div>`:''}
 function playerHTML(){if(P.kind==='scale'){const f=FORMS[P.form];
-  return `<div class="pl"><div class="ci" id="ci"></div><div class="ro"><div class="ro1" id="ro1">${P.demo?'Olhe e escute':'Corda – · casa –'}</div><div class="ro2" id="ro2">${P.laps===Infinity?'':'Volta 1 de '+P.laps}</div></div>
-  ${fgBar(f)}<div class="fb" id="fb">${fretSVG(f,fgOn(f))}</div><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
-  <p class="muted" id="fgleg">${fgOn(f)?'Número = dedo da mão esquerda. ':''}Laranja = ${f.root===9?'Lá (A)':'Dó (C)'}, a tônica.${f.nw?' Amarelo escuro = Si e Fá, as notas que a pentatônica não tem.':''} Corda 1 (Mi agudo) em cima.</p></div>`}
+  return `<div class="pl"><div class="ci" id="ci"></div><div class="ro"><div class="ro1" id="ro1">${P.demo?'<small>Olhe e escute</small>':roTxt(P.seq[0],'primeira nota')}</div>${fgBar(f)}</div><div class="ro2" id="ro2">${P.laps===Infinity?'':'Volta 1 de '+P.laps}</div>
+  <div class="fb" id="fb">${fretSVG(f,fgOn(f))}</div><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
+  <p class="muted" id="fgleg">${fgOn(f)?'Número = dedo da mão esquerda. ':''}Laranja = ${f.root===9?'Lá (A)':'Dó (C)'}, a tônica.${f.nw?' Amarelo escuro = Si e Fá, as notas que a pentatônica não tem.':''} Corda e (Mi agudo) em cima.</p></div>`}
  if(P.kind==='chord'){const p=P.prog;
   return `<div class="pl"><div class="ci" id="ci"></div><div class="cg"><div class="curc"><div class="cn" id="cn">${esc(p[0])}</div><div id="cd">${chordSVG(p[0])}</div></div>
   <div class="nxc" id="nxc"><span class="muted" style="margin:0">próximo</span><b id="nn">${esc(p[1%p.length])}</b><div id="nd">${chordSVG(p[1%p.length])}</div><span class="nt" id="nt">troca em ${P.beats}</span></div></div>
@@ -621,8 +675,8 @@ function playerStep(s){const CI=P.kind==='click'?0:4*P.sub,ci=$('ci');
  if(P.kind==='scale'){const L=P.seq.length;if(j>=L*P.laps){playerStop();P.onEnd&&P.onEnd();return}
   const [si,fr]=P.seq[j%L],[ns,nf]=P.seq[(j+1)%L];document.querySelectorAll('.fd.hit,.fd.nx').forEach(e=>e.classList.remove('hit','nx'));
   const h=$('fd'+si+'_'+fr),n=$('fd'+ns+'_'+nf);if(n&&!(ns===si&&nf===fr))n.classList.add('nx');if(h)h.classList.add('hit');
-  const pc=(OPEN[si]+fr)%12,ff=fgOn(FORMS[P.form])?fingersOf(FORMS[P.form])[si+'_'+fr]:0;$('ro1').innerHTML=`Corda ${6-si} · casa ${fr} <b>${NOTES[pc]}</b>`;
-  $('ro2').innerHTML=(ff?'<b class="dg">Dedo '+ff+'</b>':'')+(ff&&P.laps!==Infinity?' · ':'')+(P.laps!==Infinity?'Volta '+(Math.floor(j/L)+1)+' de '+P.laps:'');
+  const pc=(OPEN[si]+fr)%12,ff=fgOn(FORMS[P.form])?fingersOf(FORMS[P.form])[si+'_'+fr]:0;$('ro1').innerHTML=roTxt([si,fr],ff?'<span class="dg">dedo '+ff+'</span>':'');
+  $('ro2').innerHTML=(P.laps!==Infinity?'Volta '+(Math.floor(j/L)+1)+' de '+P.laps:'');
   lights(4,i=>i===Math.floor(j/P.sub)%4);return}
  const p=P.prog,B=P.beats,L=p.length;if(j>=L*B*P.laps){playerStop();P.onEnd&&P.onEnd();return}
  const c=Math.floor(j/B)%L,w=j%B,nx=p[(c+1)%L];
@@ -833,8 +887,8 @@ function impStart(s){UI.istyle=s.style;UI.iform=s.form;const bpm=STY[s.style].bp
 function buildLesson(k){
  if(k==='d')return buildTreino();
  if(k.startsWith('f:')){const f=k.slice(2),n=FORMS[f].name;return{k,title:n,steps:[
-  {t:'see',title:FORMS[f].easy?'As 7 notas de Dó maior':'Pronto para tocar?',lead:FORMS[f].easy?'Dó, Ré, Mi, Fá, Sol, Lá, Si, Dó: subindo só pela corda 5. É dessa escala que saem os acordes do campo de Dó.':'Já sabe a forma? Toque em Começar. Quer lembrar o caminho? Ver e ouvir.',kind:'scale',form:f,bpm:60,sub:1,laps:1,demo:true},
-  {t:'play',title:'Toque junto',lead:FORMS[f].easy?'Toque a nota acesa a cada clique, subindo e descendo a corda 5.':'Toque a nota acesa a cada clique. Sobe até a corda 1 e volta.',kind:'scale',form:f,bpm:60,sub:1,laps:2},
+  {t:'see',title:FORMS[f].easy?'As 7 notas de Dó maior':'Pronto para tocar?',lead:FORMS[f].easy?'Dó, Ré, Mi, Fá, Sol, Lá, Si, Dó: subindo só pela corda A. É dessa escala que saem os acordes do campo de Dó.':'Já sabe a forma? Toque em Começar. Quer lembrar o caminho? Ver e ouvir.',kind:'scale',form:f,bpm:60,sub:1,laps:1,demo:true},
+  {t:'play',title:'Toque junto',lead:FORMS[f].easy?'Toque a nota acesa a cada clique, subindo e descendo a corda A.':'Toque a nota acesa a cada clique. Sobe até a corda e (Mi agudo) e volta.',kind:'scale',form:f,bpm:60,sub:1,laps:2},
   {t:'play',title:'Acelera',lead:'Mesma coisa, um pouco mais rápido.',kind:'scale',form:f,bpm:70,sub:1,laps:2},
   ...(seqForBlock(f)?[{t:'play',title:SEQS[seqForBlock(f)].n,lead:SEQS[seqForBlock(f)].l,kind:'scale',form:f,bpm:60,sub:1,laps:1,seq:seqForBlock(f)}]:[]),
   FORMS[f].easy?{t:'play',title:'Desafio',lead:'Uma nota por clique, sem parar. Conseguiu limpo? Fica dourada.',kind:'scale',form:f,bpm:70,sub:1,laps:2,pass:'form'}:{t:'play',title:'Desafio',lead:'Duas notas por clique. Conseguiu limpo? A forma fica dourada.',kind:'scale',form:f,bpm:TARGET,sub:2,laps:2,pass:'form'}]}}
@@ -905,10 +959,10 @@ function vSetup(){return `<div class="wrap"><div class="card" style="margin-top:
 function vHome(){const t=today(),wx=weekXP(),m=minsToday(),nx=nextNode();const OFF=[0,52,84,52,0,-52,-84,-52];let html='',idx=0;
  BLOCKS.forEach((B,i)=>{const n=i+1,lock=n>S.block;const ns=nodesOf(n);const cur=n===S.block?ns.findIndex(x=>!x.done):-1;
   html+=`<section><div class="unit ${lock?'lock':''}" style="--c:${UCOL[i]}"><h2>Nível ${n} · ${B.t}</h2><p>${B.d}</p></div><div class="path">`;
-  ns.forEach((x,j)=>{const off=OFF[idx++%OFF.length];const st=lock?'lock':x.done?'done':j===cur?'cur':'';
+  ns.forEach((x,j)=>{const off=OFF[idx++%OFF.length];const st=lock?'lock':x.done?'done':j===cur?'cur':'';const pop=UI.jd&&x.done&&x.k===UI.jd,arr=UI.jd&&j===cur;
    const ic=lock?I.lock:x.done&&x.ic!=='trophy'?I.check:I[x.ic];
-   const masc=j===cur?`<span style="position:absolute;${off>0?'right':'left'}:calc(100% + 26px);top:0;color:var(--ink)">${mascot('idle',64)}</span>`:'';
-   html+=`<div class="nw" style="--x:${off}px;--c:${UCOL[i]}">${j===cur?'<span class="go1">COMEÇAR</span>':''}${masc}<button class="node ${st}" data-act="node" data-arg="${esc(x.k)}" ${lock?'disabled':''} aria-label="${esc(x.lab)}"><svg viewBox="0 0 24 24">${ic}</svg></button><div class="nl">${esc(x.lab)}${x.sub||''}</div></div>`});
+   const masc=j===cur?`<span class="masc${arr?' arrive':''}" style="position:absolute;${off>0?'right':'left'}:calc(100% + 26px);top:0;color:var(--ink)">${mascot('idle',64)}</span>`:'';
+   html+=`<div class="nw${pop?' pop':''}${arr?' arr':''}" style="--x:${off}px;--c:${UCOL[i]}">${pop?'<i class="burst"></i>':''}${j===cur?'<span class="go1">COMEÇAR</span>':''}${masc}<button class="node ${st}" data-act="node" data-arg="${esc(x.k)}" ${lock?'disabled':''} aria-label="${esc(x.lab)}"><svg viewBox="0 0 24 24">${ic}</svg></button><div class="nl">${esc(x.lab)}${x.sub||''}</div></div>`});
   html+='</div></section>'});
  const sub=m>=S.goal?'Meta batida! Tudo o que tocar agora é extra.':(S.play[t]||0)>=300?'Ofensiva garantida hoje. Bora bater a meta?':'5 minutos já garantem a ofensiva.';
  return `<header class="top"><div class="chips"><span class="chip" aria-label="Meta de hoje">${miniRing(m/S.goal)}${m}/${S.goal} min</span><button class="chip" data-act="streak" aria-label="Ver ofensiva">${svgI('flame')}${streak()} dias</button><span class="chip">${svgI('bolt')}${xpTotal()} XP</span><span class="chip">${svgI('gift')}${wx>=100?'Prêmio liberado!':wx+'/100'}</span></div></header>
@@ -960,13 +1014,34 @@ const PTN=['Dó','Dó♯','Ré','Ré♯','Mi','Fá','Fá♯','Sol','Sol♯','Lá
 function mkStr(k){const T=TUNS[k]||TUNS.pad;return T.m.map((m,i)=>{const pc=m%12;return[(T.fl?LTF:LTS)[pc],String(6-i),(T.fl?PTF:PTN)[pc],m]})}
 let STR=mkStr(S.tun);
 const tunNotes=k=>mkStr(k).map(x=>x[0]).join(' ');
-const PY=i=>22+(5-i)*44; /* altura da tarraxa da corda i (0 = corda 6, perto do capotraste) */
+/* Cabeça de guitarra 6 em linha, vista de frente, ponta para cima. Tarraxas do lado esquerdo (graves),
+   corda 6 mais perto do capotraste. Estilo do mascote: chapado, plano de sombra à direita, filete de luz à esquerda. */
+const HPY=i=>268-i*46; /* altura do pino da corda i (0 = corda 6) */
+function headSVG(sel,tuned){
+ const W1='#f2cf96',W2='#d9a865',WL='#fff1d6',X=36,nut=i=>55+i*5.6,NY=318;
+ const face='M48 300V268C48 258 34 254 26 246C20 240 18 232 18 222V46C18 22 32 8 52 8C74 8 86 22 86 38C86 56 72 64 72 88C72 128 86 206 88 254V300Z';
+ let g=`<g transform="scale(1 1.125)"><path d="${face}" fill="#1d1416" opacity=".10" transform="translate(3 4)"/>`;
+ g+=`<path d="${face}" fill="${W1}"/>`;
+ // plano de sombra do lado direito
+ g+=`<path d="M86 38C86 56 72 64 72 88C72 128 86 206 88 254V300H76V256C74 206 62 128 62 90C62 64 76 54 78 36C80 22 74 13 66 10C78 12 86 22 86 38Z" fill="${W2}"/>`;
+ // filete de luz do lado esquerdo
+ g+=`<path d="M24 222V48C24 30 34 17 48 14" stroke="${WL}" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9" vector-effect="non-scaling-stroke"/></g>`;
+ // escala e capotraste
+ g+=`<rect x="48" y="${NY+4}" width="40" height="20" fill="#5b3424"/><rect x="76" y="${NY+4}" width="12" height="20" fill="#43251a"/><rect x="46" y="${NY-4}" width="44" height="9" rx="2" fill="#f7f1e3"/><rect x="78" y="${NY-4}" width="12" height="9" rx="2" fill="#ddd3bd"/>`;
+ // eixos das tarraxas (saem pela esquerda)
+ for(let i=0;i<6;i++){const y=HPY(i);g+=`<rect x="0" y="${y-3.5}" width="${X}" height="7" rx="3.5" fill="#c3cad2"/><rect x="0" y="${y+.5}" width="${X}" height="3" rx="1.5" fill="#9aa3ad"/>`}
+ // cordas
+ for(let i=0;i<6;i++){const y=HPY(i),on=i===sel,dn=tuned[i],col=dn?'var(--ok)':on?'var(--pri)':'#9aa3ad';
+  g+=`<line x1="${X+4}" y1="${y}" x2="${nut(i)}" y2="${NY}" stroke="${col}" stroke-width="${on||dn?2.6:1.2+(5-i)*.28}" stroke-linecap="round"/>`}
+ // guia de cordas (cordas 1 e 2)
+ g+=`<rect x="44" y="124" width="18" height="6" rx="3" fill="#c3cad2"/><rect x="44" y="127" width="18" height="3" rx="1.5" fill="#9aa3ad"/>`;
+ // pinos cromados com bucha
+ for(let i=0;i<6;i++){const y=HPY(i),on=i===sel;
+  g+=`<circle cx="${X}" cy="${y}" r="10.5" fill="#e9edf1"/><path d="M${X+7.4} ${y-7.4}A10.5 10.5 0 0 1 ${X-7.4} ${y+7.4}A10.5 10.5 0 0 0 ${X+7.4} ${y-7.4}Z" fill="#b8c0c9"/>
+   <circle cx="${X}" cy="${y}" r="5.5" fill="#8f99a3"/><circle cx="${X}" cy="${y}" r="3.6" fill="${on?'var(--pri)':'#cfd5dc'}"/><circle cx="${X-1.3}" cy="${y-1.3}" r="1.2" fill="#fff" opacity=".9"/>`}
+ return `<svg viewBox="0 0 96 344" aria-hidden="true">${g}</svg>`}
 const RING=2*Math.PI*80;
 function vTuner(){const n=TU.tuned.filter(Boolean).length,sel=TU.sel>=0?TU.sel:TU.cur;
- const nut=i=>54+i*5,X=32,HP='M50 232V206C50 196 38 192 30 186C16 176 12 160 12 140V40C12 18 24 6 42 6C62 6 74 16 74 30C74 46 62 54 64 74L80 206V232Z';
- let hs=`<g transform="scale(1 1.2155)"><path d="${HP}" fill="#2b2b2b"/><path d="${HP}" fill="none" stroke="#111" stroke-width="2.5" vector-effect="non-scaling-stroke"/></g><rect x="48" y="270" width="34" height="7" rx="2" fill="#efe6d2"/>`;
- [0,1,2,3,4,5].forEach(i=>{const y=PY(i),on=i===sel,dn=TU.tuned[i];
-  hs+=`<line x1="0" y1="${y}" x2="${X}" y2="${y}" stroke="#c9c9c9" stroke-width="6"/><line x1="${X}" y1="${y}" x2="${nut(i)}" y2="272" stroke="${dn?'var(--ok)':on?'var(--pri)':'#d9d2c4'}" stroke-width="${on?3:1.4+(5-i)*.3}"/><circle cx="${X}" cy="${y}" r="7" fill="#d9d9d9" stroke="#8a8a8a" stroke-width="2"/>`});
  const msg=TU.on?'Toque uma corda':TU.err?'Microfone desligado':'Ligando o microfone…';
  return `<div class="wrap"><div class="ph"><h1 style="font-size:32px">Afinador</h1><button class="tgl ${TU.auto?'on':''}" data-act="tauto"><i></i>Automático</button></div>
  <button class="tunb" data-act="tunsel"><span>Afinação: ${TUNS[S.tun].n}<small>${tunNotes(S.tun)}</small></span><span aria-hidden="true">▾</span></button>
@@ -977,7 +1052,7 @@ function vTuner(){const n=TU.tuned.filter(Boolean).length,sel=TU.sel>=0?TU.sel:T
  <div class="tlab"><span>◀ grave</span><span>agudo ▶</span></div>
  <div class="tstat" id="tstat">${msg}</div><div class="tinfo" id="tinfo"></div>
  ${TU.err?`<p class="muted" style="text-align:center;margin:6px 0 0">O app não conseguiu usar o microfone. Libere o microfone para este site nas configurações do navegador, ou toque numa tarraxa para ouvir a nota e afinar de ouvido.</p><div class="row"><button class="btn full" data-act="micon">Tentar de novo</button></div>`:''}
- <div class="hst"><svg viewBox="0 0 92 282" aria-hidden="true">${hs}</svg>${[0,1,2,3,4,5].map(i=>`<button class="peg ${TU.tuned[i]?'done':''} ${i===sel?'sel':''}" style="top:${PY(i)}px" data-act="tpeg" data-arg="${i}" aria-label="Corda ${STR[i][1]}, ${STR[i][2]}: ouvir a nota">${TU.tuned[i]?'✓':STR[i][0]}<small>corda ${STR[i][1]}</small></button>`).join('')}</div>
+ <div class="hst"><span id="hsv">${headSVG(sel,TU.tuned)}</span>${[0,1,2,3,4,5].map(i=>`<button class="peg ${TU.tuned[i]?'done':''} ${i===sel?'sel':''}" style="top:${HPY(i)}px" data-act="tpeg" data-arg="${i}" aria-label="Corda ${STR[i][1]}, ${STR[i][2]}: ouvir a nota"><b>${TU.tuned[i]?'✓':STR[i][0]}</b><small>corda ${STR[i][1]}</small></button>`).join('')}</div>
  <p class="muted" id="tprog" style="text-align:center;font-weight:700;margin:12px 0 0">${tprogTxt()}</p>
  <p class="muted" style="text-align:center;margin:4px 0 0">Toque numa tarraxa para ouvir a nota certa. Afine sempre subindo até a nota.</p>
  ${n?'<div class="row"><button class="btn full" data-act="treset">Recomeçar</button></div>':''}</div>`}
@@ -1022,7 +1097,7 @@ function askPin(title,ok){pinOk=ok;modal(`<div class="card"><h2>${title}</h2><la
 /* ---------- ações ---------- */
 const A={
  go:v=>{M.stop();tunStop();if(v==='prac'){UI.pfull=false;UI.sheet=false}UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();if(v==='home')scrollCur();else window.scrollTo(0,0);if(v==='tuner')micStart();else maybeStreak()},
- home:()=>{M.stop();UI.les=null;UI.view='home';render();scrollCur();maybeStreak()},
+ home:()=>{M.stop();const L=UI.les;UI.jd=L&&L.done?L.k:null;UI.les=null;UI.view='home';render();UI.jd=null;scrollCur();if(document.querySelector('.nw.pop'))setTimeout(maybeStreak,1900);else maybeStreak()},
  streak:()=>showStreak(false),
  fgv:v=>{S.fgView=+v;save();const f=FORMS[P.form];const fb=$('fb');if(fb){const run=fb.classList.contains('run');fb.innerHTML=fretSVG(f,fgOn(f));if(run)fb.classList.add('run')}
   document.querySelectorAll('[data-act=fgv]').forEach(b=>b.classList.toggle('on',+b.dataset.arg===S.fgView));const lg=$('fgleg');if(lg)lg.innerHTML=lg.innerHTML.replace(/^Número = dedo da mão esquerda\. /,'').replace(/^/,S.fgView?'Número = dedo da mão esquerda. ':'')},
