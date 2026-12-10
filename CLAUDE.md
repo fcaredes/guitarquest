@@ -57,11 +57,17 @@ alt:{name:'Palhetada alternada', short:'Alternada', grp:0, lvl:1, win:[4,8], sub
 2. **Escutar a guitarra nas lições de escala** (o maior ganho). Botão "Ouvir minha guitarra" na lição. A cada passo do player, comparar a nota detectada pelo `yin()` com a nota esperada (mesma nota, ±50 cents, dentro de uma janela em volta da batida). A bolinha da vez fica verde ao acertar. No fim, mostrar "% de notas certas" e passar sozinho se ≥ 90%. Manter o "Saiu limpo?" como alternativa quando não houver microfone.
 3. **Escutar acordes** nas trocas (cromagrama simples: energia por classe de nota e comparação com as notas do acorde).
 4. **Aquecimento** (saúde): já entra no Treino do dia. O pai decidiu em 2026-12-10: **sem aviso de pausa**.
-5. **Níveis 9 a 20** seguindo `docs/plano-niveis-9-20.md` (plano com fontes e decisões do pai), em 4 blocos: 9–10 ✅ (2026-12-10), 11–13, 14–16, 17–20. Feito no bloco 1:
+5. **Níveis 9 a 20** seguindo `docs/plano-niveis-9-20.md` (plano com fontes e decisões do pai), em 4 blocos: 9–10 ✅, 11–13 ✅, 14–16 ✅ (2026-12-10), 17–20. Feito no bloco 1:
    - lição de **ritmo** (`RIT`, nó `r:`, `S.rit`): player `kind:'rit'`, 16 casinhas por compasso (`C` acorde, `M` abafado, `A` acento, `N` nota, `-` continua, `.` silêncio), som em `ritBand`, "Ver e ouvir" no próprio passo (`ritdemo`, `L.rdemo`);
    - lição de **leitura** (`LER`, nó `l:`, `S.ler`): passo `info` com as figuras (`FIGS`) e partitura por tempo (`beatSVG`, figuras `q`, `ee`, `ssss`, `r`);
    - tétrades em `CH`/`CHQ` (`7M`, `m7(b5)`, `m6`); arpejos com sétima `a7M`, `am7`, `a7`, `am7b5` (`cq` = tipo do acorde, `kr` = tônica do tom; o nome segue o tom em `FM`); escala 3 por corda `q1..q7` (`q3`, desafio com 4 notas por clique).
-   Ainda falta a lição de **ouvido** (o app toca, ele responde), que entra no nível 11.
+   Blocos 2 e 3 (níveis 11–16):
+   - lição de **ouvido** (`EAR`, nó `o:`, `S.ouv`): passos `earx` (exemplos), `ear` (pergunta; depois de responder, tocar na opção toca o exemplo) e `eco` (o app toca 3 notas da penta forma 1, ele repete e confere). `int`, `modo`, `fora`, `eco`;
+   - passo `mc` (múltipla escolha com símbolo grande, usado em `LER['2']`, símbolos da tablatura);
+   - menor harmônica `h1..h5`, frígio dominante `fd`, arpejo diminuto `ad7` (`km` = tom menor), menor melódica `me1..me5`, modos `dr1/dr2/mx1/mx2/fr1/ld1/lc1` (`md` = nome do modo, `mk` = número; tocam com drone grave da tônica em `playerStart`). `nwl` = legenda da nota azul clara. Nota fora da janela de 4 casas ganha anel tracejado (`stretchW`);
+   - bases modais `dor/mix/fri/lid` com `fixed:1` (sem seletor de tom), `lvl` e `c` (nome curto do chip);
+   - técnicas `lg3`, `th` (harmônico tocado), `ah` (harmônico artificial), `scr` (pick scrape), `bnp`, `sw5`, `lgs`. Tablatura com mais de 12 colunas quebra em 2 blocos;
+   - **trilha dobrada**: níveis passados e futuros aparecem como um cartão fechado (`ufold`, ação `lvo`, `UI.lvo`); só o nível atual fica aberto.
 6. ✅ **Disputa com Firebase** (feita em 2026-12-10, ver a linha `FB` acima e `docs/banco-de-dados.md`). Prova aprovada de longe (2026-12-10): o aluno pede (`S.req`, vai no placar), o coordenador toca "Aprovar prova" no ranking (`grpApprove` grava `g/{código}/ap/{uid}`) e o celular do aluno abre o nível sozinho (`grpCheckAp` → `passLevel`).
 
 ### Fila pedida em 2026-12-09 (ainda não feita)

@@ -46,7 +46,7 @@ Pedais, regulagem do amplificador e da guitarra, gravação e DAW, transcrição
 
 ## Decisões do pai (2026-12-10)
 
-- **Entregas em 4 blocos:** 9–10, 11–13, 14–16, 17–20. Cada bloco passa pela revisão de design, vai para o site e o pai confere antes do próximo.
+- **Entregas em 4 blocos:** 9–10 ✅, 11–13 ✅, 14–16 ✅, 17–20. Cada bloco passa pela revisão de design, vai para o site e o pai confere antes do próximo.
 - **Lições novas:** ritmo, ouvido e leitura. Entram as três.
 - **O que não cabe no app** (pedais, regulagem, gravação/DAW, transcrição, repertório real): **fica de fora**. Não entra nem como item de prova.
 - **Fontes que discordam:** usar a mais comum. Na hora dos dedos, escolher pensando em velocidade, ou seja, no dedo que deixa a troca mais rápida, e anotar o porquê em `docs/proposta-dedos-e-sequencias.md`.
