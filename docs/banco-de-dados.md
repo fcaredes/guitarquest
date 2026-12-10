@@ -5,6 +5,17 @@
 1. O progresso não se perder se o celular quebrar ou for trocado.
 2. Os pais acompanharem e **aprovarem a prova do próprio celular**, sem pegar o celular do filho.
 
+## Projeto criado (2026-12-10)
+
+Projeto **trilha-guitarra** na conta Google do coordenador. Login **anônimo** ativo (sem limpeza automática), Firestore Standard em **southamerica-east1 (São Paulo)** no modo de produção (tudo fechado até as regras da Disputa entrarem), sem Analytics e sem Gemini. Domínio autorizado: `fcaredes.github.io`.
+
+Configuração do app Web (não é segredo; vai dentro do `index.html`):
+
+```js
+const FB={apiKey:"AIzaSyAAWEjmRDE-fV6d82fF7vqBZyzyxyobvVw",authDomain:"trilha-guitarra.firebaseapp.com",projectId:"trilha-guitarra",
+  storageBucket:"trilha-guitarra.firebasestorage.app",messagingSenderId:"568408188261",appId:"1:568408188261:web:3f426c990893ad3311ad8c"};
+```
+
 ## Por que Firebase (Spark) e não Supabase
 
 - O plano Spark do Firebase é gratuito, não pede cartão e tem cotas que sobram para uma família (Firestore com 1 GiB armazenado e 20 mil gravações por dia).

@@ -25,6 +25,7 @@ Leia também: `docs/curriculo.md` (o que ensinar e em que ordem), `docs/ux.md` (
 | `TOMS`, `FM()`, `SY()`, `K()` | Tons. Use sempre `FM(id)` e `SY(id)` (nunca `FORMS[...]`/`STY[...]`): aceitam `id@tom` (ex.: `p1@11` = forma 1 em Si menor, `rock@11` = base em Si menor), movendo casas, acordes e nomes. No Praticar: Escala (tipo, `STYPE`) → Forma (`FL`) → Tom; o tom vale por tipo (`UI.tM` maior, `UI.tm` menor; null = original) e `K()` aplica. Acordes: Original/Maior/Menor + nota (`UI.cmode`, `UI.cM`, `UI.cm`, `KPq`), só as sequências daquele tipo; acorde sem desenho em `CH` vira pestana (`chordShape`, número da casa ao lado). Do nível 5 em diante: seletor de tom no Praticar, lição "Ache o tom" (`a:`) e tom do dia no Treino. **Escala ou arpejo novo (menor harmônica, modos, menor melódica…) entra em `STYPE` com `q` ("M"/"m") e os nomes das formas em `FL`**, para seguir o mesmo Tipo → Forma → Tom; os tons aparecem como "C (Dó maior)" (`keyName`) |
 | `METERS` | Compassos (4/4, 3/4, 2/4, 6/8, 5/4, 7/8), liberados por nível (`lvl`) no metrônomo e nas bases |
 | `S`, `blank()`, `save()` | Estado do aluno e gravação no `localStorage` (+ sincronização com o banco do Claude quando roda como artifact; fora dele é ignorada) |
+| `FB`, `fbGet`, `grp*`, `vDisputa`, `vJoin` | **Disputa** (ranking entre amigos, Firebase `trilha-guitarra`, carregado só quando há disputa). `S.grp` = `{id, own}`; convite = link `?d=CÓDIGO` (tela `vJoin` com instalar + nome) ou botão "Tenho um código". A senha do coordenador vai para os convidados só embaralhada (`S.pinH`, conferida por `pinCheck`). Placar em `g/{código}/m/{uid}`; regras em `docs/firestore.rules` (publicar pelo console do Firebase ao mudar). O service worker nunca põe o Firebase no cache |
 | `M` | Metrônomo com Web Audio: `M.start({bpm, sub, cb, tone, band})`, lookahead scheduler |
 | `Bd`, `STY`, `bandFor` | Base de improviso gerada (bateria, baixo, acordes) |
 | `TU`, `yin()`, `micStart()` | Afinador: detecção de altura por YIN no microfone. **Reaproveite o `yin()` para escutar as lições.** |
@@ -57,7 +58,7 @@ alt:{name:'Palhetada alternada', short:'Alternada', grp:0, lvl:1, win:[4,8], sub
 3. **Escutar acordes** nas trocas (cromagrama simples: energia por classe de nota e comparação com as notas do acorde).
 4. **Aquecimento** (saúde): já entra no Treino do dia. O pai decidiu em 2026-12-10: **sem aviso de pausa**.
 5. **Níveis 9 a 20** seguindo `docs/curriculo.md` e `docs/plano-proximas-aulas.md` (níveis 5 a 8 feitos em 2026-12-10). Ainda faltam os tipos de lição: ritmo (setas ↓↑ acendendo, ritmos brasileiros do nível 8), ouvido (o app toca, ele responde) e leitura. Acordes 6 e m6 entram no nível 9. As técnicas já existem em `TECHS`; é só colocar o `id` em `techs:[...]` do nível.
-6. **Opcional: sincronização com Firebase** (plano gratuito Spark) para os pais acompanharem e aprovarem a prova do próprio celular. Ver `docs/banco-de-dados.md`. O app deve continuar funcionando 100% sem internet e sem conta.
+6. ✅ **Disputa com Firebase** (feita em 2026-12-10, ver a linha `FB` acima e `docs/banco-de-dados.md`). Falta, se o pai pedir: aprovar a prova pelo celular do coordenador.
 
 ### Fila pedida em 2026-12-09 (ainda não feita)
 

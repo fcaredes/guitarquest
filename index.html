@@ -156,7 +156,7 @@ nav button.on{color:var(--pri)}
 @keyframes nmin{0%{opacity:0;transform:translateY(-24px) scale(.6) rotate(-4deg)}60%{opacity:1;transform:translateY(4px) scale(1.08) rotate(1deg)}100%{transform:none}}
 .ro{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
 .ro1{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:800;line-height:1.1}
-.ro1 b{color:var(--pri);font-size:60px;min-width:1em}
+.ro1 b{color:var(--pri);font-size:60px;min-width:1em}.ro1 b.nr{color:var(--ink)}
 .ro1 .dg{color:var(--ink);font-size:22px;font-weight:800}
 .ro1 small{font-size:16px;font-weight:700;color:var(--muted);line-height:1.25}
 .ro{align-items:center;flex-wrap:nowrap}
@@ -322,6 +322,31 @@ nav button.on{color:var(--pri)}
 .tempo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 .sq{width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;font-weight:700}
 .tempo output{font-size:32px;font-weight:800;min-width:60px;text-align:center}
+.rks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.rk{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.rk.me{border-color:var(--pri)}
+.rk.lead{background:#fff8e1;border-color:#ffc928}
+.rkp{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:800;font-size:17px}
+.rk.lead .rkp{background:#ffc928;color:#7a4f00}.rk.lead .rkp svg{width:22px;height:22px}
+.rkn{flex:1;min-width:0;display:grid;gap:3px}.rkn b{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkn small{color:var(--muted);font-weight:700}
+.rkn span{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}.rkn span svg{width:14px;height:14px}
+.rkbar{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.rkbar u{display:block;height:100%;background:var(--ok)}
+.rkv{flex:none;text-align:right;font-size:26px;font-weight:800;line-height:1}.rkv small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.dso{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible}.dso button{white-space:normal}
+.dhead{display:flex;align-items:center;gap:10px;padding-top:16px}.dhead h1{margin:0}.dhead small{color:var(--muted);font-weight:700;font-size:13px}
+.dref{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center}.dref svg{width:22px;height:22px}.dref:disabled{opacity:.5}
+.dsub{margin:4px 0 0}
+.rkm{display:flex!important;align-items:center;gap:8px!important;font-size:12px!important;white-space:nowrap}.rkm .rkbar{flex:1}
+.rkbar u.full{background:#ffc928}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.jhero{text-align:center;padding-top:18px}.jhero h1{margin:6px 0 4px}.jhero p{margin:0 auto;max-width:340px}
+.jcode{display:inline-block;margin-top:12px;padding:8px 16px;border-radius:14px;background:#fff8e1;border:2px solid #ffc928;font-size:15px}.jcode b{font-size:24px;letter-spacing:3px;margin-left:6px}
+.ios{margin:8px 0 0;padding-left:20px;display:grid;gap:8px}.ios svg{width:18px;height:18px;vertical-align:-3px}
+.jact{flex-direction:column}.jact>.btn{flex:none}
+.glink{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);font-size:13px;overflow-wrap:anywhere}
+.gmem{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}.gmem li{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.gk{min-height:40px;padding:4px 14px;font-size:14px}
+[data-act=gshare] svg,[data-act=install] svg,.card [data-act=hascode] svg{width:20px;height:20px;margin-right:8px;flex:none}
 .check{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 .check li{display:flex;gap:10px;align-items:center}
 .check li>b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px}
@@ -373,7 +398,7 @@ a{color:var(--pri);font-weight:700}
 .eus>div{border:2px solid var(--line);border-radius:18px;padding:12px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;background:var(--bg);box-shadow:0 3px 0 var(--line)}
 .eus .ei{grid-row:span 2;width:44px;height:44px;border-radius:14px;background:var(--c);display:grid;place-items:center;color:#fff;box-shadow:inset -6px -6px 0 rgb(0 0 0/.12)}.eus .ei svg{width:26px;height:26px}
 .eus b{font-size:26px;line-height:1}.eus small{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.15}
-.euw{margin-top:0}.wk{display:block;width:100%}
+.euw{margin-top:0}svg.wk{display:block;width:100%}
 .eupz{display:flex;gap:12px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.eupz>div{flex:1;min-width:0}.eupz b{display:block;font-size:16px}.eupz small{font-size:13px;color:var(--muted);font-weight:600}.eupz .bar{margin:6px 0 4px}
 .pgf{flex:none;width:48px;height:48px;border-radius:14px;background:#fff3c4;display:grid;place-items:center}.pgf svg{width:30px;height:30px}
 .eupn{margin-top:0;display:flex;gap:14px;align-items:center}.eupn>div:last-child{flex:1;min-width:0}.eupn b{display:block;font-size:18px;margin:2px 0 8px}.eupn small{font-size:13px;color:var(--muted);font-weight:600}.eupn .bar{margin-bottom:4px}
@@ -435,20 +460,20 @@ m4:{name:'Dó maior forma 4',s:[[12,13,15],[12,14,15],[12,14,15],[12,14],[12,13,
 m5:{name:'Dó maior forma 5',s:[[1,3,5],[2,3,5],[2,3,5],[2,4,5],[3,5,6],[1,3,5]],root:0,nw:[11,5]},
 /* Nível 5 em diante. arp: arpejo/tríade (sem sequências). noimp: não aparece no improviso. fam: família no improviso
    (padrão = 1ª letra do id). ord: ordem explícita das notas. lead: frase da lição. _fg: dedos (corda 6 = índice 0). */
-pd:{name:'Penta de ponta a ponta',s:[[5,8],[5,7,10],[7,10],[7,9,12],[10,13],[10,12,15]],root:9,
- _fg:{'0_5':1,'0_8':4,'1_5':1,'1_7':3,'1_10':3,'2_7':1,'2_10':4,'3_7':1,'3_9':3,'3_12':3,'4_10':1,'4_13':4,'5_10':1,'5_12':3,'5_15':3},
- lead:'A pentatônica atravessando o braço: começa na forma 1 e termina na forma 3. Nas cordas com 3 notas, deslize o dedo 3 até a última.'},
+pd:{name:'Penta de ponta a ponta',s:[[3,5],[3,5,7],[5,7],[5,7,9],[8,10],[8,10,12]],root:9,
+ _fg:{'0_3':1,'0_5':3,'1_3':1,'1_5':3,'1_7':3,'2_5':1,'2_7':3,'3_5':1,'3_7':3,'3_9':3,'4_8':1,'4_10':3,'5_8':1,'5_10':3,'5_12':3},
+ lead:'A pentatônica atravessando o braço só com os dedos 1 e 3. Subindo, deslize com o 3 até a última nota da corda; descendo, deslize com o 1.'},
 pg:{name:'Penta forma 1 em Sol',s:[[3,6],[3,5],[3,5],[3,5],[3,6],[3,6]],root:7,noimp:1,
  lead:'O mesmo desenho da forma 1, só que começando na casa 3: agora é a pentatônica de Sol menor. Mudou a casa, mudou o tom.'},
-aC:{name:'Arpejo de Dó maior',s:[[],[3],[2,5],[5],[5,8],[8]],root:0,arp:1,noimp:1,
- _fg:{'1_3':2,'2_2':1,'2_5':4,'3_5':4,'4_5':1,'4_8':4,'5_8':4},
- lead:'Arpejo é o acorde tocado uma nota de cada vez. Aqui só existem Dó, Mi e Sol, em duas oitavas.'},
+aC:{name:'Arpejo de Dó maior',s:[[],[3,7],[5],[5],[5],[3,8]],root:0,arp:1,noimp:1,
+ _fg:{'1_3':1,'1_7':4,'2_5':2,'3_5':2,'4_5':2,'5_3':1,'5_8':4},
+ lead:'Arpejo é o acorde tocado uma nota de cada vez: Dó, Mi e Sol, em duas oitavas. As três notas da casa 5 são com o dedo 2, rolando de uma corda para a outra.'},
 aAm:{name:'Arpejo de Lá menor',s:[[5,8],[7],[7],[5],[5],[5,8]],root:9,arp:1,noimp:1,
  lead:'Só Lá, Dó e Mi, as notas do acorde de Lá menor, dentro da forma 1 da pentatônica.'},
-tC:{name:'Tríades de Dó',s:[[],[],[],[5,9,12],[5,8,13],[3,8,12]],root:0,arp:1,noimp:1,
+tC:{name:'Tríades de Dó',nofg:1,s:[[],[],[],[5,9,12],[5,8,13],[3,8,12]],root:0,arp:1,noimp:1,
  ord:[[3,5],[4,5],[5,3],[3,9],[4,8],[5,8],[3,12],[4,13],[5,12]],_fg:{'3_5':3,'4_5':4,'5_3':1,'3_9':2,'4_8':1,'5_8':1,'3_12':1,'4_13':2,'5_12':1},
  lead:'Dó em 3 lugares do braço (as inversões). Toque cada desenho e escute.'},
-tAm:{name:'Tríades de Lá menor',s:[[],[],[],[5,9,14],[5,10,13],[5,8,12]],root:9,arp:1,noimp:1,
+tAm:{name:'Tríades de Lá menor',nofg:1,s:[[],[],[],[5,9,14],[5,10,13],[5,8,12]],root:9,arp:1,noimp:1,
  ord:[[3,5],[4,5],[5,5],[3,9],[4,10],[5,8],[3,14],[4,13],[5,12]],_fg:{'3_5':1,'4_5':1,'5_5':1,'3_9':2,'4_10':3,'5_8':1,'3_14':3,'4_13':2,'5_12':1},
  lead:'Lá menor nas cordas 3, 2 e 1, em três lugares do braço. Escute: o som do acorde é o mesmo, só muda a altura.'},
 b1:{name:'Escala blues forma 1',s:[[5,8],[5,6,7],[5,7],[5,7,8],[5,8],[5,8]],root:9,nw:[3],fam:'p',fl:1,
@@ -542,14 +567,14 @@ const pk=p=>p.join('-');
 const $=id=>document.getElementById(id);
 
 /* ---------- estado ---------- */
-function blank(){return {v:2,name:'',pin:'',block:1,xp:[],sess:{},play:{},goal:20,goalHit:{},forms:{},progs:{},quiz:{},seen:{},tech:{},lv:{1:today()},quizDay:{},sndTip:0,streakSeen:'',fgView:1,tun:'pad',treino:{},xc:{},gi:{},prizes:{week:'Escolher o jantar de sexta',1:'Palhetas novas',2:'Uma música à escolha para aprender',3:'Um jogo de cordas novo',4:'Prêmio grande combinado com a família',5:'Uma correia nova',6:'Um passeio à escolha',7:'Uma música à escolha para aprender',8:'Prêmio grande combinado com a família'},log:[],upd:0}}
+function blank(){return {v:2,name:'',pin:'',block:1,xp:[],sess:{},play:{},goal:20,goalHit:{},forms:{},progs:{},quiz:{},seen:{},tech:{},lv:{1:today()},quizDay:{},sndTip:0,streakSeen:'',fgView:1,tun:'pad',treino:{},xc:{},gi:{},prizes:{week:'Escolher o jantar de sexta',1:'Palhetas novas',2:'Uma música à escolha para aprender',3:'Um jogo de cordas novo',4:'Prêmio grande combinado com a família',5:'Uma correia nova',6:'Um passeio à escolha',7:'Uma música à escolha para aprender',8:'Prêmio grande combinado com a família'},log:[],upd:0,grp:null,pinH:null,pinOld:null}}
 let S=blank();
 /* Campos novos dentro de objetos (ex.: prêmios dos níveis 5 a 8) entram sem apagar o que já foi salvo. */
 function fixS(){const b=blank();S.prizes=Object.assign({},b.prizes,S.prizes||{});S.xc=S.xc||{};S.gi=S.gi||{}}
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
 fixS();
 let docRef=null,remoteOk=false,pushT=null,chain=Promise.resolve();
-function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}grpPushSoon();
  if(docRef&&remoteOk){clearTimeout(pushT);pushT=setTimeout(()=>{const body={state:JSON.stringify(S),upd:S.upd};chain=chain.then(()=>docRef.set(body)).catch(()=>{})},1500)}}
 (async()=>{try{
  if(!window.claude||!window.claude.use)return;
@@ -608,7 +633,7 @@ function reqs(b){const B=BLOCKS[b-1];const n=daysIn(b);const r=[{t:'Dias de trei
    - escala maior mais larga: um dedo por casa na janela principal; nota fora dela é alcançada esticando o 1 ou o 4,
      e se isso der dois dedos iguais na mesma corda, a mão desloca uma casa naquela corda.
    "Dó maior numa corda" não tem dedos fixos (a mão anda pela corda). */
-function fingersOf(f){if(f.easy)return null;if(f._fg)return f._fg;const all=f.s.flat(),lo=Math.min(...all),hi=Math.max(...all),out={};
+function fingersOf(f){if(f.easy||f.nofg)return null;if(f._fg)return f._fg;const all=f.s.flat(),lo=Math.min(...all),hi=Math.max(...all),out={};
  if(!f.nw&&hi-lo>3){f.s.forEach((frs,si)=>{const m=Math.min(...frs);frs.forEach(fr=>out[si+'_'+fr]=fr===m?1:3)});return f._fg=out}
  let a=lo,best=-1;for(let x=lo;x<=hi-3;x++){const c=all.filter(fr=>fr>=x&&fr<=x+3).length;if(c>best){best=c;a=x}}
  f.s.forEach((frs,si)=>{let g=frs.map(fr=>Math.max(1,Math.min(4,fr-a+1)));
@@ -620,6 +645,11 @@ function fretSVG(f,showFg){const fg=showFg?fingersOf(f):null;const all=f.s.flat(
  for(let i=0;i<6;i++){const y=T+i*G;g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--muted)" stroke-width="${1+i*.35}"/><text x="${L-13}" y="${y+4}" font-size="12" text-anchor="middle" fill="var(--muted)" font-weight="700">${SNM(5-i)}</text>`}
  for(let k=0;k<=n;k++){const x=L+k*fw;g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${T+G*5}" stroke="var(--muted)" stroke-width="${a+k===0?5:1.5}"/>`;
   if(k<n)g+=`<text x="${x+fw/2}" y="${T+G*5+30}" font-size="13" font-weight="700" text-anchor="middle" fill="var(--muted)">${a+k+1}</text>`}
+ if(fg){const X=fr=>L+(fr-a-.5)*fw,Y=si=>T+(5-si)*G;
+  f.s.forEach((frs,si)=>{for(let k=1;k<frs.length;k++)if(fg[si+'_'+frs[k]]&&fg[si+'_'+frs[k]]===fg[si+'_'+frs[k-1]])g+=`<line x1="${X(frs[k-1])}" x2="${X(frs[k])}" y1="${Y(si)}" y2="${Y(si)}" stroke="var(--ink)" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>`});
+  const fr0=f.arp?[...new Set(f.s.flat())]:[];fr0.forEach(fr=>{let run=[];for(let si=0;si<=6;si++){const ok=si<6&&f.s[si].includes(fr)&&fg[si+'_'+fr];
+   if(ok&&run.length&&fg[si+'_'+fr]!==fg[run[0]+'_'+fr]){if(run.length>1)g+=`<rect x="${X(fr)-14}" y="${Y(run[run.length-1])-14}" width="28" height="${Y(run[0])-Y(run[run.length-1])+28}" rx="14" fill="var(--ink)" opacity=".85"/>`;run=[]}
+   if(ok)run.push(si);else{if(run.length>1)g+=`<rect x="${X(fr)-14}" y="${Y(run[run.length-1])-14}" width="28" height="${Y(run[0])-Y(run[run.length-1])+28}" rx="14" fill="var(--ink)" opacity=".85"/>`;run=[]}}})}
  f.s.forEach((frs,si)=>{const y=T+(5-si)*G;frs.forEach(fr=>{const pc=(OPEN[si]+fr)%12;const x=L+(fr-a-.5)*fw;const rt=pc===f.root,nw=f.nw&&f.nw.includes(pc);
   g+=`<g class="fd" id="fd${si}_${fr}"><circle cx="${x}" cy="${y}" r="13.5" fill="${rt?'var(--pri)':nw?'#dbe4ff':'var(--ink)'}"/><text x="${x}" y="${y+4.5}" font-size="13" font-weight="700" text-anchor="middle" fill="${nw?'#364fc7':'var(--bg)'}" ${fg?'font-size="15" font-weight="800"':''}>${fg?fg[si+'_'+fr]:f.fl?LTF[pc]:NOTES[pc]}</text></g>`})});
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(f.name)}">${g}</svg>`}
@@ -658,6 +688,11 @@ const I={user:'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" st
  scale:'<path d="M4 19h3.5v-5H4zM10.25 19h3.5v-9h-3.5zM16.5 19H20V5h-3.5z" fill="currentColor"/>',
  chord:'<rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.7 3v18M14.3 3v18M5 9h14M5 15h14" stroke="currentColor" stroke-width="1.5"/><circle cx="9.7" cy="12" r="2.4" fill="currentColor"/><circle cx="14.3" cy="6" r="2.4" fill="currentColor"/>',
  quiz:'<path d="M9 9a3 3 0 1 1 4.2 2.8c-.8.3-1.2 1-1.2 1.8V15M12 18.6v.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+ clock:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+ ref:'<path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+ crown:'<path d="M4 18h16M5 16 3.5 7.5l5 3.5L12 5l3.5 6 5-3.5L19 16z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+ share:'<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+ down:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
  trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 20h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
  tec:'<path d="M3 15c3 0 3-7 6-7s3 7 6 7 3-7 6-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>',
  lock:'<rect x="6" y="11" width="12" height="9" rx="2" fill="currentColor"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/>',
@@ -907,13 +942,14 @@ function handHTML(){return `<div class="card" style="text-align:center"><h2>Dedo
  <ul class="fgl">${[1,2,3,4].map(n=>`<li><b>${n}</b>${FGN[n]}</li>`).join('')}</ul>
  <p class="muted" style="margin:12px 0 0">O número na bolinha diz qual dedo aperta aquela casa. O polegar fica sem número.</p>
  <div class="row"><button class="btn main full" data-act="close">Entendi</button></div></div>`}
-function roTxt(n,pre){if(!n)return '';const[si,fr]=n;return `<b>${NOTES[(OPEN[si]+fr)%12]}</b><small>${pre?pre+'<br>':''}corda ${6-si} · ${fr?'casa '+fr:'solta'}</small>`}
+const FGL='Número = dedo da mão esquerda. ';const fgLeg=f=>'Número = dedo da mão esquerda'+(f.arp?' (barra = o mesmo dedo rolando de uma corda para a outra)':f.s.some((x,si)=>x.length>2)&&f._fg?' (traço = escorregue o dedo)':'')+'. ';
+function roTxt(n,pre){if(!n)return '';const[si,fr]=n,pc=(OPEN[si]+fr)%12,F0=P&&P.form?FM(P.form):null;return `<b class="${F0&&F0.root!==pc?'nr':''}">${NOTES[pc]}</b><small>${pre?pre+'<br>':''}corda ${6-si} · ${fr?'casa '+fr:'solta'}</small>`}
 function fgOn(f){return !!(S.fgView&&fingersOf(f))}
 function fgBar(f){return fingersOf(f)?`<div class="fgt"><div class="fgs" role="group" aria-label="Mostrar nas bolinhas"><button class="${S.fgView?'':'on'}" data-act="fgv" data-arg="0" aria-label="Notas" title="Notas"><i>A</i></button><button class="${S.fgView?'on':''}" data-act="fgv" data-arg="1" aria-label="Dedos" title="Dedos"><svg viewBox="0 0 24 24">${I.hand}</svg></button></div><button class="help" data-act="hand" aria-label="Quais são os dedos?">?</button></div>`:''}
 function playerHTML(){if(P.kind==='scale'){const f=FM(P.form);
   return `<div class="pl"><div class="ci" id="ci"></div><div class="ro"><div class="ro1" id="ro1">${P.demo?'<small>Olhe e escute</small>':roTxt(P.seq[0],'primeira nota')}</div>${fgBar(f)}</div><div class="ro2" id="ro2">${P.laps===Infinity?'':'Volta 1 de '+P.laps}</div>
   <div class="fb" id="fb">${fretSVG(f,fgOn(f))}</div><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
-  <p class="muted" id="fgleg">${fgOn(f)?'Número = dedo da mão esquerda. ':''}Laranja = ${PTN[f.root]} (${NOTES[f.root]}), a tônica.${f.nw?' Azul claro = '+(f.nw.includes(3)?'Mi♭, a "blue note": toque e siga para a vizinha.':f.nw.map(x=>PTN[x]).join(' e ')+', as notas que a pentatônica não tem.'):''} e = corda 1 (Mi agudo), em cima.</p></div>`}
+  <p class="muted" id="fgleg">${fgOn(f)?fgLeg(f):''}Laranja = ${PTN[f.root]} (${NOTES[f.root]}), a tônica.${f.nw?' Azul claro = '+(f.nw.includes(3)?'Mi♭, a "blue note": toque e siga para a vizinha.':f.nw.map(x=>PTN[x]).join(' e ')+', as notas que a pentatônica não tem.'):''} e = corda 1 (Mi agudo), em cima.</p></div>`}
  if(P.kind==='chord'){const p=P.prog;
   return `<div class="pl"><div class="ci" id="ci"></div><div class="cg"><div class="curc"><div class="cn" id="cn">${esc(p[0])}</div><div id="cd">${chordSVG(p[0])}</div></div>
   <div class="nxc" id="nxc"><span class="muted" style="margin:0">próximo</span><b id="nn">${esc(p[1%p.length])}</b><div id="nd">${chordSVG(p[1%p.length])}</div><span class="nt" id="nt">troca em ${P.beats}</span></div></div>
@@ -1255,14 +1291,127 @@ function vQuizQ(){const Q=UI.les.quiz,q=Q.qs[Q.i];let top='';
  const opts=q.opts.map((o,j)=>{const cls=Q.ans===null?'':o===q.a?'right':j===Q.ans?'wrong':'';return `<button class="opt ${cls}" data-act="qans" data-arg="${j}" ${Q.ans!==null?'disabled':''}>${q.type==='shape'?chordSVG(o):esc(o)}</button>`}).join('');
  return `<p class="muted" style="margin-top:14px">Pergunta ${Q.i+1} de 10</p><h2 style="margin-top:4px">${esc(q.q)}</h2>${top}<div class="opts ${q.type==='shape'||q.type==='dia'?'g2':''}">${opts}</div>`}
 
+/* ---------- Disputa: ranking entre amigos (Firebase, opcional) ----------
+   O app continua 100% sem internet; o Firebase só é carregado quando há disputa (S.grp) ou convite.
+   Banco: g/{código} = {own: uid do coordenador, ph: senha embaralhada, out: [uids tirados]}
+          g/{código}/m/{uid} = placar de cada participante. Regras em docs/firestore.rules. */
+const FB={apiKey:"AIzaSyAAWEjmRDE-fV6d82fF7vqBZyzyxyobvVw",authDomain:"trilha-guitarra.firebaseapp.com",projectId:"trilha-guitarra",
+ storageBucket:"trilha-guitarra.firebasestorage.app",messagingSenderId:"568408188261",appId:"1:568408188261:web:3f426c990893ad3311ad8c"};
+const FBV='https://www.gstatic.com/firebasejs/10.12.2/';
+const APPURL='https://fcaredes.github.io/guitarquest/';
+let fbP=null;
+function fbGet(){if(fbP)return fbP;
+ fbP=(async()=>{const [a,au,fs]=await Promise.all([import(FBV+'firebase-app.js'),import(FBV+'firebase-auth.js'),import(FBV+'firebase-firestore-lite.js')]);
+  const app=a.initializeApp(FB),auth=au.getAuth(app),db=fs.getFirestore(app);
+  let u=await new Promise(r=>{const off=au.onAuthStateChanged(auth,x=>{off();r(x)})});
+  if(!u)u=(await au.signInAnonymously(auth)).user;
+  return {fs,db,uid:u.uid}})();
+ fbP.catch(()=>{fbP=null});return fbP}
+async function hpin(salt,p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+/* A senha do coordenador: no aparelho dele fica S.pin; nos convidados, só a versão embaralhada (S.pinH). */
+async function pinCheck(v){if(S.pinH&&!(S.grp&&S.grp.own))return (await hpin(S.pinH.s,v))===S.pinH.h;return v===S.pin}
+const GCH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const gCode=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(x=>GCH[x%GCH.length]).join('');
+const inviteURL=id=>APPURL+'?d='+id;
+const weekMin=()=>Object.keys(S.play).filter(k=>k>=weekStart(new Date())).reduce((a,k)=>a+S.play[k],0)/60|0;
+function myStats(){return {name:(S.name||'Guitarrista').slice(0,30),wk:weekStart(new Date()),xpw:weekXP(),xp:xpTotal(),minw:weekMin(),
+ mint:Math.floor((S.play[today()]||0)/60),st:streak(),lv:Math.min(S.block,BLOCKS.length),upd:Date.now(),goal:S.goal}}
+let gPushT=null;
+function grpPushSoon(){if(!S.grp)return;clearTimeout(gPushT);gPushT=setTimeout(grpPush,4000)}
+async function grpPush(){if(!S.grp||!navigator.onLine)return;try{const f=await fbGet();
+ await f.fs.setDoc(f.fs.doc(f.db,'g',S.grp.id,'m',f.uid),myStats())}catch(e){if(String(e&&e.code).includes('permission'))grpGone()}}
+function pinBack(){if(S.pinOld){S.pin=S.pinOld;S.pinOld=null;S.pinH=null}}
+function grpGone(){S.grp=null;pinBack();UI.dsp=null;save();if(UI.view==='disputa'){UI.view='eu'}render();toastMsg('Você não está mais na disputa.')}
+function toastMsg(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+const DKEY='trilha-disputa';
+function dCache(){try{return JSON.parse(localStorage.getItem(DKEY)||'null')}catch(e){return null}}
+async function grpLoad(){if(!S.grp)return;UI.dsp=Object.assign(UI.dsp||{},{busy:1});render();
+ try{const f=await fbGet();await grpPush();
+  const qs=await f.fs.getDocs(f.fs.collection(f.db,'g',S.grp.id,'m'));const list=[];qs.forEach(d=>list.push(Object.assign({uid:d.id},d.data())));
+  const c={id:S.grp.id,me:f.uid,list,at:Date.now()};try{localStorage.setItem(DKEY,JSON.stringify(c))}catch(e){}
+  UI.dsp={data:c}}catch(e){UI.dsp={data:dCache(),err:navigator.onLine?'Não deu para atualizar agora.':'Sem internet: mostrando o último placar.'}}
+ if(UI.view==='disputa'||UI.view==='pais')render()}
+/* placar de um participante, já ajustado: semana velha conta zero, sequência parada conta zero */
+function dRow(m){const wk=weekStart(new Date()),y=new Date();y.setDate(y.getDate()-1);const yd=dstr(y),ud=dstr(new Date(m.upd||0));
+ const cur=m.wk===wk;return {name:m.name||'?',uid:m.uid,xpw:cur?m.xpw|0:0,minw:cur?m.minw|0:0,st:ud>=yd?m.st|0:0,xp:m.xp|0,lv:m.lv|0,today:ud===today()?m.mint|0:0,goal:m.goal||20}}
+const DSORT={xpw:['XP da semana','XP'],minw:['Minutos da semana','min'],st:['Dias seguidos','dias'],xp:['XP total','XP']};
+function vDisputa(){const D=UI.dsp||(UI.dsp={data:dCache(),first:1}),c=(D.data&&D.data.id===(S.grp&&S.grp.id))?D.data:null,k=UI.dsort||'xpw';
+ if(D.first){D.first=0;setTimeout(grpLoad,0)}
+ const rows=c?c.list.map(dRow).sort((a,b)=>b[k]-a[k]||(b.uid===c.me)-(a.uid===c.me)||a.name.localeCompare(b.name)):[];
+ let pos=0;rows.forEach((r,i)=>{if(i===0||rows[i-1][k]!==r[k])pos=i+1;r.pos=pos});
+ const zero=rows.length&&rows.every(r=>!r[k]);
+ const wd=(new Date().getDay()+6)%7,left=7-wd;
+ const list=rows.map(r=>{const me=c&&r.uid===c.me,lead=r.pos===1&&r[k]>0,pc=Math.min(100,Math.round(r.today/Math.max(1,r.goal)*100));
+  return `<li class="rk${me?' me':''}${lead?' lead':''}"><span class="rkp">${lead?svgI('crown'):r.pos}</span><div class="rkn"><b>${esc(r.name)}${me?' <small>(você)</small>':''}</b>
+  <span>${svgI('bolt')}${r.xpw} XP · ${svgI('clock')}${r.minw} min · ${svgI('flame')}${r.st} ${r.st===1?'dia':'dias'} · nível ${r.lv}</span>
+  <span class="rkm"><i class="rkbar"><u class="${pc>=100?'full':''}" style="width:${pc}%"></u></i>hoje ${r.today}/${r.goal} min</span></div><span class="rkv">${r[k]}<small>${DSORT[k][1]}</small></span></li>`}).join('');
+ const sub=zero?'Ninguém pontuou ainda. Faça uma lição e saia na frente!':k==='xpw'||k==='minw'?`Termina no domingo${left===1?': é hoje!':' (faltam '+left+' dias, contando hoje)'}. Na segunda zera.`:k==='st'?'Quem treina todo dia sobe aqui. Domingo não quebra a sequência.':'Tudo o que cada um já juntou.';
+ return `<div class="wrap"><div class="dhead"><h1>Disputa</h1><button class="dref" data-act="dload" aria-label="Atualizar placar" ${D.busy?'disabled':''}>${svgI('ref')}</button>${c?`<small>${D.busy?'atualizando…':'às '+new Date(c.at).toTimeString().slice(0,5)}</small>`:''}</div>
+ <p class="muted dsub">${sub}</p>
+ <div class="hs dso">${Object.keys(DSORT).map(x=>`<button class="${x===k?'on':''}" data-act="dsort" data-arg="${x}">${DSORT[x][0]}</button>`).join('')}</div>
+ ${D.err?`<p class="muted">${esc(D.err)}</p>`:''}
+ ${c?`<ul class="rks">${list}</ul>`:`<div class="card"><p class="muted">${D.busy?'Buscando o placar…':'Ainda sem placar.'}</p></div>`}
+ </div><div class="cont"><div><button class="btn main full" data-act="go" data-arg="home">Treinar agora</button></div></div>`}
+/* tela do convite: abre pelo link ?d=CÓDIGO. Instala o app e entra só com o nome. */
+let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(UI.inv)render()});
+const isStand=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function vJoin(){const code=UI.inv,J=UI.join||{},st=isStand(),ios=isIOS();
+ const wa=`<li>Se abriu dentro do WhatsApp, toque em <b>⋮</b> (ou no ícone de bússola) e escolha <b>Abrir no ${ios?'Safari':'Chrome'}</b>.</li>`;
+ const inst=st?'':ios?`<div class="card"><h3>Instale o app</h3><ol class="ios">${wa}<li>No Safari, toque em <b>Compartilhar</b> ${svgI('share')} embaixo.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Abra a Trilha pelo ícone novo e toque em <b>Tenho um código</b>: <b>${code}</b>.</li></ol></div>`
+  :`<div class="card"><h3>1. Instale o app</h3><p class="muted">Ele fica na tela do celular e funciona sem internet.</p>${bip?`<div class="row"><button class="btn" data-act="install">${svgI('down')}Instalar o app</button></div>`:`<ol class="ios">${wa}<li>No Chrome, toque no menu <b>⋮</b> em cima.</li><li>Escolha <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).</li></ol>`}</div>`;
+ const askName=st||!ios||J.here;
+ return `<div class="wrap"><div class="jhero">${mascot('cheer',92)}<h1>Disputa de guitarra</h1><p>Você foi convidado para treinar junto. Quem tocar mais na semana fica no topo!</p><div class="jcode">Código <b>${code}</b></div></div>
+ ${inst}${askName?`<div class="card"><h3>${inst?'2. ':''}Seu nome</h3><label for="jname">Como você quer aparecer no placar</label><input id="jname" maxlength="30" autocomplete="off" placeholder="Ex.: Pedro" value="${esc(S.name||'')}">
+ <p class="muted" style="font-size:14px">A senha da Área do coordenador passa a ser a de quem criou a disputa.</p>${J.err?`<div class="err">${esc(J.err)}</div>`:''}</div>
+ <div class="row jact"><button class="btn main full" data-act="join" ${J.busy?'disabled':''}>${J.busy?'Entrando…':'Entrar na disputa'}</button><button class="btn full" data-act="joinno">Agora não</button></div>`
+ :`<div class="row jact"><button class="btn full" data-act="joinhere">Entrar sem instalar</button><button class="btn full" data-act="joinno">Agora não</button></div>`}</div>`}
+async function doJoin(){const n=$('jname').value.trim().slice(0,30);if(!n){UI.join={err:'Escreva seu nome.'};render();return}
+ UI.join={busy:1};render();
+ try{const f=await fbGet();const g=await f.fs.getDoc(f.fs.doc(f.db,'g',UI.inv));if(!g.exists()){UI.join={err:'Código não encontrado. Confira o link com quem te convidou.'};render();return}
+  const gd=g.data();const own=gd.own===f.uid;
+  S.name=n;if(!own){if(S.pin&&S.pin!=='#'&&!S.pinH)S.pinOld=S.pin;S.pinH=gd.ph;if(!S.pin)S.pin='#'}
+  if(!S.lv||!Object.keys(S.lv).length)S.lv={1:today()};
+  S.grp={id:UI.inv,own:own?1:0};save();await grpPush();
+  UI.inv=null;UI.join=null;UI.dsp=null;UI.view='disputa';invDone();render()}
+ catch(e){UI.join={err:navigator.onLine?'Não deu para entrar agora. Tente de novo.':'Precisa de internet para entrar na disputa.'};render()}}
+async function grpCreate(){const m=$('gmsg');m.textContent='Criando…';
+ try{const f=await fbGet();const id=gCode(),s=gCode();
+  await f.fs.setDoc(f.fs.doc(f.db,'g',id),{own:f.uid,ph:{s,h:await hpin(s,S.pin)},out:[],t:Date.now()});
+  S.grp={id,own:1};save();await grpPush();UI.dsp=null;render()}catch(e){m.textContent=navigator.onLine?'Não deu para criar agora. Tente de novo.':'Precisa de internet para criar a disputa.'}}
+async function grpKick(uid){try{const f=await fbGet();
+ await f.fs.updateDoc(f.fs.doc(f.db,'g',S.grp.id),{out:f.fs.arrayUnion(uid)});await f.fs.deleteDoc(f.fs.doc(f.db,'g',S.grp.id,'m',uid));grpLoad()}catch(e){toastMsg('Não deu para tirar agora.')}}
+async function grpLeave(){try{const f=await fbGet();await f.fs.deleteDoc(f.fs.doc(f.db,'g',S.grp.id,'m',f.uid))}catch(e){}S.grp=null;pinBack();UI.dsp=null;try{localStorage.removeItem(DKEY)}catch(e){}save();render()}
+async function grpRepin(){if(!S.grp||!S.grp.own)return;try{const f=await fbGet();const s=gCode();await f.fs.updateDoc(f.fs.doc(f.db,'g',S.grp.id),{ph:{s,h:await hpin(s,S.pin)}})}catch(e){}}
+/* cartão da disputa na Área do coordenador */
+function grpCard(){if(!S.grp)return `<div class="card"><h3>Disputa</h3><p class="muted">Crie uma disputa e mande o link para quem treina guitarra também. Cada um instala o app, digita só o nome e entra no placar. A sua senha vai junto: só você aprova as provas e mexe nesta área.</p>
+ <div class="row"><button class="btn main" data-act="gcreate">Criar disputa</button></div><p id="gmsg" class="muted"></p></div>`;
+ if(!S.grp.own)return `<div class="card"><h3>Disputa</h3><p class="muted">Este celular está na disputa <b>${S.grp.id}</b>.</p><div class="row"><button class="btn" data-act="gleave">Sair da disputa</button></div></div>`;
+ const D=UI.dsp||(UI.dsp={data:dCache(),first:1});if(D.first){D.first=0;setTimeout(grpLoad,0)}const c=D.data&&D.data.id===S.grp.id?D.data:null;
+ const mem=c?c.list.map(m=>`<li><span>${esc(m.name||'?')}</span>${m.uid===c.me?'<small class="muted">você</small>':`<button class="btn gk" data-act="gkickask" data-arg="${m.uid}">Tirar</button>`}</li>`).join(''):'<li><span class="muted">Carregando…</span></li>';
+ return `<div class="card"><h3>Disputa</h3><p class="muted">Mande este link pelo WhatsApp. Quem abrir instala o app e entra só com o nome.</p>
+ <div class="jcode" style="margin-top:10px">Código <b>${S.grp.id}</b></div><div class="glink">${inviteURL(S.grp.id)}</div><div class="row jact"><button class="btn main full" data-act="gshare">${svgI('share')}Mandar convite</button><button class="btn full" data-act="gcopy">Copiar link</button></div><p id="gmsg" class="muted"></p>
+ <h3 style="margin-top:14px">Participantes</h3><ul class="gmem">${mem}</ul></div>`}
+async function grpShare(){const url=inviteURL(S.grp.id),text='Bora treinar guitarra! Entra na nossa disputa na Trilha da Guitarra: ';
+ if(navigator.share){try{await navigator.share({title:'Disputa de guitarra',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ location.href='https://wa.me/?text='+encodeURIComponent(text+url)}
+/* convite pelo link */
+const IKEY='trilha-convite';
+(()=>{const m=location.search.match(/[?&]d=([A-Z0-9]{6})/i);let c=m?m[1].toUpperCase():null;try{if(c)localStorage.setItem(IKEY,c);else c=localStorage.getItem(IKEY)}catch(e){}
+ if(c&&!(S.grp&&S.grp.id===c))UI.inv=c;else if(c){try{localStorage.removeItem(IKEY)}catch(e){}}})();
+const invDone=()=>{try{localStorage.removeItem(IKEY);history.replaceState(null,'',location.pathname)}catch(e){}};
+if(S.grp)setTimeout(grpPush,3000);
+addEventListener('online',()=>{if(S.grp)grpPushSoon()});
+
 /* ---------- telas ---------- */
-function nav(){const v=['home','prac','tuner','eu'],l=['Trilha','Praticar','Afinador','Eu'],ic=['home','play','tuner','user'];
+function nav(){const v=['home','prac','tuner','eu'],l=['Trilha','Praticar','Afinador','Eu'],ic=['home','play','tuner','user'];if(S.grp){v.splice(3,0,'disputa');l.splice(3,0,'Disputa');ic.splice(3,0,'trophy')}
  $('nav').innerHTML=S.pin&&!UI.les&&!(UI.view==='prac'&&UI.pfull)?v.map((k,i)=>`<button class="${UI.view===k||(k==='home'&&UI.view==='prova')||(k==='prac'&&UI.view==='techs')||(k==='eu'&&UI.view==='pais')?'on':''}" data-act="go" data-arg="${k}">${svgI(ic[i])}${l[i]}</button>`).join(''):''}
 function vSetup(){return `<div class="wrap"><div class="card" style="margin-top:24px"><h2>Trilha da Guitarra</h2><p>Esta parte é para o coordenador (quem acompanha e aprova as provas). A senha aprova as provas de nível e protege os prêmios.</p>
  <label for="sname">Nome do guitarrista</label><input id="sname" autocomplete="off">
  <label for="spin">Senha do coordenador (4 a 6 números)</label><input id="spin" type="password" inputmode="numeric" maxlength="6">
  <label for="spin2">Repita a senha</label><input id="spin2" type="password" inputmode="numeric" maxlength="6">
- <div id="serr" class="err"></div><div class="row"><button class="btn main" data-act="setup">Começar a trilha</button></div></div></div>`}
+ <div id="serr" class="err"></div><div class="row"><button class="btn main" data-act="setup">Começar a trilha</button></div></div>
+ <div class="card"><h3>Recebeu um convite?</h3><p class="muted">Se alguém te chamou para uma disputa, entre com o código. A senha do coordenador vem junto.</p><div class="row"><button class="btn" data-act="hascode">${svgI('trophy')}Tenho um código</button></div></div></div>`}
 function vHome(){const t=today(),wx=weekXP(),m=minsToday(),nx=nextNode();const OFF=[0,52,84,52,0,-52,-84,-52];let html='',idx=0;
  BLOCKS.forEach((B,i)=>{const n=i+1,lock=n>S.block;const ns=nodesOf(n);const cur=n===S.block?ns.findIndex(x=>!x.done):-1;
   const nd=ns.filter(x=>x.done).length;html+=`<section><div class="unit ${lock?'lock':''}" style="--c:${UCOL[i]}"><h2>Nível ${n} · ${B.t}</h2><p>${B.d}</p>${lock?'':`<div class="up"><div class="upb"><i style="width:${Math.round(100*nd/ns.length)}%"></i></div><span>${nd} de ${ns.length}</span></div>`}</div><div class="path">`;
@@ -1457,7 +1606,7 @@ function vEu(){const xp=xpTotal(),ri=rankOf(xp),nx=RANKS[ri+1],p=nx?(xp-RANKS[ri
   return `<div class="eubr${i===near?' near':''}">${badgeSVG(b,tier,i)}<div><b>${b.n}${i===near?'<em>quase lá!</em>':''}</b><small>${done?`Completa! ${v} ${b.u}`:`Próximo: ${goal} ${goal===1&&b.u1?b.u1:b.u}`}</small><div class="bar" style="--bc:${b.c}"><i style="width:${Math.round(100*Math.min(1,v/goal))}%" class="${v?'':'z'}"></i></div><small class="eubn">${Math.min(v,goal)}/${goal}</small></div></div>`}).join('')}</div>
  <h2 class="eut">Minhas técnicas <span>${Object.keys(S.tech).length} de ${tk.length}</span></h2>
  <div class="eutc">${tk.filter(k=>S.tech[k]).map(k=>`<span class="on"><svg viewBox="0 0 24 24">${I.check}</svg>${esc(TECHS[k].short||TECHS[k].name)}</span>`).join('')}${tk.length-Object.keys(S.tech).length?`<button class="more" data-act="go" data-arg="techs">+${tk.length-Object.keys(S.tech).length} para descobrir</button>`:''}</div>
- <button class="btn full eupa" data-act="go" data-arg="pais">${svgI('lock')}Área do coordenador</button>
+ ${S.grp?'':`<button class="btn full eupa" data-act="hascode">${svgI('trophy')}Entrar numa disputa com código</button>`}<button class="btn full eupa" data-act="go" data-arg="pais">${svgI('lock')}Área do coordenador</button>
  </div></div>`}
 
 function vPais(){const back='<button class="back" data-act="go" data-arg="eu">‹ Voltar</button>';if(!UI.parent)return `<div class="wrap">${back}<div class="card" style="margin-top:24px"><h2>Área do coordenador</h2><p class="muted">Prêmios, meta diária, senha e cópia de segurança.</p><div class="row"><button class="btn main" data-act="unlockpais">Entrar com a senha</button></div></div></div>`;
@@ -1465,10 +1614,11 @@ function vPais(){const back='<button class="back" data-act="go" data-arg="eu">�
  const last7=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=dstr(d);return `<li><b>${Math.floor((S.play[k]||0)/60)}</b><span>${['dom','seg','ter','qua','qui','sex','sáb'][d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)}: minutos tocando</span></li>`}).join('');
  return `<div class="wrap">${back}<h1 style="font-size:32px;padding-top:4px">Área do coordenador</h1>
  <div class="card"><h3>Últimos 7 dias</h3><ul class="check">${last7}</ul></div>
+ ${grpCard()}
  <div class="card"><h3>Ajustes</h3><label for="pgoal">Meta diária</label><select id="pgoal">${[10,15,20,30].map(v=>`<option value="${v}" ${S.goal===v?'selected':''}>${v} minutos tocando</option>`).join('')}</select>
  <label for="pw">Prêmio da semana (100 XP)</label><input id="pw" value="${esc(S.prizes.week)}">
  ${BLOCKS.map((_,i)=>i+1).map(n=>`<label for="p${n}">Prêmio do nível ${n}: ${BLOCKS[n-1].t}</label><input id="p${n}" value="${esc(S.prizes[n])}">`).join('')}
- <label for="pname">Nome</label><input id="pname" value="${esc(S.name)}"><label for="pnew">Nova senha (deixe vazio para manter)</label><input id="pnew" type="password" inputmode="numeric" maxlength="6">
+ <label for="pname">Nome</label><input id="pname" value="${esc(S.name)}">${S.pinH&&!(S.grp&&S.grp.own)?'<p class="muted">A senha é a do coordenador da disputa.</p><input id="pnew" type="hidden">':'<label for="pnew">Nova senha (deixe vazio para manter)</label><input id="pnew" type="password" inputmode="numeric" maxlength="6">'}
  <div class="row"><button class="btn main" data-act="savepais">Salvar</button></div><p id="pmsg" class="muted"></p></div>
  <div class="card"><h3>Últimos pontos</h3><ul class="check">${act||'<li><span class="muted">Nenhum treino ainda.</span></li>'}</ul></div>
  <div class="card"><h3>Cópia de segurança</h3><p class="muted">O progresso fica salvo neste aparelho${docRef?' e na conta Claude':''}. Copie o código e guarde para restaurar se trocar de celular.</p>
@@ -1477,7 +1627,7 @@ function vPais(){const back='<button class="back" data-act="go" data-arg="eu">�
  <div class="card"><h3>Outros</h3><div class="row"><button class="btn" data-act="skip" ${S.block>BLOCKS.length?'disabled':''}>Liberar próximo nível sem prova</button></div>
  <label for="rz">Para apagar tudo, digite APAGAR</label><input id="rz" autocomplete="off"><div class="row"><button class="btn" data-act="reset">Apagar progresso</button></div></div></div>`}
 function render(){let h;
- if(!S.pin)h=vSetup();else if(UI.les)h=vLesson();else h={home:vHome,prac:vPrac,prova:vProva,pais:vPais,eu:vEu,tuner:vTuner,techs:vTechs}[UI.view]();
+ if(UI.inv&&!UI.les)h=vJoin();else if(!S.pin)h=vSetup();else if(UI.les)h=vLesson();else{if(UI.view==='disputa'&&!S.grp)UI.view='eu';h={home:vHome,prac:vPrac,prova:vProva,pais:vPais,eu:vEu,tuner:vTuner,techs:vTechs,disputa:vDisputa}[UI.view]()}
  $('app').innerHTML=h;nav();if(UI.les&&!UI.les.done)renderAct();if(UI.sheet&&UI.view==='prac'&&UI.pfull&&!UI.les)modal(pracSheet())}
 
 /* ---------- modais ---------- */
@@ -1489,11 +1639,11 @@ function askPin(title,ok){pinOk=ok;modal(`<div class="card"><h2>${title}</h2><la
 
 /* ---------- ações ---------- */
 const A={
- go:v=>{M.stop();tunStop();if(v==='prac'){UI.pfull=false;UI.sheet=false}UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();if(v==='home')scrollCur();else window.scrollTo(0,0);if(v==='tuner')micStart();else maybeStreak()},
+ go:v=>{M.stop();tunStop();if((v==='disputa'||v==='pais')&&UI.dsp)UI.dsp.first=1;if(v==='prac'){UI.pfull=false;UI.sheet=false}UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();if(v==='home')scrollCur();else window.scrollTo(0,0);if(v==='tuner')micStart();else maybeStreak()},
  home:()=>{M.stop();const L=UI.les;UI.jd=L&&L.done?L.k:null;UI.les=null;UI.view='home';render();UI.jd=null;scrollCur();if(document.querySelector('.nw.pop'))setTimeout(maybeStreak,1500);else maybeStreak()},
  streak:()=>showStreak(false),
  fgv:v=>{S.fgView=+v;save();const f=FM(P.form);const fb=$('fb');if(fb){const run=fb.classList.contains('run');fb.innerHTML=fretSVG(f,fgOn(f));if(run)fb.classList.add('run')}
-  document.querySelectorAll('[data-act=fgv]').forEach(b=>b.classList.toggle('on',+b.dataset.arg===S.fgView));const lg=$('fgleg');if(lg)lg.innerHTML=lg.innerHTML.replace(/^Número = dedo da mão esquerda\. /,'').replace(/^/,S.fgView?'Número = dedo da mão esquerda. ':'')},
+  document.querySelectorAll('[data-act=fgv]').forEach(b=>b.classList.toggle('on',+b.dataset.arg===S.fgView));const lg=$('fgleg');if(lg)lg.innerHTML=lg.innerHTML.replace(/^Número = dedo[^.]*\. /,'').replace(/^/,S.fgView?(P&&P.form?fgLeg(FM(P.form)):FGL):'')},
  hand:()=>modal(handHTML()),
  node:k=>openNode(k),
  tnode:id=>openNode('t:'+id,'techs'),
@@ -1546,11 +1696,25 @@ const A={
  approve:()=>askPin('Aprovar a prova do nível '+S.block,()=>{const b=S.block;S.log.push({d:today(),b});S.block++;S.lv[S.block]=today();addXP(50,'Prova do nível '+b+' aprovada');save();
   UI.view='home';render();modal(`<div class="card cele" style="padding-top:20px">${mascot('cheer',120)}<div class="big">+50 XP</div><h2>Nível ${b} aprovado!</h2><p>Prêmio: ${esc(S.prizes[b])}</p><div class="row"><button class="btn main" data-act="close">Continuar</button></div></div>`);confetti()}),
  unlockpais:()=>askPin('Área do coordenador',()=>{UI.parent=true;render()}),
- pinok:()=>{const v=$('pinx').value;if(v!==S.pin){$('perr').textContent='Senha errada.';return}closeModal();const f=pinOk;pinOk=null;f&&f()},
+ pinok:async()=>{const v=$('pinx').value;if(!(await pinCheck(v))){$('perr').textContent='Senha errada.';return}closeModal();const f=pinOk;pinOk=null;f&&f()},
+ dsort:v=>{UI.dsort=v;render()},
+ dload:()=>grpLoad(),
+ install:async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch(e){}bip=null;render()},
+ join:()=>doJoin(),
+ joinno:()=>{UI.inv=null;UI.join=null;invDone();render()},
+ joinhere:()=>{UI.join={here:1};render()},
+ gcreate:()=>grpCreate(),
+ gleave:()=>grpLeave(),
+ gkickask:u=>{const c=UI.dsp&&UI.dsp.data,m=c&&c.list.find(x=>x.uid===u);UI.kick=u;modal(`<div class="card"><h2>Tirar ${esc(m?m.name:'')} da disputa?</h2><p class="muted">O progresso continua no celular dele. Para voltar, ele precisa de um convite novo.</p><div class="row"><button class="btn" data-act="close">Cancelar</button><button class="btn bad" data-act="gkick">Tirar</button></div></div>`)},
+ gkick:()=>{closeModal();if(UI.kick)grpKick(UI.kick);UI.kick=null},
+ gshare:()=>grpShare(),
+ gcopy:()=>{const m=$('gmsg'),t=inviteURL(S.grp.id);try{navigator.clipboard.writeText(t).then(()=>m.textContent='Link copiado.',()=>m.textContent=t)}catch(e){m.textContent=t}},
+ hascode:()=>{modal(`<div class="card"><h2>Código da disputa</h2><label for="jcode">As 6 letras e números do convite</label><input id="jcode" maxlength="6" autocomplete="off" style="text-transform:uppercase"><div id="jerr" class="err"></div><div class="row"><button class="btn" data-act="close">Cancelar</button><button class="btn main" data-act="codeok">Continuar</button></div></div>`);setTimeout(()=>{const i=$('jcode');i&&i.focus()},50)},
+ codeok:()=>{const c=$('jcode').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c)){$('jerr').textContent='O código tem 6 letras e números.';return}closeModal();UI.inv=c;UI.join=null;render()},
  close:closeModal,
  savepais:()=>{S.goal=Number($('pgoal').value)||20;S.prizes.week=$('pw').value.slice(0,80);BLOCKS.forEach((_,i)=>S.prizes[i+1]=$('p'+(i+1)).value.slice(0,80));
   S.name=$('pname').value.trim().slice(0,30);const np=$('pnew').value;
-  if(np&&!/^\d{4,6}$/.test(np)){$('pmsg').textContent='A nova senha precisa ter de 4 a 6 números.';return}if(np)S.pin=np;save();render();$('pmsg').textContent='Salvo.'},
+  if(np&&!/^\d{4,6}$/.test(np)){$('pmsg').textContent='A nova senha precisa ter de 4 a 6 números.';return}if(np){S.pin=np;S.pinH=null;grpRepin()}save();render();$('pmsg').textContent='Salvo.'},
  copybk:()=>{const t=$('bk').value,m=$('bmsg');try{navigator.clipboard.writeText(t).then(()=>m.textContent='Código copiado.',()=>{$('bk').select();m.textContent='Selecione e copie o código acima.'})}catch(e){m.textContent='Selecione e copie o código acima.'}},
  restore:()=>{const m=$('bmsg');try{const o=JSON.parse(decodeURIComponent(escape(atob($('rst').value.trim()))));if(!o||!o.pin||!o.xp)throw 0;S=Object.assign(blank(),o);save();render();toast('Progresso restaurado')}catch(e){m.textContent='Código inválido.'}},
  skip:()=>{if(S.block>BLOCKS.length)return;S.log.push({d:today(),b:S.block,skip:1});S.block++;S.lv[S.block]=today();save();render()},

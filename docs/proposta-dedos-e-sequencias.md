@@ -73,3 +73,18 @@ O que as fontes dizem sobre o uso:
 - **Player de escala:** passa a aceitar a ordem das notas (`seq`). Hoje ele só faz a reta: sobe tudo e desce tudo.
 - **Mesmo desenho da forma:** a sequência é só outra ordem das mesmas notas, então o braço continua igual e só muda a nota que acende.
 - **Dedos:** cada forma ganha os dedos por nota em `FORMS`, seguindo a regra escolhida acima.
+
+## Arpejos, tríades e penta estendida (conferido em 2026-12-10)
+
+O pai pediu de novo: nada inventado. O que está no app agora e de onde vem:
+
+| Desenho | Dedos no app | Fonte |
+| --- | --- | --- |
+| Notas na mesma casa em cordas vizinhas (arpejos) | o **mesmo dedo, rolando** de uma corda para a outra | [FaChords: Guitar fingering guide](https://fachords.com/guitar-scale-fingering), [Applied Guitar Theory: arpejos](https://appliedguitartheory.com/lessons/major-minor-guitar-arpeggios/) |
+| Arpejo largo (5 casas) | indicador na casa mais baixa, mínimo na mais alta, médio no meio, sem mover a mão | [FaChords](https://fachords.com/guitar-scale-fingering) |
+| Arpejo de Dó maior em 2 oitavas (corda 5 casa 3 → corda 1 casa 8) | 1-4 · 2 · 2 · 2 · 1-4 (mini-pestana do 2 na casa 5) | [Cifra Club, fórum "Shapes de arpejos: Sugestões de Digitação"](https://forum.cifraclub.com.br/forum/3/95834/) |
+| Arpejos de Lá menor (formas 1 e 2) e Dó maior forma 2 | um dedo por casa (sai da regra automática) | iguais aos desenhos com dedos de [Applied Guitar Theory: Am](https://appliedguitartheory.com/arpeggio/a-minor-arpeggio/) e [C](https://appliedguitartheory.com/arpeggio/c-major-arpeggio/) |
+| Penta "de ponta a ponta" = **digitação estendida 1** em Lá menor (casas 3 a 12) | só dedos **1 e 3**; slide subindo com o 3, descendo com o 1 | [As Escalas Pentatónicas – Extensões (PDF)](https://datofz89.github.io/ficheiros/guitarra/as_escalas_pentatónicas_extensoes.pdf) |
+| Tríades de Dó e de Lá menor (cordas 3-2-1) | **sem números**: nenhuma fonte lida traz os dedos | as notas conferem com [Applied Guitar Theory: tríades](https://appliedguitartheory.com/lessons/major-triads-guitar/) |
+
+JustinGuitar e Fender recusaram a leitura automática (erro 403); não entraram como fonte.

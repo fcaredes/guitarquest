@@ -1,6 +1,6 @@
 /* Service worker: deixa o app funcionar offline.
    Ao mudar qualquer arquivo do app, aumente o número da versão abaixo. */
-const VERSION='trilha-v19';
+const VERSION='trilha-v20';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
@@ -21,6 +21,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   // Fontes do Google e arquivos do próprio app: cache primeiro.
+  // Banco da Disputa e login (Firebase): sempre pela rede, nunca do cache.
+  if (/firestore|identitytoolkit|securetoken/.test(url.hostname)) return;
   if (url.origin === location.origin || url.hostname.endsWith('gstatic.com') || url.hostname.endsWith('googleapis.com')) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return r; })));
   }
