@@ -357,7 +357,7 @@ const pk=p=>p.join('-');
 const $=id=>document.getElementById(id);
 
 /* ---------- estado ---------- */
-function blank(){return {v:2,name:'',pin:'',block:1,xp:[],sess:{},play:{},goal:20,goalHit:{},forms:{},progs:{},quiz:{},seen:{},tech:{},lv:{1:today()},quizDay:{},sndTip:0,streakSeen:'',fgView:1,tun:'pad',prizes:{week:'Escolher o jantar de sexta',1:'Palhetas novas',2:'Uma música à escolha para aprender',3:'Um jogo de cordas novo',4:'Prêmio grande combinado com a família'},log:[],upd:0}}
+function blank(){return {v:2,name:'',pin:'',block:1,xp:[],sess:{},play:{},goal:20,goalHit:{},forms:{},progs:{},quiz:{},seen:{},tech:{},lv:{1:today()},quizDay:{},sndTip:0,streakSeen:'',fgView:1,tun:'pad',treino:{},prizes:{week:'Escolher o jantar de sexta',1:'Palhetas novas',2:'Uma música à escolha para aprender',3:'Um jogo de cordas novo',4:'Prêmio grande combinado com a família'},log:[],upd:0}}
 let S=blank();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
 let docRef=null,remoteOk=false,pushT=null,chain=Promise.resolve();
@@ -590,7 +590,7 @@ function playerHTML(){if(P.kind==='scale'){const f=FORMS[P.form];
 function playerStart(){const CI=4*P.sub;
  const tone=P.demo?s=>{const j=s-CI;if(j<0||j>=P.seq.length*P.laps)return 0;const [si,fr]=P.seq[j%P.seq.length];return 440*2**((MIDI[si]+fr-69)/12)}:null;
  M.start({bpm:P.bpm,sub:P.sub,cb:playerStep,tone});const fb=$('fb');if(fb)fb.classList.add('run')}
-function exName(){if(UI.les&&!UI.les.done){const st=UI.les.steps[UI.les.i];if(st&&st.tech)return TECHS[st.tech].name;return UI.les.title+(st&&st.seq&&st.seq!=='reta'?' · '+SEQS[st.seq].n:'')}
+function exName(){if(UI.les&&!UI.les.done){const st=UI.les.steps[UI.les.i];if(st&&st.ex)return st.ex;if(st&&st.tech)return TECHS[st.tech].name;return UI.les.title+(st&&st.seq&&st.seq!=='reta'?' · '+SEQS[st.seq].n:'')}
  if(TG.raf&&TG.id)return TECHS[TG.id].name;
  if(UI.view==='prac'&&UI.prac==='imp')return STY[UI.istyle].n+' · '+FORMS[UI.iform].name;
  if(P.kind==='scale'&&P.form)return FORMS[P.form].name+(P.st&&P.st!=='reta'?' · '+SEQS[P.st].n:'');if(P.kind==='chord'&&P.prog)return progLabel(P.prog);return ''}
@@ -799,9 +799,24 @@ function nodesOf(n){const B=BLOCKS[n-1];const fs=B.forms.map(f=>({k:'f:'+f,ic:'s
  const ps=B.progs.map(p=>{const st=S.progs[pk(p)]||0;return{k:'p:'+pk(p),ic:'chord',lab:progLabel(p),done:st>=2,sub:st===1?' · 1 de 2':''}});
  const out=[];for(let i=0;i<Math.max(fs.length,ps.length);i++){if(fs[i])out.push(fs[i]);if(ps[i])out.push(ps[i])}
  (B.techs||[]).forEach(t=>out.push({k:'t:'+t,ic:'tec',lab:TECHS[t].short,done:!!(S.tech||{})[t]}));
+ if(n===S.block&&out.every(x=>x.done))out.push({k:'d',ic:'flame',lab:'Treino do dia',done:!!(S.treino||{})[today()]});
  out.push({k:'q',ic:'quiz',lab:'Quiz do nível',done:(S.quiz[n]||0)>=80});out.push({k:'v',ic:'trophy',lab:'Prova do nível '+n,done:S.block>n});return out}
 function nextNode(){if(S.block>4)return null;const ns=nodesOf(S.block);return ns.find(x=>!x.done)||ns[ns.length-1]}
+function buildTreino(){const b=curB(),B=BLOCKS[b-1],d=Object.keys(S.treino||{}).length,rot=a=>a[d%a.length];
+ const fs=B.forms.filter(f=>!FORMS[f].easy).length?B.forms.filter(f=>!FORMS[f].easy):B.forms,f1=rot(fs),f2=fs[(d+1)%fs.length],sq=seqForBlock(f1)||(b>1?'g3':'reta');
+ const pr=rot(B.progs),tc=(B.techs||[]).filter(t=>t!=='alt'),pent=FORMS[f1].root===9,st=pent?(d%2?'blues':'rock'):'pop',sec=b===1?60:120;
+ const nmF=f=>FORMS[f].name,steps=[
+  {t:'tplay',title:'Aquecimento',lead:'Palhetada alternada bem devagar, para soltar as duas mãos.',tech:'alt',bpm:60,laps:12,ex:'Aquecimento'},
+  {t:'play',title:'Escala do dia',lead:nmF(f1)+(sq!=='reta'?' em '+SEQS[sq].n.toLowerCase()+'. '+SEQS[sq].l:'. '+SEQS.reta.l),kind:'scale',form:f1,bpm:70,sub:1,laps:1,seq:sq,ex:nmF(f1)+(sq!=='reta'?' · '+SEQS[sq].n:'')},
+  {t:'play',title:'No tempo da prova',lead:nmF(f2)+' com duas notas por clique, a '+TARGET+' bpm.',kind:'scale',form:f2,bpm:TARGET,sub:2,laps:2,ex:nmF(f2)+' · '+TARGET+' bpm'},
+  {t:'play',title:'Trocas do dia',lead:'Dois tempos por acorde. Troque quando o cartão da direita ficar amarelo.',kind:'chord',prog:pr,bpm:70,beats:2,laps:2,ex:progLabel(pr)}];
+ if(tc.length){const t=rot(tc);steps.push({t:'tplay',title:'Técnica do dia',lead:TECHS[t].lead,tech:t,bpm:(TECHS[t].bpm||[60,80])[1],laps:4,ex:TECHS[t].name})}
+ steps.push({t:'imp',title:'Improviso',lead:'Invente frases com a '+nmF(f1)+' sobre a base, por '+(sec/60)+' minuto'+(sec>60?'s':'')+'. Termine nas notas do acorde de agora.',style:st,form:pent?f1:f1,sec,ex:'Improviso · '+STY[st].n});
+ return{k:'d',title:'Treino do dia',steps}}
+function impStart(s){UI.istyle=s.style;UI.iform=s.form;const bpm=STY[s.style].bpm,lim=8*(1+Math.round(s.sec*bpm/240));
+ M.start({bpm,sub:2,cb:x=>{if(x>=lim){playerStop();if(UI.les){UI.les.phase='judge';renderAct()}return}impStep(x)},band:bandFor(s.style)});const fb=$('fb');if(fb)fb.classList.add('run');wake(true)}
 function buildLesson(k){
+ if(k==='d')return buildTreino();
  if(k.startsWith('f:')){const f=k.slice(2),n=FORMS[f].name;return{k,title:n,steps:[
   {t:'see',title:FORMS[f].easy?'As 7 notas de Dó maior':'Pronto para tocar?',lead:FORMS[f].easy?'Dó, Ré, Mi, Fá, Sol, Lá, Si, Dó: subindo só pela corda 5. É dessa escala que saem os acordes do campo de Dó.':'Já sabe a forma? Toque em Começar. Quer lembrar o caminho? Ver e ouvir.',kind:'scale',form:f,bpm:60,sub:1,laps:1,demo:true},
   {t:'play',title:'Toque junto',lead:FORMS[f].easy?'Toque a nota acesa a cada clique, subindo e descendo a corda 5.':'Toque a nota acesa a cada clique. Sobe até a corda 1 e volta.',kind:'scale',form:f,bpm:60,sub:1,laps:2},
@@ -828,16 +843,17 @@ function passStep(){const L=UI.les,s=L.steps[L.i];
  if(s.pass==='s2'&&(S.progs[pk(s.prog)]||0)<2){S.progs[pk(s.prog)]=2;addXP(5,'Acordes: '+s.prog.join('-'));L.gain+=5;L.gold=true}
  nextStep()}
 function nextStep(){const L=UI.les;playerStop();if(L.i>=L.steps.length-1){finishLesson();return}L.i++;setStep();render();window.scrollTo(0,0)}
-function finishLesson(){const L=UI.les;playerStop();L.done=true;addXP(10,'Lição: '+L.title);L.gain+=10;save();render();window.scrollTo(0,0);confetti()}
+function finishLesson(){const L=UI.les;playerStop();L.done=true;if(L.k==='d'){S.treino[today()]=1}addXP(10,'Lição: '+L.title);L.gain+=10;save();render();window.scrollTo(0,0);confetti()}
 function vLesson(){const L=UI.les;
- if(L.done){const m=minsToday();return `<div class="les"><div class="cele">${mascot('cheer',130)}<div class="big">+${L.gain} XP</div><h2>${L.gold?'Ficou dourado!':'Lição concluída!'}</h2><p class="lead">${esc(L.title)}</p>
+ if(L.done){const m=minsToday();return `<div class="les"><div class="cele">${mascot('cheer',130)}<div class="big">+${L.gain} XP</div><h2>${L.gold?'Ficou dourado!':L.k==='d'?'Treino do dia feito!':'Lição concluída!'}</h2><p class="lead">${esc(L.title)}</p>
   <div class="stats3"><div><b>${m}/${S.goal}</b><span>min hoje</span></div><div><b>${streak()}</b><span>dias seguidos</span></div><div><b>${xpTotal()}</b><span>XP total</span></div></div></div>
-  <div class="act"><div>${L.k.startsWith('f:')?`<div class="row" style="margin:0"><button class="btn" data-act="goimp" data-arg="${L.k.slice(2)}">Improvisar</button><button class="btn main" data-act="home">Continuar</button></div>`:L.from?`<button class="btn main full" data-act="go" data-arg="${L.from}">Continuar</button>`:`<button class="btn main full" data-act="home">Continuar</button>`}</div></div></div>`}
+  <div class="act"><div>${L.from?`<button class="btn main full" data-act="go" data-arg="${L.from}">Continuar</button>`:`<button class="btn main full" data-act="home">Continuar</button>`}</div></div></div>`}
  const total=L.steps.length,s=L.steps[L.i];const top=`<div class="lt"><button class="x" data-act="quit" aria-label="Sair da lição">${svgI('x')}</button><div class="pbar"><i style="width:${Math.round(L.i/total*100)}%"></i></div></div>`;
  if(s.t==='quiz')return `<div class="les">${top}${vQuizQ()}</div><div class="act" id="act"></div>`;
  if(s.t==='learn')return `<div class="les">${top}<div class="lh"><h2>${s.title}</h2>${mascot('hop',58)}</div><p class="lead">Monte o acorde, toque uma vez e aperte Montei.</p><div class="learn"><div class="cn">${esc(s.chord)}</div>${chordSVG(s.chord)}</div></div><div class="act" id="act"></div>`;
  if(s.t==='tdemo'||s.t==='tplay'){const sp=s.t==='tdemo'?[`<button class="tsl ${UI.slow?'on':''}" data-act="slow">${UI.slow?'Câmera lenta: ligada':'Câmera lenta'}</button>`,'<span>2 voltas</span>']:[`<span>${s.bpm} bpm</span>`,`<span>${TECHS[s.tech].sub===1?'1 nota por clique':TECHS[s.tech].sub+' notas por clique'}</span>`,`<span>${s.laps} voltas</span>`];
   return `<div class="les">${top}<div class="lh"><h2>${s.title}</h2>${mascot('hop',58)}</div><p class="lead">${s.lead}</p><div class="spec">${sp.join('')}</div>${techHTML(s.tech)}</div><div class="act" id="act"></div>`}
+ if(s.t==='imp')return `<div class="les">${top}<div class="lh"><h2>${s.title}</h2>${mascot('hop',58)}</div><p class="lead">${s.lead}</p><div class="spec"><span>${STY[s.style].n}</span><span>${STY[s.style].bpm} bpm</span><span>${s.sec/60} min</span></div>${impHTML(s.style,s.form)}</div><div class="act" id="act"></div>`;
  const spec=s.kind==='scale'?[s.bpm+' bpm',s.sub===2?'2 notas por clique':'1 nota por clique',s.laps+(s.laps>1?' voltas':' volta')]:[s.bpm+' bpm',s.beats+' tempos por acorde',s.laps+' voltas'];
  return `<div class="les">${top}<div class="lh"><h2>${s.title}</h2>${mascot('hop',58)}</div><p class="lead">${s.lead}</p><div class="spec">${spec.map(x=>`<span>${x}</span>`).join('')}</div>${playerHTML()}</div><div class="act" id="act"></div>`}
 function renderAct(){const el=$('act');if(!el||!UI.les)return;const L=UI.les,s=L.steps[L.i];el.className='act';let h='';
@@ -884,6 +900,9 @@ function vHome(){const t=today(),wx=weekXP(),m=minsToday(),nx=nextNode();const O
  <div class="wrap home" style="padding-bottom:190px"><div class="card"><div class="daily">${ring(m/S.goal,m+'/'+S.goal)}<div><p class="hi">Oi${S.name?', '+esc(S.name):''}!</p><h2>${m>=S.goal?'Meta do dia batida':'Meta de hoje: '+S.goal+' min'}</h2><p class="muted" style="margin:2px 0 0">${sub}</p></div></div>
  </div><div class="cont"><div>${nx?`<button class="btn main full" data-act="node" data-arg="${esc(nx.k)}">Continuar: ${esc(nx.lab)}</button>`:`<button class="btn main full" data-act="go" data-arg="prac">Trilha completa: praticar livre</button>`}</div></div>
  ${html}<details class="later"><summary class="unit"><h2>Mais ${ROAD.length} níveis pela frente</h2><p>Toque para ver o que vem depois</p></summary>${ROAD.map((r,i)=>`<div class="unit"><h2>Nível ${i+5} · ${r[0]}</h2><p>${r[1]}</p></div>`).join('')}</details></div>`}
+function impHTML(st,f){const P0=STY[st].prog;return `<div class="pl"><div class="ci" id="ci"></div><div class="cg"><div class="curc"><span class="muted" style="margin:0">agora</span><div class="cn" id="icn">${esc(P0[0])}</div></div><div class="nxc"><span class="muted" style="margin:0">depois</span><b id="inx">${esc(P0[1])}</b><span class="nt" id="ibar" style="white-space:normal;font-size:13px">Compasso 1 de ${P0.length}</span></div></div>
+ <div class="fb" id="fb">${fretSVG(FORMS[f])}</div><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
+ <p class="muted">Contorno amarelo = notas do acorde de agora. Termine suas frases nelas que soa bem.</p></div>`}
 function vPrac(){const forms=unlocked('forms'),progs=unlockedProgs();
  if(!UI.pform||!forms.includes(UI.pform))UI.pform=forms[0];if(!UI.pprog||!progs.some(p=>pk(p)===pk(UI.pprog)))UI.pprog=progs[0];
  let sel='',opt='';
@@ -898,9 +917,7 @@ function vPrac(){const forms=unlocked('forms'),progs=unlockedProgs();
   sel=Object.keys(STY).map(k=>`<button class="${UI.istyle===k?'on':''}" data-act="istyle" data-arg="${k}">${STY[k].n}</button>`).join('');
   opt=`<p class="lbl">Escala no braço</p><div class="hs">${forms.map(f=>`<button class="${UI.iform===f?'on':''}" data-act="iform" data-arg="${f}">${FORMS[f].name.replace('Pentatônica','Penta')}</button>`).join('')}</div>`}
  else setupPlayer({kind:'click',bpm:UI.pbpm});
- const imp=UI.prac==='imp'?`<div class="pl"><div class="ci" id="ci"></div><div class="cg"><div class="curc"><span class="muted" style="margin:0">agora</span><div class="cn" id="icn">${esc(STY[UI.istyle].prog[0])}</div></div><div class="nxc"><span class="muted" style="margin:0">depois</span><b id="inx">${esc(STY[UI.istyle].prog[1])}</b><span class="nt" id="ibar" style="white-space:normal;font-size:13px">Compasso 1 de ${STY[UI.istyle].prog.length}</span></div></div>
- <div class="fb" id="fb">${fretSVG(FORMS[UI.iform])}</div><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
- <p class="muted">Contorno amarelo = notas do acorde de agora. Termine suas frases nelas que soa bem.</p></div>`:'';
+ const imp=UI.prac==='imp'?impHTML(UI.istyle,UI.iform):'';
  const pre=[60,70,80,100].map(v=>`<button class="${UI.pbpm===v?'on':''}" data-act="pset" data-arg="${v}">${v}</button>`).join('');
  return `<div class="wrap prac" style="padding-bottom:250px"><div class="ph"><h1 style="font-size:32px">Praticar</h1><div style="display:flex;gap:8px"><button class="btn" data-act="go" data-arg="techs">Técnicas</button></div></div>
  <div class="seg"><button class="${UI.prac==='esc'?'on':''}" data-act="prac" data-arg="esc">Escalas</button><button class="${UI.prac==='aco'?'on':''}" data-act="prac" data-arg="aco">Acordes</button><button class="${UI.prac==='imp'?'on':''}" data-act="prac" data-arg="imp">Improviso</button><button class="${UI.prac==='met'?'on':''}" data-act="prac" data-arg="met">Metrônomo</button></div>
@@ -989,7 +1006,7 @@ const A={
  tnode:id=>openNode('t:'+id,'techs'),
  quit:()=>modal(`<div class="card"><h2>Sair da lição?</h2><p class="muted">Os minutos que você já tocou continuam valendo.</p><div class="row"><button class="btn" data-act="quitok">Sair</button><button class="btn main" data-act="close">Continuar lição</button></div></div>`),
  quitok:()=>{closeModal();A.home()},
- pgo:()=>{const s=UI.les.steps[UI.les.i];UI.les.phase='run';renderAct();if(s.t==='tdemo'||s.t==='tplay')techStart(s);else playerStart()},
+ pgo:()=>{const s=UI.les.steps[UI.les.i];UI.les.phase='run';renderAct();if(s.t==='tdemo'||s.t==='tplay')techStart(s);else if(s.t==='imp')impStart(s);else playerStart()},
  slow:()=>{if(UI.les&&UI.les.phase==='run')return;UI.slow=!UI.slow;render()},
  pstop:()=>{playerStop();UI.les.phase='ready';P.last=null;render()},
  again:()=>{UI.les.phase='ready';P.last=null;render()},
