@@ -570,8 +570,19 @@ const M={ctx:null,on:false,bpm:60,sub:1,step:0,next:0,t:null,cb:null,tone:null,
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.7);o.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.75)},
  stop(){if(this.on)wake(false);this.on=false;clearInterval(this.t)}};
 /* ---------- base de improviso (bateria, baixo e acordes gerados) ---------- */
-const STY={rock:{n:'Rock em Lá menor',prog:['Am','F','C','G'],bpm:90},blues:{n:'Blues em Lá',prog:['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'],bpm:80,swing:1},pop:{n:'Pop em Dó maior',prog:['C','G','Am','F'],bpm:76}};
-const CT={Am:[9,0,4],F:[5,9,0],C:[0,4,7],G:[7,11,2],A7:[9,1,4,7],D7:[2,6,9,0],E7:[4,8,11,2]};
+/* Bases de improviso. O par estilo → escala sugerida vem da "Jam Session" de "Acordes e escalas para guitarra"
+   (docs/Modelos/MÉTODO DE GUITARRA.pdf). Tons trazidos para Lá menor / Dó maior para usar os desenhos que ele já sabe:
+   a penta maior de Dó tem as mesmas notas da penta de Lá menor, e Lá menor natural as mesmas de Dó maior.
+   fam: 'p' = desenhos da pentatônica, 'm' = desenhos de Dó maior. root: tônica acesa em laranja. */
+const STY={rock:{n:'Rock em Lá menor',prog:['Am','F','C','G'],bpm:90,root:9,fam:'pm',esc:'Pentatônica de Lá menor ou Lá menor natural'},
+ blues:{n:'Shuffle blues em Lá',prog:['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'],bpm:80,swing:1,root:9,fam:'p',esc:'Pentatônica de Lá menor (blues)'},
+ pop:{n:'Pop em Dó maior',prog:['C','G','Am','F'],bpm:76,root:0,fam:'pm',esc:'Dó maior ou penta maior de Dó'},
+ balada:{n:'Balada em Dó',prog:['C','Em','F','G'],bpm:66,root:0,fam:'pm',esc:'Penta maior de Dó (mesmas notas da penta de Lá menor) ou Dó maior'},
+ funk:{n:'Funk em Lá menor',prog:['Am7','Am7','D7','D7'],bpm:96,root:9,fam:'p',esc:'Pentatônica de Lá menor (blues)'},
+ country:{n:'Country em Dó',prog:['C','C','F','F','G','G','C','C'],bpm:104,root:0,fam:'p',esc:'Penta maior de Dó'},
+ metal:{n:'Metal em Lá menor',prog:['Am','Am','F','G'],bpm:112,root:9,fam:'pm',esc:'Lá menor natural (eólio) ou penta de Lá menor'},
+ rnr:{n:"Rock'n'roll em Dó",prog:['C','C','C','C','F','F','C','C','G','F','C','G'],bpm:126,root:0,fam:'p',esc:'Penta maior de Dó'}};
+const CT={Am7:[9,0,4,7],Em:[4,7,11],Am:[9,0,4],F:[5,9,0],C:[0,4,7],G:[7,11,2],A7:[9,1,4,7],D7:[2,6,9,0],E7:[4,8,11,2]};
 const hz=m=>440*2**((m-69)/12);
 const Bd={noise:null,out:null,
  init(c){if(this.out&&this.out.context===c)return;const o=c.createDynamicsCompressor();o.connect(c.destination);const g=c.createGain();g.gain.value=.9;g.connect(o);this.out=g;
@@ -589,6 +600,11 @@ function bandFor(st){const S0=STY[st];return(s,t)=>{const c=M.ctx;if(!c)return;B
  const ch=S0.prog[(bar-1)%S0.prog.length],ct=CT[ch],r=ct[0],bm=36+r,pm=ct.map(p=>52+((p-4+12)%12));
  if(st==='rock'){if(i===0||i===4||i===5)Bd.kick(c,t);if(i===2||i===6)Bd.snare(c,t);Bd.hat(c,t);Bd.bass(c,t,bm,e*.9);if(i===0)Bd.pad(c,t,pm,e*8,.05)}
  else if(st==='blues'){const BO=[0,4,7,9,10,9,7,4];if(i===0||i===4)Bd.kick(c,t);if(i===2||i===6)Bd.snare(c,tt);Bd.hat(c,tt);Bd.bass(c,tt,bm+BO[i],e*.9);if(i===2||i===6)Bd.pad(c,t,pm,.18,.06)}
+ else if(st==='balada'){if(i===0)Bd.kick(c,t);if(i===4)Bd.snare(c,t);if(i%2===0)Bd.hat(c,t,.08);if(i===0)Bd.bass(c,t,bm,e*7.6);if(i===0)Bd.pad(c,t,pm,e*8,.045);if(i%2===0)M.pluck(t,hz(64+((ct[(i/2)%ct.length]-4+12)%12)))}
+ else if(st==='funk'){const FB=[0,null,12,0,null,10,12,null];if(i===0||i===3||i===6)Bd.kick(c,t);if(i===2||i===6)Bd.snare(c,t);Bd.hat(c,t,i%2?.1:.2);if(FB[i]!=null)Bd.bass(c,t,bm+FB[i],e*.45);if(i===1||i===5)Bd.pad(c,t,pm,.12,.05)}
+ else if(st==='country'){if(i===0||i===4)Bd.kick(c,t);if(i===2||i===6)Bd.snare(c,t);Bd.hat(c,t,.12);if(i===0)Bd.bass(c,t,bm,e*1.8);if(i===4)Bd.bass(c,t,bm+7,e*1.8);if(i===2||i===6)Bd.pad(c,t,pm,.1,.05)}
+ else if(st==='metal'){Bd.kick(c,t);if(i===2||i===6)Bd.snare(c,t);if(i%2===0)Bd.hat(c,t,.12);Bd.bass(c,t,bm,e*.5);Bd.pad(c,t,[bm+12,bm+19],e*.45,.05)}
+ else if(st==='rnr'){const BO=[0,4,7,9,10,9,7,4];if(i===0||i===4)Bd.kick(c,t);if(i===2||i===6)Bd.snare(c,t);Bd.hat(c,t);Bd.bass(c,t,bm+BO[i],e*.9);if(i===2||i===6)Bd.pad(c,t,pm,.14,.05)}
  else{if(i===0||i===5)Bd.kick(c,t);if(i===4)Bd.snare(c,t);if(i%2===0)Bd.hat(c,t,.1);if(i===0)Bd.bass(c,t,bm,e*3.8);if(i===4)Bd.bass(c,t,bm+7,e*3.8);if(i===0)Bd.pad(c,t,pm,e*8,.035);M.pluck(t,hz(64+((ct[i%ct.length]-4+12)%12)))}}}
 function impStep(s){const S0=STY[UI.istyle],ci=$('ci'),bar=Math.floor(s/8),i=s%8;
  if(bar===0){if(ci&&i%2===0)ciShow(ci,4-i/2);lights(4,k=>k===i/2);return}
@@ -1031,14 +1047,15 @@ function vHome(){const t=today(),wx=weekXP(),m=minsToday(),nx=nextNode();const O
  </div><div class="cont"><div>${nx?`<button class="btn main full" data-act="node" data-arg="${esc(nx.k)}">Continuar: ${esc(nx.lab)}</button>`:`<button class="btn main full" data-act="go" data-arg="prac">Trilha completa: praticar livre</button>`}</div></div>
  ${html}<details class="later"><summary class="unit"><h2>Mais ${ROAD.length} níveis pela frente</h2><p>Toque para ver o que vem depois</p></summary>${ROAD.map((r,i)=>`<div class="unit"><h2>Nível ${i+5} · ${r[0]}</h2><p>${r[1]}</p></div>`).join('')}</details></div>`}
 function impHTML(st,f){const P0=STY[st].prog;return `<div class="pl"><div class="ci" id="ci"></div><div class="cg"><div class="curc"><span class="muted" style="margin:0">agora</span><div class="cn" id="icn">${esc(P0[0])}</div></div><div class="nxc"><span class="muted" style="margin:0">depois</span><b id="inx">${esc(P0[1])}</b><span class="nt" id="ibar" style="white-space:normal;font-size:13px">Compasso 1 de ${P0.length}</span></div></div>
- <div class="fb" id="fb">${fretSVG(FORMS[f])}</div><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
- <p class="muted">Contorno amarelo = notas do acorde de agora. Termine suas frases nelas que soa bem.</p></div>`}
+ <div class="fb" id="fb">${fretSVG(Object.assign({},FORMS[f],{root:STY[st].root}))}</div><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
+ <p class="muted">Escala sugerida: ${esc(STY[st].esc)}. Contorno amarelo = notas do acorde de agora; termine suas frases nelas.</p></div>`}
 const PM={esc:{n:'Escalas',d:'Formas no tempo, com sequências',ic:'scale'},aco:{n:'Acordes',d:'Trocas de acordes no tempo',ic:'chord'},imp:{n:'Improviso',d:'Toque por cima de uma base',ic:'play'},
  tec:{n:'Técnicas',d:'Bend, hammer-on, slide e mais',ic:'tec'},met:{n:'Metrônomo',d:'Só o clique, para tocar livre',ic:'metro'},quiz:{n:'Quiz',d:'10 perguntas rápidas',ic:'quiz'}};
 const fnm=f=>FORMS[f].name.replace('Pentatônica','Penta');
 function pracFix(){const forms=unlocked('forms'),progs=unlockedProgs();
  if(!UI.pform||!forms.includes(UI.pform))UI.pform=forms[0];if(!UI.pprog||!progs.some(p=>pk(p)===pk(UI.pprog)))UI.pprog=progs[0];
- if(!UI.iform||!forms.includes(UI.iform))UI.iform=forms[0];return{forms,progs}}
+ const fi=impForms(forms);if(!UI.iform||!fi.includes(UI.iform))UI.iform=fi[0]||forms[0];return{forms,progs}}
+const impForms=fs=>fs.filter(f=>f!=='m0'&&STY[UI.istyle].fam.includes(f[0]));
 function pracSum(){const k=UI.prac,easy=FORMS[UI.pform].easy;
  if(k==='esc')return fnm(UI.pform)+(easy?'':' · '+SEQS[UI.pseq].n)+' · '+UI.psub+(UI.psub>1?' notas':' nota')+' por clique';
  if(k==='aco')return progLabel(UI.pprog)+' · '+UI.pbeats+' tempos por acorde';
@@ -1050,7 +1067,7 @@ function pracSheet(){const{forms,progs}=pracFix(),k=UI.prac,ch=(lab,items)=>`<p 
  else if(k==='aco'){h=ch('Progressão',progs.map(p=>`<button class="${pk(UI.pprog)===pk(p)?'on':''} ${(S.progs[pk(p)]||0)>=2?'ok':''}" data-act="pprog" data-arg="${esc(pk(p))}">${esc(progLabel(p))}</button>`).join(''));
   h+=ch('Tempos por acorde',[4,2].map(n=>`<button class="${UI.pbeats===n?'on':''}" data-act="pbeats" data-arg="${n}">${n} tempos</button>`).join(''))}
  else if(k==='imp'){h=ch('Base',Object.keys(STY).map(q=>`<button class="${UI.istyle===q?'on':''}" data-act="istyle" data-arg="${q}">${STY[q].n}</button>`).join(''));
-  h+=ch('Escala no braço',forms.map(f=>`<button class="${UI.iform===f?'on':''}" data-act="iform" data-arg="${f}">${fnm(f)}</button>`).join(''))}
+  h+=`<p class="muted" style="margin:8px 0 0">Escala sugerida: <b>${esc(STY[UI.istyle].esc)}</b></p>`;h+=ch('Escala no braço',impForms(forms).map(f=>`<button class="${UI.iform===f?'on':''}" data-act="iform" data-arg="${f}">${fnm(f)}</button>`).join(''))}
  return `<div class="card sheet"><h2>${PM[k].n}</h2>${h}<div class="row"><button class="btn main full" data-act="shclose">Pronto</button></div></div>`}
 function vPrac(){
  if(!UI.pfull)return `<div class="wrap"><div class="ph"><h1 style="font-size:32px">Praticar</h1></div><p class="muted" style="margin:4px 0 0">Toque livre, do jeito que quiser. A rotina guiada fica no Treino do dia, na Trilha.</p>
@@ -1270,7 +1287,7 @@ const A={
  tunsel:()=>modal(`<div class="card"><h2>Afinação</h2><div class="tunl">${Object.keys(TUNS).map(k=>`<button class="${S.tun===k?'on':''}" data-act="tunset" data-arg="${k}"><span>${TUNS[k].n}${TUNS[k].d?`<small>${TUNS[k].d}</small>`:''}</span><b>${tunNotes(k)}</b></button>`).join('')}</div><div class="row"><button class="btn full" data-act="close">Fechar</button></div></div>`),
  tunset:k=>{S.tun=k;save();STR=mkStr(k);TU.tuned=[0,0,0,0,0,0];TU.sel=-1;TU.cur=-1;closeModal();render()},
  pset:v=>{UI.pbpm=0;A.pbpm(v)},
- istyle:v=>{M.stop();UI.istyle=v;UI.pbpm=STY[v].bpm;render()},
+ istyle:v=>{M.stop();UI.istyle=v;UI.pbpm=STY[v].bpm;if(UI.iform&&!STY[v].fam.includes(UI.iform[0]))UI.iform=null;render()},
  iform:v=>{M.stop();UI.iform=v;render()},
  goimp:f=>{M.stop();UI.les=null;UI.view='prac';UI.prac='imp';UI.pfull=true;if(f)UI.iform=f;UI.pbpm=STY[UI.istyle].bpm;render();window.scrollTo(0,0)},
  ptoggle:()=>{if(M.on){playerStop();P.last=null;render();maybeStreak();return}if(UI.prac==='imp'&&UI.view==='prac'){M.start({bpm:UI.pbpm,sub:2,cb:impStep,band:bandFor(UI.istyle)});$('fb').classList.add('run')}else if(P.kind==='click')M.start({bpm:P.bpm,sub:1,cb:playerStep});else playerStart();const b=$('ptg');if(b){b.innerHTML='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';b.setAttribute('aria-label','Parar')}},
