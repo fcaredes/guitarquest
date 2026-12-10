@@ -42,19 +42,19 @@ async def main(mic):
         await pg.screenshot(path=f'{OUT}/02_licao_escala.png')
         await pg.evaluate("document.querySelector('[data-act=quit]').click()"); await pg.click('[data-act=quitok]')
         # todas as técnicas
-        await pg.click('[data-act=go][data-arg=prac]'); await pg.click('[data-act=go][data-arg=techs]')
+        await pg.click('[data-act=go][data-arg=prac]'); await pg.click('[data-act=popen][data-arg=tec]')
         ids = await pg.evaluate("[...document.querySelectorAll('[data-act=tnode]')].map(b=>b.dataset.arg)")
         for k in ids:
             await pg.evaluate(f"document.querySelector('[data-act=tnode][data-arg={k}]').click()")
             await pg.click('[data-act=pgo]'); await pg.wait_for_timeout(1200)
             await pg.screenshot(path=f'{OUT}/tec_{k}.png')
             await pg.evaluate("document.querySelector('[data-act=quit]').click()"); await pg.click('[data-act=quitok]')
-            await pg.click('[data-act=go][data-arg=prac]'); await pg.click('[data-act=go][data-arg=techs]')
+            await pg.click('[data-act=go][data-arg=prac]'); await pg.click('[data-act=popen][data-arg=tec]')
         print('técnicas testadas:', len(ids))
         # improviso
-        await pg.click('[data-act=go][data-arg=prac]'); await pg.click('[data-act=prac][data-arg=imp]')
+        await pg.click('[data-act=go][data-arg=prac]'); await pg.click('[data-act=popen][data-arg=imp]')
         await pg.click('[data-act=ptoggle]'); await pg.wait_for_timeout(4000)
-        await pg.screenshot(path=f'{OUT}/03_improviso.png'); await pg.click('[data-act=ptoggle]')
+        await pg.screenshot(path=f'{OUT}/03_improviso.png'); await pg.click('[data-act=ptoggle]'); await pg.click('[data-act=pexit]')
         # afinador
         await pg.click('[data-act=go][data-arg=tuner]'); await pg.wait_for_timeout(2500)  # o microfone liga sozinho
         await pg.screenshot(path=f'{OUT}/04_afinador.png')

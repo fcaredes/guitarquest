@@ -64,7 +64,7 @@ O pai pediu as regras de dedos e de sequências **tiradas de métodos, apostilas
 - **Dedos na escala e nas técnicas.** Pesquisar como métodos, apostilas e apps indicam a mão esquerda (números 1–4, indicador/médio/anelar/mínimo, polegar) e a direita (p-i-m-a). Trazer a regra com fonte para o pai aprovar. Depois: mostrar os dedos nas bolinhas e ter um desenho de ajuda da mão em algum lugar.
 - **Sequências para subir e descer escalas.** Pesquisar em materiais as sequências usadas para treinar e improvisar. A que o pai lembra é a de grupos de 3: desce 3 notas, recomeça da 2ª nota, desce mais 3, até o fim do desenho, e sobe do mesmo jeito. Levantar as outras (grupos de 4, terças etc.) com fonte, para ele escolher quais entram.
 
-Ainda pendente da revisão de UX: a tela Praticar (cards e tela cheia com opções num painel de filtro), a aba "Eu" no lugar de "Pais" e as animações ao voltar da lição para a trilha. Há 4 commits locais ainda **não publicados**: perguntar antes de dar `git push`.
+Feito em 2026-12-10: Treino do dia na trilha (sessão guiada diária com aquecimento, escala com sequência, acordes, técnica e improviso), Praticar reformado (cards → tela cheia, opções num painel de baixo), afinador com cabeça de guitarra 6 em linha e afinações alternativas. Ainda pendente: aba "Eu" no lugar de "Pais", animação ao voltar da lição para a trilha, aviso de pausa a cada 25 min.
 
 ## Testes
 

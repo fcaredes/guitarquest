@@ -268,6 +268,21 @@ nav button.on{color:var(--pri)}
 .tgl i::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
 .tgl.on i{background:var(--ok)}.tgl.on i::after{left:19px}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:20px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.pcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:132px;padding:16px;border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;background:var(--bg);color:var(--ink);text-align:left}
+.pcard:active{transform:translateY(3px);border-bottom-width:2px}
+.pcard .pic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--pri) 14%,var(--bg));color:var(--pri);margin-bottom:6px}
+.pcard .pic svg{width:28px;height:28px}
+.pcard b{font-size:19px;font-weight:800;line-height:1.1}.pcard small{font-size:13px;color:var(--muted);font-weight:500;line-height:1.3}
+.pt{display:flex;align-items:center;gap:10px;padding-top:12px}.pt h2{font-size:24px}
+.pt .x{width:44px;height:44px;border:0;background:none;color:var(--muted);display:grid;place-items:center;margin-left:-10px}.pt .x svg{width:24px;height:24px}
+.psum{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;margin-top:8px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-weight:700;text-align:left}
+.psum b{flex:none;color:var(--pri);font-size:14px}
+.dock.full{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.modal:has(.sheet){place-items:end center;padding:0}
+.sheet{border-radius:22px 22px 0 0!important;max-height:86vh;overflow-y:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet .hs{flex-wrap:wrap;overflow:visible;padding-top:8px}
+.sheet .lbl{font-size:14px;font-weight:700;color:var(--muted);margin:16px 0 0}
 .ph .btn{min-height:44px;padding:6px 14px}
 .bigbeats i{width:44px;height:44px}
 .tempo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -453,7 +468,7 @@ const I={flame:'<path d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5
  x:'<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
  home:'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
  play:'<path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>',
- tuner:'<path d="M9 3v8a3 3 0 0 0 6 0V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 14v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',pais:'<rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/>'};
+ metro:'<path d="M8 21h8l-2.5-17h-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 15l5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',tuner:'<path d="M9 3v8a3 3 0 0 0 6 0V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 14v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',pais:'<rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/>'};
 const svgI=(k,extra='')=>`<svg viewBox="0 0 24 24" ${extra}>${I[k]}</svg>`;
 function mascot(mode,w){const open=mode==='cheer';
  return `<svg class="pick ${mode}" style="width:${w}px" viewBox="-10 -12 82 84" aria-hidden="true"><ellipse class="sh" cx="31" cy="68" rx="16" ry="3.5" fill="#1d1416" opacity=".14"/>
@@ -881,7 +896,7 @@ function vQuizQ(){const Q=UI.les.quiz,q=Q.qs[Q.i];let top='';
 
 /* ---------- telas ---------- */
 function nav(){const v=['home','prac','tuner','pais'],l=['Trilha','Praticar','Afinador','Pais'],ic=['home','play','tuner','pais'];
- $('nav').innerHTML=S.pin&&!UI.les?v.map((k,i)=>`<button class="${UI.view===k||(k==='home'&&UI.view==='prova')||(k==='prac'&&UI.view==='techs')?'on':''}" data-act="go" data-arg="${k}">${svgI(ic[i])}${l[i]}</button>`).join(''):''}
+ $('nav').innerHTML=S.pin&&!UI.les&&!(UI.view==='prac'&&UI.pfull)?v.map((k,i)=>`<button class="${UI.view===k||(k==='home'&&UI.view==='prova')||(k==='prac'&&UI.view==='techs')?'on':''}" data-act="go" data-arg="${k}">${svgI(ic[i])}${l[i]}</button>`).join(''):''}
 function vSetup(){return `<div class="wrap"><div class="card" style="margin-top:24px"><h2>Trilha da Guitarra</h2><p>Esta parte é para o pai ou a mãe. A senha aprova as provas de nível e protege os prêmios.</p>
  <label for="sname">Nome do guitarrista</label><input id="sname" autocomplete="off">
  <label for="spin">Senha de pai/mãe (4 a 6 números)</label><input id="spin" type="password" inputmode="numeric" maxlength="6">
@@ -903,28 +918,38 @@ function vHome(){const t=today(),wx=weekXP(),m=minsToday(),nx=nextNode();const O
 function impHTML(st,f){const P0=STY[st].prog;return `<div class="pl"><div class="ci" id="ci"></div><div class="cg"><div class="curc"><span class="muted" style="margin:0">agora</span><div class="cn" id="icn">${esc(P0[0])}</div></div><div class="nxc"><span class="muted" style="margin:0">depois</span><b id="inx">${esc(P0[1])}</b><span class="nt" id="ibar" style="white-space:normal;font-size:13px">Compasso 1 de ${P0.length}</span></div></div>
  <div class="fb" id="fb">${fretSVG(FORMS[f])}</div><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
  <p class="muted">Contorno amarelo = notas do acorde de agora. Termine suas frases nelas que soa bem.</p></div>`}
-function vPrac(){const forms=unlocked('forms'),progs=unlockedProgs();
+const PM={esc:{n:'Escalas',d:'Formas no tempo, com sequências',ic:'scale'},aco:{n:'Acordes',d:'Trocas de acordes no tempo',ic:'chord'},imp:{n:'Improviso',d:'Toque por cima de uma base',ic:'play'},
+ tec:{n:'Técnicas',d:'Bend, hammer-on, slide e mais',ic:'tec'},met:{n:'Metrônomo',d:'Só o clique, para tocar livre',ic:'metro'},quiz:{n:'Quiz',d:'10 perguntas rápidas',ic:'quiz'}};
+const fnm=f=>FORMS[f].name.replace('Pentatônica','Penta');
+function pracFix(){const forms=unlocked('forms'),progs=unlockedProgs();
  if(!UI.pform||!forms.includes(UI.pform))UI.pform=forms[0];if(!UI.pprog||!progs.some(p=>pk(p)===pk(UI.pprog)))UI.pprog=progs[0];
- let sel='',opt='';
- if(UI.prac==='esc'){sel=forms.map(f=>`<button class="${UI.pform===f?'on':''} ${(S.forms[f]||0)>=TARGET?'ok':''}" data-act="pform" data-arg="${f}">${FORMS[f].name.replace('Pentatônica','Penta')}</button>`).join('');
-  opt=`<div class="mini"><button class="${UI.psub===1?'on':''}" data-act="psub" data-arg="1">1 nota por clique</button><button class="${UI.psub===2?'on':''}" data-act="psub" data-arg="2">2 notas por clique</button></div>`;
-  opt+=FORMS[UI.pform].easy?'':`<div class="mini sq4">${Object.keys(SEQS).map(k=>`<button class="${UI.pseq===k?'on':''}" data-act="pseq" data-arg="${k}">${SEQS[k].n}</button>`).join('')}</div>`;
-  setupPlayer({kind:'scale',form:UI.pform,bpm:UI.pbpm,sub:UI.psub,seq:FORMS[UI.pform].easy?'reta':UI.pseq})}
- else if(UI.prac==='aco'){sel=progs.map(p=>`<button class="${pk(UI.pprog)===pk(p)?'on':''} ${(S.progs[pk(p)]||0)>=2?'ok':''}" data-act="pprog" data-arg="${esc(pk(p))}">${esc(progLabel(p))}</button>`).join('');
-  opt=`<div class="mini"><button class="${UI.pbeats===4?'on':''}" data-act="pbeats" data-arg="4">4 tempos por acorde</button><button class="${UI.pbeats===2?'on':''}" data-act="pbeats" data-arg="2">2 tempos</button></div>`;
-  setupPlayer({kind:'chord',prog:UI.pprog,bpm:UI.pbpm,beats:UI.pbeats})}
- else if(UI.prac==='imp'){if(!UI.iform||!forms.includes(UI.iform))UI.iform=forms[0];
-  sel=Object.keys(STY).map(k=>`<button class="${UI.istyle===k?'on':''}" data-act="istyle" data-arg="${k}">${STY[k].n}</button>`).join('');
-  opt=`<p class="lbl">Escala no braço</p><div class="hs">${forms.map(f=>`<button class="${UI.iform===f?'on':''}" data-act="iform" data-arg="${f}">${FORMS[f].name.replace('Pentatônica','Penta')}</button>`).join('')}</div>`}
- else setupPlayer({kind:'click',bpm:UI.pbpm});
- const imp=UI.prac==='imp'?impHTML(UI.istyle,UI.iform):'';
+ if(!UI.iform||!forms.includes(UI.iform))UI.iform=forms[0];return{forms,progs}}
+function pracSum(){const k=UI.prac,easy=FORMS[UI.pform].easy;
+ if(k==='esc')return fnm(UI.pform)+(easy?'':' · '+SEQS[UI.pseq].n)+' · '+UI.psub+(UI.psub>1?' notas':' nota')+' por clique';
+ if(k==='aco')return progLabel(UI.pprog)+' · '+UI.pbeats+' tempos por acorde';
+ if(k==='imp')return STY[UI.istyle].n+' · '+fnm(UI.iform);return ''}
+function pracSheet(){const{forms,progs}=pracFix(),k=UI.prac,ch=(lab,items)=>`<p class="lbl">${lab}</p><div class="hs">${items}</div>`;let h='';
+ if(k==='esc'){h=ch('Forma',forms.map(f=>`<button class="${UI.pform===f?'on':''} ${(S.forms[f]||0)>=TARGET?'ok':''}" data-act="pform" data-arg="${f}">${fnm(f)}</button>`).join(''));
+  if(!FORMS[UI.pform].easy)h+=ch('Sequência',Object.keys(SEQS).map(q=>`<button class="${UI.pseq===q?'on':''}" data-act="pseq" data-arg="${q}">${SEQS[q].n}</button>`).join(''));
+  h+=ch('Notas por clique',[1,2].map(n=>`<button class="${UI.psub===n?'on':''}" data-act="psub" data-arg="${n}">${n} ${n>1?'notas':'nota'}</button>`).join(''))}
+ else if(k==='aco'){h=ch('Progressão',progs.map(p=>`<button class="${pk(UI.pprog)===pk(p)?'on':''} ${(S.progs[pk(p)]||0)>=2?'ok':''}" data-act="pprog" data-arg="${esc(pk(p))}">${esc(progLabel(p))}</button>`).join(''));
+  h+=ch('Tempos por acorde',[4,2].map(n=>`<button class="${UI.pbeats===n?'on':''}" data-act="pbeats" data-arg="${n}">${n} tempos</button>`).join(''))}
+ else if(k==='imp'){h=ch('Base',Object.keys(STY).map(q=>`<button class="${UI.istyle===q?'on':''}" data-act="istyle" data-arg="${q}">${STY[q].n}</button>`).join(''));
+  h+=ch('Escala no braço',forms.map(f=>`<button class="${UI.iform===f?'on':''}" data-act="iform" data-arg="${f}">${fnm(f)}</button>`).join(''))}
+ return `<div class="card sheet"><h2>${PM[k].n}</h2>${h}<div class="row"><button class="btn main full" data-act="shclose">Pronto</button></div></div>`}
+function vPrac(){
+ if(!UI.pfull)return `<div class="wrap"><div class="ph"><h1 style="font-size:32px">Praticar</h1></div><p class="muted" style="margin:4px 0 0">Toque livre, do jeito que quiser. A rotina guiada fica no Treino do dia, na Trilha.</p>
+  <div class="pgrid">${Object.keys(PM).map(k=>`<button class="pcard" data-act="popen" data-arg="${k}"><span class="pic">${svgI(PM[k].ic)}</span><b>${PM[k].n}</b><small>${PM[k].d}</small></button>`).join('')}</div></div>`;
+ pracFix();const k=UI.prac;
+ if(k==='esc')setupPlayer({kind:'scale',form:UI.pform,bpm:UI.pbpm,sub:UI.psub,seq:FORMS[UI.pform].easy?'reta':UI.pseq});
+ else if(k==='aco')setupPlayer({kind:'chord',prog:UI.pprog,bpm:UI.pbpm,beats:UI.pbeats});
+ else if(k==='met')setupPlayer({kind:'click',bpm:UI.pbpm});
+ const body=k==='imp'?impHTML(UI.istyle,UI.iform):k==='met'?`<div class="card" style="text-align:center;margin-top:16px"><p class="muted">Use para tocar músicas ou exercícios no tempo.</p><div class="beats bigbeats" id="beats"><i></i><i></i><i></i><i></i></div></div>`:playerHTML();
  const pre=[60,70,80,100].map(v=>`<button class="${UI.pbpm===v?'on':''}" data-act="pset" data-arg="${v}">${v}</button>`).join('');
- return `<div class="wrap prac" style="padding-bottom:250px"><div class="ph"><h1 style="font-size:32px">Praticar</h1><div style="display:flex;gap:8px"><button class="btn" data-act="go" data-arg="techs">Técnicas</button></div></div>
- <div class="seg"><button class="${UI.prac==='esc'?'on':''}" data-act="prac" data-arg="esc">Escalas</button><button class="${UI.prac==='aco'?'on':''}" data-act="prac" data-arg="aco">Acordes</button><button class="${UI.prac==='imp'?'on':''}" data-act="prac" data-arg="imp">Improviso</button><button class="${UI.prac==='met'?'on':''}" data-act="prac" data-arg="met">Metrônomo</button></div>
- ${sel?`<p class="lbl">${UI.prac==='esc'?'Qual forma?':UI.prac==='imp'?'Qual base?':'Qual progressão?'}</p><div class="hs">${sel}</div>`:''}
- ${opt}${UI.prac==='imp'?imp:UI.prac==='met'?`<div class="card" style="text-align:center"><p class="muted">Use para tocar músicas ou exercícios no tempo.</p><div class="beats bigbeats" id="beats"><i></i><i></i><i></i><i></i></div></div>`:playerHTML()}
- <div class="card"><h3>Quiz rápido</h3><p class="muted">10 perguntas sobre acordes, formas e graus.</p><div class="row"><button class="btn full" data-act="node" data-arg="q">Fazer quiz</button></div></div></div>
- <div class="dock"><div class="pre">${pre}</div><div><button class="sq" data-act="pbpm" data-arg="-5" aria-label="Mais lento">−</button><div class="bpmb"><output id="bpmv">${UI.pbpm}</output><span>batidas por minuto</span></div><button class="sq" data-act="pbpm" data-arg="5" aria-label="Mais rápido">+</button>
+ return `<div class="wrap prac full" style="padding-bottom:170px"><div class="pt"><button class="x" data-act="pexit" aria-label="Voltar para Praticar">${svgI('x')}</button><h2>${PM[k].n}</h2></div>
+ ${k!=='met'?`<button class="psum" data-act="psheet"><span>${esc(pracSum())}</span><b>Trocar ▾</b></button>`:''}
+ ${body}</div>
+ <div class="dock full"><div class="pre">${pre}</div><div><button class="sq" data-act="pbpm" data-arg="-5" aria-label="Mais lento">−</button><div class="bpmb"><output id="bpmv">${UI.pbpm}</output><span>batidas por minuto</span></div><button class="sq" data-act="pbpm" data-arg="5" aria-label="Mais rápido">+</button>
  <button class="playb" data-act="ptoggle" id="ptg" aria-label="${M.on?'Parar':'Tocar'}">${M.on?'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>'}</button></div></div>`}
 /* Afinações (corda 6 → corda 1, em MIDI). Fontes: Wikipedia (Drop D, Drop C), Fender, Yousician, MusicRadar. */
 const TUNS={pad:{n:'Padrão',m:[40,45,50,55,59,64]},dropd:{n:'Drop D',d:'Só a corda 6 desce para Ré',m:[38,45,50,55,59,64]},
@@ -985,7 +1010,7 @@ function vPais(){if(!UI.parent)return `<div class="wrap"><div class="card" style
  <label for="rz">Para apagar tudo, digite APAGAR</label><input id="rz" autocomplete="off"><div class="row"><button class="btn" data-act="reset">Apagar progresso</button></div></div></div>`}
 function render(){let h;
  if(!S.pin)h=vSetup();else if(UI.les)h=vLesson();else h={home:vHome,prac:vPrac,prova:vProva,pais:vPais,tuner:vTuner,techs:vTechs}[UI.view]();
- $('app').innerHTML=h;nav();if(UI.les&&!UI.les.done)renderAct()}
+ $('app').innerHTML=h;nav();if(UI.les&&!UI.les.done)renderAct();if(UI.sheet&&UI.view==='prac'&&UI.pfull&&!UI.les)modal(pracSheet())}
 
 /* ---------- modais ---------- */
 function modal(html){$('modal').innerHTML=`<div class="modal">${html}</div>`}
@@ -996,7 +1021,7 @@ function askPin(title,ok){pinOk=ok;modal(`<div class="card"><h2>${title}</h2><la
 
 /* ---------- ações ---------- */
 const A={
- go:v=>{M.stop();tunStop();UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();if(v==='home')scrollCur();else window.scrollTo(0,0);if(v==='tuner')micStart();else maybeStreak()},
+ go:v=>{M.stop();tunStop();if(v==='prac'){UI.pfull=false;UI.sheet=false}UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();if(v==='home')scrollCur();else window.scrollTo(0,0);if(v==='tuner')micStart();else maybeStreak()},
  home:()=>{M.stop();UI.les=null;UI.view='home';render();scrollCur();maybeStreak()},
  streak:()=>showStreak(false),
  fgv:v=>{S.fgView=+v;save();const f=FORMS[P.form];const fb=$('fb');if(fb){const run=fb.classList.contains('run');fb.innerHTML=fretSVG(f,fgOn(f));if(run)fb.classList.add('run')}
@@ -1023,6 +1048,10 @@ const A={
   S.name=n.slice(0,30);S.pin=p;S.lv={1:today()};save();render()},
  prac:v=>{M.stop();UI.prac=v;if(v==='imp')UI.pbpm=STY[UI.istyle].bpm;render()},
  pform:v=>{M.stop();UI.pform=v;render()},
+ popen:k=>{if(k==='tec'){A.go('techs');return}if(k==='quiz'){openNode('q','prac');return}M.stop();UI.prac=k;UI.pfull=true;if(k==='imp')UI.pbpm=STY[UI.istyle].bpm;render();window.scrollTo(0,0)},
+ pexit:()=>{playerStop();UI.pfull=false;UI.sheet=false;closeModal();render();window.scrollTo(0,0)},
+ psheet:()=>{UI.sheet=true;modal(pracSheet())},
+ shclose:()=>{UI.sheet=false;closeModal()},
  pprog:v=>{M.stop();UI.pprog=v.split('-');render()},
  psub:v=>{M.stop();UI.psub=Number(v);render()},
  pseq:v=>{M.stop();UI.pseq=v;render()},
@@ -1037,7 +1066,7 @@ const A={
  pset:v=>{UI.pbpm=0;A.pbpm(v)},
  istyle:v=>{M.stop();UI.istyle=v;UI.pbpm=STY[v].bpm;render()},
  iform:v=>{M.stop();UI.iform=v;render()},
- goimp:f=>{M.stop();UI.les=null;UI.view='prac';UI.prac='imp';if(f)UI.iform=f;UI.pbpm=STY[UI.istyle].bpm;render();window.scrollTo(0,0)},
+ goimp:f=>{M.stop();UI.les=null;UI.view='prac';UI.prac='imp';UI.pfull=true;if(f)UI.iform=f;UI.pbpm=STY[UI.istyle].bpm;render();window.scrollTo(0,0)},
  ptoggle:()=>{if(M.on){playerStop();P.last=null;render();maybeStreak();return}if(UI.prac==='imp'&&UI.view==='prac'){M.start({bpm:UI.pbpm,sub:2,cb:impStep,band:bandFor(UI.istyle)});$('fb').classList.add('run')}else if(P.kind==='click')M.start({bpm:P.bpm,sub:1,cb:playerStep});else playerStart();const b=$('ptg');if(b){b.innerHTML='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';b.setAttribute('aria-label','Parar')}},
  approve:()=>askPin('Aprovar a prova do nível '+S.block,()=>{const b=S.block;S.log.push({d:today(),b});S.block++;S.lv[S.block]=today();addXP(50,'Prova do nível '+b+' aprovada');save();
   UI.view='home';render();modal(`<div class="card cele" style="padding-top:20px">${mascot('cheer',120)}<div class="big">+50 XP</div><h2>Nível ${b} aprovado!</h2><p>Prêmio: ${esc(S.prizes[b])}</p><div class="row"><button class="btn main" data-act="close">Continuar</button></div></div>`);confetti()}),
