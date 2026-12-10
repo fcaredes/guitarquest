@@ -667,9 +667,15 @@ const P={};
 const SEQS={reta:{n:'Reta',l:'Sobe todas as notas e desce todas.'},
  g3:{n:'Grupos de 3',l:'Três notas, volta e começa da segunda: 1-2-3, 2-3-4… até o topo, e desce do mesmo jeito.'},
  g4:{n:'Grupos de 4',l:'Quatro notas, volta e começa da segunda: 1-2-3-4, 2-3-4-5… até o topo, e desce do mesmo jeito.'},
- t3:{n:'Terças',l:'Pula uma nota e volta: 1-3, 2-4, 3-5… até o topo, e desce do mesmo jeito.'}};
+ t3:{n:'Terças',l:'Pula uma nota e volta: 1-3, 2-4, 3-5… até o topo, e desce do mesmo jeito.'},
+ /* Padrões 4 e 5 de "Patterns para Escalas Pentatônicas", Alex Meister, Apostila 1, p. 88 (docs/Modelos). Só na pentatônica (2 notas por corda). */
+ vv:{n:'Vai e volta',pent:1,l:'Grupos de 4: 2ª, 1ª, 3ª, 2ª nota (ex.: casas 8-5 na corda 6, 5 na corda 5, 8 na corda 6). Depois sobe uma corda e repete.'},
+ zz:{n:'Zigue-zague',pent:1,l:'Alterna duas cordas: 3ª, 1ª, 4ª, 2ª nota (ex.: 5 na corda 5, 5 na corda 6, 7 na corda 5, 8 na corda 6). Depois sobe uma corda.'}};
+const seqsFor=f=>Object.keys(SEQS).filter(q=>!SEQS[q].pent||f[0]==='p');
 function scaleSeq(f,t){const up=[];f.s.forEach((frs,si)=>frs.forEach(fr=>up.push([si,fr])));if(!t||t==='reta'||!SEQS[t])return up.concat(up.slice(1,-1).reverse());
- const dn=up.slice().reverse(),out=[],grp=t==='t3'?k=>[k,k+2]:k=>[...Array(t==='g3'?3:4)].map((_,i)=>k+i),span=t==='t3'?2:t==='g3'?2:3;
+ const dn=up.slice().reverse(),out=[];
+ if(t==='vv'||t==='zz'){[up,dn].forEach(arr=>{for(let k=0;k+(t==='vv'?2:3)<arr.length;k+=2)(t==='vv'?[k+1,k,k+2,k+1]:[k+2,k,k+3,k+1]).forEach(i=>out.push(arr[i]))});return out}
+ const grp=t==='t3'?k=>[k,k+2]:k=>[...Array(t==='g3'?3:4)].map((_,i)=>k+i),span=t==='t3'?2:t==='g3'?2:3;
  [up,dn].forEach(arr=>{for(let k=0;k+span<arr.length;k++)grp(k).forEach(i=>out.push(arr[i]))});return out}
 function seqForBlock(f){if(FORMS[f].easy)return null;const b=BLOCKS.findIndex(B=>B.forms.includes(f))+1;return b===2?'g3':b===3?'g4':b>=4?'t3':null}
 function setupPlayer(o){Object.assign(P,{kind:o.kind,form:o.form,prog:o.prog,bpm:o.bpm,sub:o.sub||1,beats:o.beats||4,laps:o.laps||Infinity,demo:!!o.demo,onEnd:o.onEnd||null,st:o.seq||'reta',seq:o.form?scaleSeq(FORMS[o.form],o.seq):null,last:null})}
@@ -1062,7 +1068,7 @@ function pracSum(){const k=UI.prac,easy=FORMS[UI.pform].easy;
  if(k==='imp')return STY[UI.istyle].n+' · '+fnm(UI.iform);return ''}
 function pracSheet(){const{forms,progs}=pracFix(),k=UI.prac,ch=(lab,items)=>`<p class="lbl">${lab}</p><div class="hs">${items}</div>`;let h='';
  if(k==='esc'){h=ch('Forma',forms.map(f=>`<button class="${UI.pform===f?'on':''} ${(S.forms[f]||0)>=TARGET?'ok':''}" data-act="pform" data-arg="${f}">${fnm(f)}</button>`).join(''));
-  if(!FORMS[UI.pform].easy)h+=ch('Sequência',Object.keys(SEQS).map(q=>`<button class="${UI.pseq===q?'on':''}" data-act="pseq" data-arg="${q}">${SEQS[q].n}</button>`).join(''));
+  if(!FORMS[UI.pform].easy)h+=ch('Sequência',seqsFor(UI.pform).map(q=>`<button class="${UI.pseq===q?'on':''}" data-act="pseq" data-arg="${q}">${SEQS[q].n}</button>`).join(''));
   h+=ch('Notas por clique',[1,2].map(n=>`<button class="${UI.psub===n?'on':''}" data-act="psub" data-arg="${n}">${n} ${n>1?'notas':'nota'}</button>`).join(''))}
  else if(k==='aco'){h=ch('Progressão',progs.map(p=>`<button class="${pk(UI.pprog)===pk(p)?'on':''} ${(S.progs[pk(p)]||0)>=2?'ok':''}" data-act="pprog" data-arg="${esc(pk(p))}">${esc(progLabel(p))}</button>`).join(''));
   h+=ch('Tempos por acorde',[4,2].map(n=>`<button class="${UI.pbeats===n?'on':''}" data-act="pbeats" data-arg="${n}">${n} tempos</button>`).join(''))}
@@ -1270,7 +1276,7 @@ const A={
   if(!/^\d{4,6}$/.test(p)){e.textContent='A senha precisa ter de 4 a 6 números.';return}if(p!==p2){e.textContent='As senhas não conferem.';return}
   S.name=n.slice(0,30);S.pin=p;S.lv={1:today()};save();render()},
  prac:v=>{M.stop();UI.prac=v;if(v==='imp')UI.pbpm=STY[UI.istyle].bpm;render()},
- pform:v=>{M.stop();UI.pform=v;render()},
+ pform:v=>{M.stop();UI.pform=v;if(SEQS[UI.pseq].pent&&v[0]!=='p')UI.pseq='reta';render()},
  popen:k=>{if(k==='tec'){A.go('techs');return}if(k==='quiz'){openNode('q','prac');return}M.stop();UI.prac=k;UI.pfull=true;if(k==='imp')UI.pbpm=STY[UI.istyle].bpm;render();window.scrollTo(0,0)},
  pexit:()=>{playerStop();UI.pfull=false;UI.sheet=false;closeModal();render();window.scrollTo(0,0)},
  psheet:()=>{UI.sheet=true;modal(pracSheet())},
