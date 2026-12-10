@@ -14,10 +14,18 @@ service cloud.firestore {
         allow create, update: if request.auth != null && request.auth.uid == uid
           && exists(/databases/$(database)/documents/g/$(gid))
           && !(uid in get(/databases/$(database)/documents/g/$(gid)).data.get('out', []))
-          && request.resource.data.keys().hasOnly(['name','wk','xpw','xp','minw','mint','st','lv','upd','goal'])
+          && request.resource.data.keys().hasOnly(['name','wk','xpw','xp','minw','mint','st','lv','upd','goal','req'])
           && request.resource.data.name is string && request.resource.data.name.size() <= 30;
         allow delete: if request.auth != null && (request.auth.uid == uid
           || get(/databases/$(database)/documents/g/$(gid)).data.own == request.auth.uid);
+      }
+
+      // Prova aprovada pelo celular do coordenador: só ele escreve; o aluno lê a sua.
+      match /ap/{uid} {
+        allow read: if request.auth != null && (request.auth.uid == uid
+          || get(/databases/$(database)/documents/g/$(gid)).data.own == request.auth.uid);
+        allow write: if request.auth != null
+          && get(/databases/$(database)/documents/g/$(gid)).data.own == request.auth.uid;
       }
     }
   }
