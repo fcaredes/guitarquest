@@ -71,7 +71,9 @@ button{font:inherit;cursor:pointer}
 .unit{width:100%;border-radius:18px;padding:14px 16px;color:#fff;margin-top:22px;background:var(--c);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 62%,#000)}
 .unit h2{font-size:21px;font-weight:800}
 .unit p{margin:3px 0 0;font-size:14px;opacity:.92}
+.up{display:flex;align-items:center;gap:10px;margin-top:8px}.upb{flex:1;height:10px;border-radius:5px;background:rgb(0 0 0/.22);overflow:hidden}.upb i{display:block;height:100%;border-radius:5px;background:#ffd84d}.up span{font-size:13px;font-weight:800;white-space:nowrap}
 .unit.lock{background:var(--line);color:var(--muted);box-shadow:none}
+.nw:has(.go1){margin-top:26px}
 .nw{position:relative;display:flex;flex-direction:column;align-items:center;transform:translateX(var(--x))}
 .node{position:relative;width:78px;height:72px;border-radius:50%;border:0;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 7px 0 color-mix(in srgb,var(--c) 58%,#000);transition:transform .08s,box-shadow .08s}
 .node:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 58%,#000)}
@@ -595,7 +597,9 @@ function impStep(s){const S0=STY[UI.istyle],ci=$('ci'),bar=Math.floor(s/8),i=s%8
  const ct=CT[ch];document.querySelectorAll('.fd').forEach(g=>{const [si,fr]=g.id.slice(2).split('_').map(Number);g.classList.toggle('ct',ct.includes((OPEN[si]+fr)%12))})}
 function tone(f){let c=M.ctx;try{if(!c){c=M.ctx=new(window.AudioContext||window.webkitAudioContext)()}c.resume()}catch(e){return}const t=c.currentTime+.02;
  [[1,.5],[2,.18],[3,.08]].forEach(([h,v])=>{const o=c.createOscillator(),g=c.createGain();o.type=h===1?'triangle':'sine';o.frequency.value=f*h;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.1);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+2.2)})}
-function chime(){const c=M.ctx;if(!c)return;const t=c.currentTime+.01;[[880,0],[1318.5,.09]].forEach(([f,d])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.25,t+d+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+.35);o.connect(g);g.connect(c.destination);o.start(t+d);o.stop(t+d+.4)})}
+function fanfare(){const c=M.ctx;if(c){const t=c.currentTime+.02;[[523.25,0],[659.25,.12],[783.99,.24],[1046.5,.36]].forEach(([f,d],i)=>{const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.18,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+(i===3?.7:.22));o.connect(g).connect(c.destination);o.start(t+d);o.stop(t+d+.8)})}buzz([30,60,30,60,80])}
+function buzz(p){try{if(navigator.vibrate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)navigator.vibrate(p)}catch(e){}}
+function chime(){buzz(25);const c=M.ctx;if(!c)return;const t=c.currentTime+.01;[[880,0],[1318.5,.09]].forEach(([f,d])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.25,t+d+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+.35);o.connect(g);g.connect(c.destination);o.start(t+d);o.stop(t+d+.4)})}
 const TU={on:false,stream:null,an:null,buf:null,raf:0,auto:true,sel:-1,cur:-1,tuned:[0,0,0,0,0,0],hist:[],hold:0,err:'',fr:0};
 function yin(x,sr){let r=0;for(let i=0;i<x.length;i++)r+=x[i]*x[i];if(Math.sqrt(r/x.length)<.004)return -1;
  const maxT=Math.floor(sr/70),minT=Math.floor(sr/900),W=x.length-maxT,d=new Float32Array(maxT+1);
@@ -956,14 +960,14 @@ function openNode(k,from){if(k==='v'){UI.view='prova';UI.les=null;render();windo
  M.stop();const L=buildLesson(k);Object.assign(L,{i:0,phase:'ready',gain:0,done:false,from:from||''});if(k==='q')L.quiz=makeQuiz();UI.les=L;setStep();render();window.scrollTo(0,0)}
 function setStep(){const L=UI.les,s=L.steps[L.i];L.phase=s.t==='learn'?'learn':'ready';
  if(s.t==='see'||s.t==='play')setupPlayer({kind:s.kind,form:s.form,prog:s.prog,bpm:s.bpm,sub:s.sub,beats:s.beats,laps:s.laps,demo:s.demo,seq:s.seq,onEnd:()=>{L.phase=s.t==='see'?'seen':'judge';renderAct()}})}
-function passStep(){const L=UI.les,s=L.steps[L.i];
+function passStep(){const L=UI.les,s=L.steps[L.i];chime();
  if(s.pass==='form'&&(S.forms[s.form]||0)<TARGET){S.forms[s.form]=TARGET;addXP(5,'Meta: '+FORMS[s.form].name);L.gain+=5;L.gold=true}
  if(s.pass==='tech'&&!S.tech[s.tech]){S.tech[s.tech]=1;addXP(5,'Técnica: '+TECHS[s.tech].name);L.gain+=5;L.gold=true}
  if(s.pass==='s1'&&(S.progs[pk(s.prog)]||0)<1){S.progs[pk(s.prog)]=1;save()}
  if(s.pass==='s2'&&(S.progs[pk(s.prog)]||0)<2){S.progs[pk(s.prog)]=2;addXP(5,'Acordes: '+s.prog.join('-'));L.gain+=5;L.gold=true}
  nextStep()}
 function nextStep(){const L=UI.les;playerStop();if(L.i>=L.steps.length-1){finishLesson();return}L.i++;setStep();render();window.scrollTo(0,0)}
-function finishLesson(){const L=UI.les;playerStop();L.done=true;if(L.k==='d'){S.treino[today()]=1}addXP(10,'Lição: '+L.title);L.gain+=10;save();render();window.scrollTo(0,0);confetti()}
+function finishLesson(){const L=UI.les;playerStop();L.done=true;if(L.k==='d'){S.treino[today()]=1}addXP(10,'Lição: '+L.title);L.gain+=10;save();render();window.scrollTo(0,0);confetti();fanfare()}
 function vLesson(){const L=UI.les;
  if(L.done){const m=minsToday();return `<div class="les"><div class="cele">${mascot('cheer',130)}<div class="big">+${L.gain} XP</div><h2>${L.gold?'Ficou dourado!':L.k==='d'?'Treino do dia feito!':'Lição concluída!'}</h2><p class="lead">${esc(L.title)}</p>
   <div class="stats3"><div><b>${m}/${S.goal}</b><span>min hoje</span></div><div><b>${streak()}</b><span>dias seguidos</span></div><div><b>${xpTotal()}</b><span>XP total</span></div></div></div>
@@ -1009,7 +1013,7 @@ function vSetup(){return `<div class="wrap"><div class="card" style="margin-top:
  <div id="serr" class="err"></div><div class="row"><button class="btn main" data-act="setup">Começar a trilha</button></div></div></div>`}
 function vHome(){const t=today(),wx=weekXP(),m=minsToday(),nx=nextNode();const OFF=[0,52,84,52,0,-52,-84,-52];let html='',idx=0;
  BLOCKS.forEach((B,i)=>{const n=i+1,lock=n>S.block;const ns=nodesOf(n);const cur=n===S.block?ns.findIndex(x=>!x.done):-1;
-  html+=`<section><div class="unit ${lock?'lock':''}" style="--c:${UCOL[i]}"><h2>Nível ${n} · ${B.t}</h2><p>${B.d}</p></div><div class="path">`;
+  const nd=ns.filter(x=>x.done).length;html+=`<section><div class="unit ${lock?'lock':''}" style="--c:${UCOL[i]}"><h2>Nível ${n} · ${B.t}</h2><p>${B.d}</p>${lock?'':`<div class="up"><div class="upb"><i style="width:${Math.round(100*nd/ns.length)}%"></i></div><span>${nd} de ${ns.length}</span></div>`}</div><div class="path">`;
   ns.forEach((x,j)=>{const off=OFF[idx++%OFF.length];const st=lock?'lock':x.done?'done':j===cur?'cur':'';const pop=UI.jd&&x.done&&x.k===UI.jd,arr=UI.jd&&j===cur;
    const ic=lock?I.lock:x.done&&x.ic!=='trophy'?I.check:I[x.ic];
    const masc=j===cur?`<span class="masc${arr?' arrive':''}" style="position:absolute;${off>0?'right':'left'}:calc(100% + 26px);top:0;color:var(--ink)">${mascot('idle',64)}</span>`:'';
