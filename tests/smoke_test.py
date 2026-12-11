@@ -41,20 +41,36 @@ async def main(mic):
         await pg.click('[data-act=skipgo]'); await pg.wait_for_timeout(5000)
         await pg.screenshot(path=f'{OUT}/02_licao_escala.png')
         await pg.evaluate("document.querySelector('[data-act=quit]').click()"); await pg.click('[data-act=quitok]')
-        # todas as técnicas
-        await pg.click('[data-act=go][data-arg=prac]'); await pg.click('[data-act=popen][data-arg=tec]')
-        ids = await pg.evaluate("[...document.querySelectorAll('[data-act=tnode]')].map(b=>b.dataset.arg)")
-        for k in ids:
+        # Praticar: cada card abre grupos que abrem e fecham (um por vez)
+        await pg.click('[data-act=go][data-arg=prac]')
+        for k in ('esc', 'aco', 'imp'):
+            await pg.click(f'[data-act=popen][data-arg={k}]'); await pg.wait_for_timeout(300)
+            await pg.screenshot(path=f'{OUT}/05_praticar_{k}.png', full_page=True)
+            await pg.click('[data-act=pcat]')
+        # todas as técnicas (abre um grupo de cada vez para achar todas)
+        await pg.click('[data-act=popen][data-arg=tec]'); await pg.wait_for_timeout(300)
+        await pg.screenshot(path=f'{OUT}/05_praticar_tec.png', full_page=True)
+        groups = await pg.evaluate("[...document.querySelectorAll('[data-act=pgrp]')].map(b=>b.dataset.arg)")
+        ids = []
+        for g in groups:
+            if not await pg.evaluate(f"!!document.querySelector('.ag.op [data-act=pgrp][data-arg=\"{g}\"]')"):
+                await pg.evaluate(f"document.querySelector('[data-act=pgrp][data-arg=\"{g}\"]').click()")
+            ids += [(g, k) for k in await pg.evaluate("[...document.querySelectorAll('[data-act=tnode]')].map(b=>b.dataset.arg)")]
+        for g, k in ids:
+            if not await pg.evaluate(f"!!document.querySelector('[data-act=tnode][data-arg={k}]')"):
+                await pg.evaluate(f"document.querySelector('[data-act=pgrp][data-arg=\"{g}\"]').click()")
             await pg.evaluate(f"document.querySelector('[data-act=tnode][data-arg={k}]').click()")
             await pg.click('[data-act=pgo]'); await pg.wait_for_timeout(1200)
             await pg.screenshot(path=f'{OUT}/tec_{k}.png')
             await pg.evaluate("document.querySelector('[data-act=quit]').click()"); await pg.click('[data-act=quitok]')
             await pg.click('[data-act=go][data-arg=prac]'); await pg.click('[data-act=popen][data-arg=tec]')
         print('técnicas testadas:', len(ids))
-        # improviso
+        # improviso: card → grupo → base
         await pg.click('[data-act=go][data-arg=prac]'); await pg.click('[data-act=popen][data-arg=imp]')
+        await pg.click('[data-act=pitem]'); await pg.wait_for_timeout(300)
         await pg.click('[data-act=ptoggle]'); await pg.wait_for_timeout(4000)
         await pg.screenshot(path=f'{OUT}/03_improviso.png'); await pg.click('[data-act=ptoggle]'); await pg.click('[data-act=pexit]')
+        assert await pg.evaluate("!!document.querySelector('[data-act=pitem]')"), 'sair do exercício deveria voltar aos grupos'
         # afinador
         await pg.click('[data-act=go][data-arg=tuner]'); await pg.wait_for_timeout(2500)  # o microfone liga sozinho
         await pg.screenshot(path=f'{OUT}/04_afinador.png')

@@ -327,7 +327,7 @@ nav button.on{color:var(--pri)}
 .pt{display:flex;align-items:center;gap:10px;padding-top:12px}.pt h2{font-size:24px}
 .pt .x{width:44px;height:44px;border:0;background:none;color:var(--muted);display:grid;place-items:center;margin-left:-10px}.pt .x svg{width:24px;height:24px}
 .psum{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;margin-top:8px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-weight:700;text-align:left}
-.psum b{flex:none;color:var(--pri);font-size:14px}
+.psum b{flex:none;color:var(--pri);font-size:14px}.psum span{font-size:15px;line-height:1.25}
 .dock.full{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 .modal:has(.sheet){place-items:end center;padding:0}
 .sheet{border-radius:22px 22px 0 0!important;max-height:86vh;overflow-y:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
@@ -347,8 +347,10 @@ nav button.on{color:var(--pri)}
 .rk.lead{background:#fff8e1;border-color:#ffc928}
 .rkp{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:800;font-size:17px}
 .rk.lead .rkp{background:#ffc928;color:#7a4f00}.rk.lead .rkp svg{width:22px;height:22px}
-.rkn{flex:1;min-width:0;display:grid;gap:3px}.rkn b{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkn small{color:var(--muted);font-weight:700}
-.rkn span{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}.rkn span svg{width:14px;height:14px}
+.rkn{flex:1;min-width:0;display:grid;gap:3px}.rkn b{font-size:18px;display:flex;align-items:center;gap:6px;min-width:0}.rkn small{color:var(--muted);font-weight:700}
+.rkn span{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}
+.rkn .rme{flex:none;font-size:15px}.card .jdrum{text-align:left;margin:8px 0 0}
+.rkn span.rnm{display:block;font-size:18px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.rkn span svg{width:14px;height:14px}
 .rkbar{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.rkbar u{display:block;height:100%;background:var(--ok)}
 .rkv{flex:none;text-align:right;font-size:26px;font-weight:800;line-height:1}.rkv small{display:block;font-size:12px;color:var(--muted);font-weight:700}
 .dso{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible}.dso button{white-space:normal}
@@ -363,6 +365,18 @@ nav button.on{color:var(--pri)}
 .aprok{display:block;margin:6px 0 2px;padding:10px 12px;border-radius:12px;background:#e8f7ec;color:var(--ok);font-weight:700;font-size:14px}
 .hs.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.hs.kg button{min-height:48px;justify-content:center;padding:4px}
 .jhero{text-align:center;padding-top:18px}.jhero h1{margin:6px 0 4px}.jhero p{margin:0 auto;max-width:340px}
+.inst{flex:none;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:8px;background:#ffedd5;color:#9a3412}.inst.guitarra{background:#e7f0ff;color:#1c4f9c}
+.jdrum{margin:20px 0 0;font-size:14px;color:var(--muted);text-align:center}.jdrum{line-height:1.5}.jdrum a{color:var(--pri);font-weight:800;padding:12px 2px}
+/* praticar: grupos que abrem e fecham, um por vez */
+.acc{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.ag{border:2px solid var(--line);border-bottom-width:4px;border-radius:18px;background:var(--bg);overflow:hidden}.ag.op{border-color:var(--pri)}
+.agh{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:10px 14px;border:0;background:none;color:var(--ink);text-align:left;font-family:inherit}
+.agh .agt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.agh b{font-size:17px;font-weight:800;line-height:1.2}.agh small{font-size:13px;color:var(--muted);font-weight:700}
+.agh .chev{flex:none;width:40px;height:40px;display:grid;place-items:center;color:var(--muted);transition:transform .15s}.agh .chev svg{width:24px;height:24px}.ag.op .chev{transform:rotate(180deg)}
+.ag .list{gap:0;margin-top:0;padding:0 4px 4px;animation:agin .18s ease-out}
+.ag .list .item{border:0;border-top:1px solid var(--line);border-radius:0;min-height:54px}
+.ag .tag.ok{display:inline-flex;align-items:center;gap:4px;background:#ffe9a8}.ag .stx{width:12px;height:12px}@keyframes agin{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.ag .list{animation:none}}
 .jcode{display:inline-block;margin-top:12px;padding:8px 16px;border-radius:14px;background:#fff8e1;border:2px solid #ffc928;font-size:15px}.jcode b{font-size:24px;letter-spacing:3px;margin-left:6px}
 .ios{margin:8px 0 0;padding-left:20px;display:grid;gap:8px}.ios svg{width:18px;height:18px;vertical-align:-3px}
 .jact{flex-direction:column}.jact>.btn{flex:none}
@@ -787,7 +801,7 @@ function stretchW(f){if(f._st)return f._st;if(f.q3||f.pos||f.easy)return null;co
  let a=lo,best=-1;for(let x=lo;x<=hi-3;x++){const c=all.filter(fr=>fr>=x&&fr<=x+3).length;if(c>best){best=c;a=x}}
  const o=new Set();f.s.forEach((frs,si)=>frs.forEach(fr=>{const d=fg[si+'_'+fr];if((fr<a&&d===1)||(fr>a+3&&d===4))o.add(si+'_'+fr)}));return o.size?o:null}
 function fretSVG(f,showFg){const fg=showFg?fingersOf(f):null;const all=f.s.flat();const lo=Math.min(...all),hi=Math.max(...all);const a=Math.max(0,lo-1),n=hi+1-a;
- const NS=f.pos?3:6,W=380,L=30,R=10,T=f.pos?28:20,G=f.pos?64:34,H=T+G*(NS-1)+(f.pos?54:40),fw=(W-L-R)/n,DR=f.pos?(fg?21:19):(fg?15.5:13.5);let g='';
+ const NS=f.pos?3:6,W=380,L=30,R=10,T=f.pos?28:20,G=f.pos?64:34,H=T+G*(NS-1)+(f.pos?54:40),fw=(W-L-R)/n,DR=Math.min(f.pos?(fg?21:19):(fg?15.5:13.5),fw*.45);let g='';
  for(let i=0;i<NS;i++){const y=T+i*G;g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--muted)" stroke-width="${1+i*.35}"/><text x="${L-13}" y="${y+4}" font-size="12" text-anchor="middle" fill="var(--muted)" font-weight="700">${SNM(5-i)}</text>`}
  for(let k=0;k<=n;k++){const x=L+k*fw;g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${T+G*(NS-1)}" stroke="${a+k===0?'var(--ink)':'var(--muted)'}" stroke-width="${a+k===0?7:1.5}"/>`;
   if(k<n)g+=`<text x="${x+fw/2}" y="${T+G*(NS-1)+(f.pos?46:30)}" font-size="13" font-weight="700" text-anchor="middle" fill="var(--muted)">${a+k+1}</text>`}
@@ -842,7 +856,7 @@ function chordSVG(name,bx){const C=chordShape(name);if(!C)return '';const sh=C.s
  return `<svg viewBox="-14 0 124 128" role="img" aria-label="Acorde ${esc(name)}">${g}</svg>`}
 function miniRing(p){const C=2*Math.PI*9;return `<svg class="mr" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="12" cy="12" r="9" fill="none" stroke="${p>=1?'var(--ok)':'var(--gold)'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,p))}" transform="rotate(-90 12 12)"/></svg>`}
 function ring(p,txt){const C=2*Math.PI*34;return `<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="${p>=1?'var(--ok)':'var(--gold)'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*Math.min(1,p)} ${C}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">${txt}</text></svg>`}
-const I={user:'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c.8-4 3.9-6.2 7.5-6.2s6.7 2.2 7.5 6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4a1.5 1.5 0 0 1 3 0v7M14 10.5V5.5a1.5 1.5 0 0 1 3 0V12M17 11V8.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1.2a6 6 0 0 1-4.6-2.2L3.6 15.6a1.6 1.6 0 0 1 2.4-2.1L8 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',flame:'<path d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-9z" fill="#ffb020"/><path d="M12 13c1.5 1.5 2.5 2.5 2.5 4a2.5 2.5 0 0 1-5 0c0-1.5 1-2.5 2.5-4z" fill="#ffe08a"/>',
+const I={chev:'<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',user:'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c.8-4 3.9-6.2 7.5-6.2s6.7 2.2 7.5 6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4a1.5 1.5 0 0 1 3 0v7M14 10.5V5.5a1.5 1.5 0 0 1 3 0V12M17 11V8.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1.2a6 6 0 0 1-4.6-2.2L3.6 15.6a1.6 1.6 0 0 1 2.4-2.1L8 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',flame:'<path d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-9z" fill="#ffb020"/><path d="M12 13c1.5 1.5 2.5 2.5 2.5 4a2.5 2.5 0 0 1-5 0c0-1.5 1-2.5 2.5-4z" fill="#ffe08a"/>',
  bolt:'<path d="M13 2L5 13h6l-1 9 8-11h-6z" fill="#ffd84d"/>',gift:'<rect x="4" y="10" width="16" height="11" rx="2" fill="#ffd84d"/><rect x="3" y="7" width="18" height="4" rx="1.5" fill="#ffc928"/><path d="M12 7v14" stroke="#c81d2b" stroke-width="2.4"/><path d="M12 7C9 7 7 3.5 9.5 3.5S12 7 12 7s.5-3.5 2.5-3.5S15 7 12 7z" fill="none" stroke="#fff" stroke-width="1.6"/>',
  scale:'<path d="M4 19h3.5v-5H4zM10.25 19h3.5v-9h-3.5zM16.5 19H20V5h-3.5z" fill="currentColor"/>',
  chord:'<rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.7 3v18M14.3 3v18M5 9h14M5 15h14" stroke="currentColor" stroke-width="1.5"/><circle cx="9.7" cy="12" r="2.4" fill="currentColor"/><circle cx="14.3" cy="6" r="2.4" fill="currentColor"/>',
@@ -1669,6 +1683,10 @@ const FB={apiKey:"AIzaSyAAWEjmRDE-fV6d82fF7vqBZyzyxyobvVw",authDomain:"trilha-gu
  storageBucket:"trilha-guitarra.firebasestorage.app",messagingSenderId:"568408188261",appId:"1:568408188261:web:3f426c990893ad3311ad8c"};
 const FBV='https://www.gstatic.com/firebasejs/10.12.2/';
 const APPURL='https://fcaredes.github.io/guitarquest/';
+/* app irmão da bateria: mesmo Firebase, mesmo placar (campo inst) */
+const DRUMURL='https://fcaredes.github.io/trilha-bateria/';
+const drumURL=id=>DRUMURL+'?d='+id,drumLine=id=>`Toca bateria? Entre pela Trilha da Bateria com este mesmo código: ${drumURL(id)}`;
+const drumHTML=id=>`<p class="jdrum">Toca bateria? Abra a <a href="${drumURL(id)}" target="_blank" rel="noopener">Trilha da Bateria</a> e entre com este mesmo código.</p>`;
 let fbP=null;
 function fbGet(){if(fbP)return fbP;
  fbP=(async()=>{const [a,au,fs]=await Promise.all([import(FBV+'firebase-app.js'),import(FBV+'firebase-auth.js'),import(FBV+'firebase-firestore-lite.js')]);
@@ -1685,11 +1703,13 @@ const gCode=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(x=>GCH[x%GCH.
 const inviteURL=id=>APPURL+'?d='+id;
 const weekMin=()=>Object.keys(S.play).filter(k=>k>=weekStart(new Date())).reduce((a,k)=>a+S.play[k],0)/60|0;
 function myStats(){return {name:(S.name||'Guitarrista').slice(0,30),wk:weekStart(new Date()),xpw:weekXP(),xp:xpTotal(),minw:weekMin(),
- mint:Math.floor((S.play[today()]||0)/60),st:streak(),lv:Math.min(S.block,BLOCKS.length),upd:Date.now(),goal:S.goal,req:S.req|0}}
+ mint:Math.floor((S.play[today()]||0)/60),st:streak(),lv:Math.min(S.block,BLOCKS.length),upd:Date.now(),goal:S.goal,req:S.req|0,inst:'guitarra'}}
 let gPushT=null;
 function grpPushSoon(){if(!S.grp)return;clearTimeout(gPushT);gPushT=setTimeout(grpPush,4000)}
 async function grpPush(){if(!S.grp||!navigator.onLine)return;try{const f=await fbGet();
- await f.fs.setDoc(f.fs.doc(f.db,'g',S.grp.id,'m',f.uid),myStats())}catch(e){if(String(e&&e.code).includes('permission'))grpGone()}}
+ const ref=f.fs.doc(f.db,'g',S.grp.id,'m',f.uid),st=myStats();
+ /* inst é campo novo: se as regras do Firestore ainda não aceitam, grava sem ele antes de concluir que saiu da disputa */
+ try{await f.fs.setDoc(ref,st)}catch(e){if(!String(e&&e.code).includes('permission'))throw e;delete st.inst;await f.fs.setDoc(ref,st)}}catch(e){if(String(e&&e.code).includes('permission'))grpGone()}}
 function pinBack(){if(S.pinOld){S.pin=S.pinOld;S.pinOld=null;S.pinH=null}}
 function grpGone(){S.grp=null;pinBack();UI.dsp=null;save();if(UI.view==='disputa'){UI.view='eu'}render();toastMsg('Você não está mais na disputa.')}
 function toastMsg(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
@@ -1704,16 +1724,16 @@ async function grpLoad(){if(!S.grp)return;UI.dsp=Object.assign(UI.dsp||{},{busy:
  if(UI.view==='disputa'||UI.view==='pais')render()}
 /* placar de um participante, já ajustado: semana velha conta zero, sequência parada conta zero */
 function dRow(m){const wk=weekStart(new Date()),y=new Date();y.setDate(y.getDate()-1);const yd=dstr(y),ud=dstr(new Date(m.upd||0));
- const cur=m.wk===wk;return {name:m.name||'?',uid:m.uid,xpw:cur?m.xpw|0:0,minw:cur?m.minw|0:0,st:ud>=yd?m.st|0:0,xp:m.xp|0,lv:m.lv|0,today:ud===today()?m.mint|0:0,goal:m.goal||20,req:m.req|0}}
+ const cur=m.wk===wk;return {name:m.name||'?',uid:m.uid,xpw:cur?m.xpw|0:0,minw:cur?m.minw|0:0,st:ud>=yd?m.st|0:0,xp:m.xp|0,lv:m.lv|0,today:ud===today()?m.mint|0:0,goal:m.goal||20,req:m.req|0,inst:m.inst==='bateria'?'bateria':'guitarra'}}
 const DSORT={xpw:['XP da semana','XP'],minw:['Minutos da semana','min'],st:['Dias seguidos','dias'],xp:['XP total','XP']};
 function vDisputa(){const D=UI.dsp||(UI.dsp={data:dCache(),first:1}),c=(D.data&&D.data.id===(S.grp&&S.grp.id))?D.data:null,k=UI.dsort||'xpw';
  if(D.first){D.first=0;setTimeout(grpLoad,0)}
  const rows=c?c.list.map(dRow).sort((a,b)=>b[k]-a[k]||(b.uid===c.me)-(a.uid===c.me)||a.name.localeCompare(b.name)):[];
  let pos=0;rows.forEach((r,i)=>{if(i===0||rows[i-1][k]!==r[k])pos=i+1;r.pos=pos});
- const zero=rows.length&&rows.every(r=>!r[k]);
+ const zero=rows.length&&rows.every(r=>!r[k]),mix=rows.some(r=>r.inst!==rows[0].inst);
  const wd=(new Date().getDay()+6)%7,left=7-wd;
  const list=rows.map(r=>{const me=c&&r.uid===c.me,lead=r.pos===1&&r[k]>0,pc=Math.min(100,Math.round(r.today/Math.max(1,r.goal)*100));
-  return `<li class="rk${me?' me':''}${lead?' lead':''}"><span class="rkp">${lead?svgI('crown'):r.pos}</span><div class="rkn"><b>${esc(r.name)}${me?' <small>(você)</small>':''}</b>
+  return `<li class="rk${me?' me':''}${lead?' lead':''}"><span class="rkp">${lead?svgI('crown'):r.pos}</span><div class="rkn"><b><span class="rnm">${esc(r.name)}</span>${me?'<small class="rme">(você)</small>':''}${mix?`<em class="inst ${r.inst}">${r.inst}</em>`:''}</b>
   <span>${svgI('bolt')}${r.xpw} XP · ${svgI('clock')}${r.minw} min · ${svgI('flame')}${r.st} ${r.st===1?'dia':'dias'} · nível ${r.lv}</span>
   ${S.grp.own&&!me&&r.req&&r.req===r.lv?(c.ap&&c.ap[r.uid]===r.req?`<span class="aprok">✓ Prova aprovada. O nível ${r.req+1} abre quando ${esc(r.name)} abrir o app.</span>`:`<button class="btn apr" data-act="gapr" data-arg="${r.uid}">${svgI('trophy')}Aprovar prova do nível ${r.req}</button>`):''}<span class="rkm"><i class="rkbar"><u class="${pc>=100?'full':''}" style="width:${pc}%"></u></i>hoje ${r.today}/${r.goal} min</span></div><span class="rkv">${r[k]}<small>${DSORT[k][1]}</small></span></li>`}).join('');
  const sub=zero?'Ninguém pontuou ainda. Faça uma lição e saia na frente!':k==='xpw'||k==='minw'?`Termina no domingo${left===1?': é hoje!':' (faltam '+left+' dias, contando hoje)'}. Na segunda zera.`:k==='st'?'Quem treina todo dia sobe aqui. Domingo não quebra a sequência.':'Tudo o que cada um já juntou.';
@@ -1736,7 +1756,7 @@ function vJoin(){const code=UI.inv,J=UI.join||{},st=isStand(),ios=isIOS();
  ${inst}${askName?`<div class="card"><h3>${inst?'2. ':''}Seu nome</h3><label for="jname">Como você quer aparecer no placar</label><input id="jname" maxlength="30" autocomplete="off" placeholder="Ex.: Pedro" value="${esc(S.name||'')}">
  <p class="muted" style="font-size:14px">A senha da Área do coordenador passa a ser a de quem criou a disputa.</p>${J.err?`<div class="err">${esc(J.err)}</div>`:''}</div>
  <div class="row jact"><button class="btn main full" data-act="join" ${J.busy?'disabled':''}>${J.busy?'Entrando…':'Entrar na disputa'}</button><button class="btn full" data-act="joinno">Agora não</button></div>`
- :`<div class="row jact"><button class="btn full" data-act="joinhere">Entrar sem instalar</button><button class="btn full" data-act="joinno">Agora não</button></div>`}</div>`}
+ :`<div class="row jact"><button class="btn full" data-act="joinhere">Entrar sem instalar</button><button class="btn full" data-act="joinno">Agora não</button></div>`}${drumHTML(code)}</div>`}
 async function doJoin(){const n=$('jname').value.trim().slice(0,30);if(!n){UI.join={err:'Escreva seu nome.'};render();return}
  UI.join={busy:1};render();
  try{const f=await fbGet();const g=await f.fs.getDoc(f.fs.doc(f.db,'g',UI.inv));if(!g.exists()){UI.join={err:'Código não encontrado. Confira o link com quem te convidou.'};render();return}
@@ -1766,11 +1786,11 @@ function grpCard(){if(!S.grp)return `<div class="card"><h3>Disputa</h3><p class=
  const D=UI.dsp||(UI.dsp={data:dCache(),first:1});if(D.first){D.first=0;setTimeout(grpLoad,0)}const c=D.data&&D.data.id===S.grp.id?D.data:null;
  const mem=c?c.list.map(m=>`<li><span>${esc(m.name||'?')}</span>${m.uid===c.me?'<small class="muted">você</small>':`<button class="btn gk" data-act="gkickask" data-arg="${m.uid}">Tirar</button>`}</li>`).join(''):'<li><span class="muted">Carregando…</span></li>';
  return `<div class="card"><h3>Disputa</h3><p class="muted">Mande este link pelo WhatsApp. Quem abrir instala o app e entra só com o nome.</p>
- <div class="jcode" style="margin-top:10px">Código <b>${S.grp.id}</b></div><div class="glink">${inviteURL(S.grp.id)}</div><div class="row jact"><button class="btn main full" data-act="gshare">${svgI('share')}Mandar convite</button><button class="btn full" data-act="gcopy">Copiar link</button></div><p id="gmsg" class="muted"></p>
+ <div class="jcode" style="margin-top:10px">Código <b>${S.grp.id}</b></div><div class="glink">${inviteURL(S.grp.id)}</div>${drumHTML(S.grp.id)}<div class="row jact"><button class="btn main full" data-act="gshare">${svgI('share')}Mandar convite</button><button class="btn full" data-act="gcopy">Copiar link</button></div><p id="gmsg" class="muted"></p>
  <h3 style="margin-top:14px">Participantes</h3><ul class="gmem">${mem}</ul></div>`}
-async function grpShare(){const url=inviteURL(S.grp.id),text='Bora treinar guitarra! Entra na nossa disputa na Trilha da Guitarra: ';
- if(navigator.share){try{await navigator.share({title:'Disputa de guitarra',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
- location.href='https://wa.me/?text='+encodeURIComponent(text+url)}
+async function grpShare(){const url=inviteURL(S.grp.id),text='Bora treinar! Entra na nossa disputa na Trilha da Guitarra: '+url+'\n\n'+drumLine(S.grp.id);
+ if(navigator.share){try{await navigator.share({title:'Disputa de guitarra e bateria',text});return}catch(e){if(e&&e.name==='AbortError')return}}
+ location.href='https://wa.me/?text='+encodeURIComponent(text)}
 /* convite pelo link */
 const IKEY='trilha-convite';
 (()=>{const m=location.search.match(/[?&]d=([A-Z0-9]{6})/i);let c=m?m[1].toUpperCase():null;try{if(c)localStorage.setItem(IKEY,c);else c=localStorage.getItem(IKEY)}catch(e){}
@@ -1844,7 +1864,25 @@ function pracSheet(){const{forms,progs}=pracFix(),k=UI.prac,ch=(lab,items)=>`<p 
   h+=tomRow(STY[UI.istyle].fixed?null:styQ(UI.istyle),tq(styQ(UI.istyle)),STY[UI.istyle].root,'ptomi');
   h+=`<p class="muted" style="margin:8px 0 0">Escala sugerida: <b>${esc(SY(K(UI.istyle,'s')).esc)}</b></p>`;h+=ch('Escala no braço',impForms(forms).map(f=>`<button class="${UI.iform===f?'on':''}" data-act="iform" data-arg="${f}">${inm(f)}</button>`).join(''))}
  return `<div class="card sheet"><h2>${PM[k].n}</h2>${h}<div class="row shok"><button class="btn main full" data-act="shclose">Pronto</button></div></div>`}
+/* Praticar: Escalas, Acordes, Improviso e Técnicas abrem uma tela com grupos que abrem e fecham (um por vez, o primeiro já aberto) */
+function pracGroups(k){const g=[],add=(n,it)=>{if(it.length)g.push({n,it})};
+ if(k==='esc'){const{forms}=pracFix();STYPE.forEach(st=>add(st.n,st.fs.filter(f=>forms.includes(f)).map(f=>({a:'pitem',v:'esc:'+f,n:st.q?(FORMS[f].cq&&!FORMS[f].km?FM(fKey(f)).name.slice(7):FL[f]):fnm(f),ok:(S.forms[f]||0)>=TARGET}))))}
+ else if(k==='aco'){const{progs}=pracFix(),seen={},pl=progs.filter(p=>{const q=KPq(p);if(!q)return false;const x=pk(q);if(seen[x])return false;return seen[x]=1}),
+  mine=p=>(S.comp||[]).some(q=>pk(q)===pk(p)),it=p=>({a:'pitem',v:'aco:'+pk(p),n:progLabel(KPp(p)),ok:(S.progs[pk(p)]||0)>=2});
+  add('Em tom maior',pl.filter(p=>!mine(p)&&p.length<=4&&progQ(p)==='M').map(it));add('Em tom menor',pl.filter(p=>!mine(p)&&p.length<=4&&progQ(p)==='m').map(it));
+  add('Campos e blues',pl.filter(p=>!mine(p)&&p.length>4).map(it));add('Minhas sequências',pl.filter(mine).map(it))}
+ else if(k==='imp'){const ss=Object.keys(STY).filter(styOk),it=q=>({a:'pitem',v:'imp:'+q,n:STY[q].c||STY[q].n.replace(/ em (Lá|Dó)( menor| maior)?/,''),tag:'tocar'});
+  add('Rock, pop e blues',ss.filter(q=>!STY[q].meter&&!STY[q].fixed).map(it));add('Outros compassos',ss.filter(q=>STY[q].meter).map(it));add('Modos',ss.filter(q=>STY[q].fixed).map(it))}
+ else if(k==='tec')TGRP.forEach((gn,gi)=>add(gn,Object.keys(TECHS).filter(t=>TECHS[t].grp===gi&&!TECHS[t].hide).sort((a,b)=>TECHS[a].lvl-TECHS[b].lvl).map(t=>({a:'tnode',v:t,n:TECHS[t].name,ok:!!(S.tech||{})[t],tag:TECHS[t].lvl>S.block?'nível '+TECHS[t].lvl:'praticar'}))));
+ return g}
+const PUNIT={esc:['formas','douradas'],aco:['sequências','douradas'],imp:['bases'],tec:['técnicas','douradas']},PSUB={esc:'Escolha uma forma para tocar.',aco:'Escolha uma sequência para tocar.',imp:'Escolha uma base para tocar por cima.'};
+const one=(n,w)=>n+' '+(n===1?w.replace(/s$/,''):w);
+function accHTML(k){const gs=pracGroups(k);if(UI.pgrp==null||(UI.pgrp&&!gs.some(g=>g.n===UI.pgrp)))UI.pgrp=gs[0]?gs[0].n:'';const u=PUNIT[k];
+ if(!gs.length)return '<p class="muted">Ainda nada liberado aqui. Siga a Trilha!</p>';
+ return `<div class="acc">${gs.map(g=>{const op=UI.pgrp===g.n,dn=g.it.filter(x=>x.ok).length;return `<div class="ag${op?' op':''}"><button class="agh" data-act="pgrp" data-arg="${esc(g.n)}" aria-expanded="${op}"><span class="agt"><b>${esc(g.n)}</b><small>${u[1]&&dn?dn+' de '+g.it.length+' '+u[1]:one(g.it.length,u[0])}</small></span><span class="chev" aria-hidden="true">${svgI('chev')}</span></button>
+ ${op?`<div class="list">${g.it.map(x=>`<button class="item" data-act="${x.a}" data-arg="${esc(x.v)}"><span>${esc(x.n)}</span><span class="tag ${x.ok?'ok':''}">${x.ok?'<svg class="stx" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#f2b400"/></svg>dourada':x.tag||'praticar'}</span></button>`).join('')}</div>`:''}</div>`}).join('')}</div>`}
 function vPrac(){
+ if(!UI.pfull&&UI.pcat)return `<div class="wrap"><button class="back" data-act="pcat" data-arg="">← Praticar</button><h1 style="font-size:32px;margin-top:4px">${PM[UI.pcat].n}</h1><p class="muted">${PSUB[UI.pcat]}</p>${accHTML(UI.pcat)}</div>`;
  if(!UI.pfull)return `<div class="wrap"><div class="ph"><h1 style="font-size:32px">Praticar</h1></div><p class="muted" style="margin:4px 0 0">Toque livre, do jeito que quiser. A rotina guiada fica no Treino do dia, na Trilha.</p>
   <div class="pgrid">${Object.keys(PM).map(k=>`<button class="pcard" data-act="popen" data-arg="${k}"><span class="pic">${svgI(PM[k].ic)}</span><b>${PM[k].n}</b><small>${PM[k].d}</small></button>`).join('')}</div></div>`;
  pracFix();const k=UI.prac;
@@ -1911,8 +1949,8 @@ function vTuner(){const n=TU.tuned.filter(Boolean).length,sel=TU.sel>=0?TU.sel:T
  ${n?'<div class="row"><button class="btn full" data-act="treset">Recomeçar</button></div>':''}</div>`}
 function tprogTxt(){const n=TU.tuned.filter(Boolean).length;if(n===6)return 'Todas as 6 cordas afinadas! Pode tocar.';const nx=[0,1,2,3,4,5].find(i=>!TU.tuned[i]);return n+' de 6 afinadas · próxima: corda '+STR[nx][1]+' ('+STR[nx][0]+')'}
 function vTechs(){return `<div class="wrap"><button class="back" data-act="go" data-arg="prac">← Praticar</button><h1 style="font-size:32px;margin-top:4px">Técnicas</h1>
- <p class="muted">Cada técnica tem animação, som e prática no tempo. O nível diz quando ela entra na trilha, mas dá para ver qualquer uma agora.</p>
- ${TGRP.map((gn,gi)=>`<p class="lbl" style="font-size:15px;color:var(--ink);margin-top:20px">${gn}</p><div class="list">${Object.keys(TECHS).filter(k=>TECHS[k].grp===gi&&!TECHS[k].hide).sort((a,b)=>TECHS[a].lvl-TECHS[b].lvl).map(k=>`<button class="item" data-act="tnode" data-arg="${k}"><span>${TECHS[k].name}</span><span class="tag ${(S.tech||{})[k]?'ok':''}">${(S.tech||{})[k]?'dourada':'nível '+TECHS[k].lvl}</span></button>`).join('')}</div>`).join('')}</div>`}
+ <p class="muted">Dá para ver qualquer técnica agora.</p>
+ ${accHTML('tec')}</div>`}
 function vProva(){if(S.block>BLOCKS.length)return `<div class="wrap"><button class="back" data-act="home">← Trilha</button><div class="card cele"><div class="big">${BLOCKS.length}/${BLOCKS.length}</div><h2>Trilha completa!</h2><p>Os próximos níveis (tétrades, palhetada rápida, modos e mais) chegam numa atualização do app.</p></div></div>`;
  const b=S.block,B=BLOCKS[b-1],r=reqs(b),left=r.filter(x=>!x.ok).length;
  return `<div class="wrap"><button class="back" data-act="home">← Trilha</button><h1 style="font-size:32px;margin-top:4px">Prova do nível ${b}</h1>
@@ -2019,6 +2057,7 @@ function histSync(){const d=isDeep(),h=history.state&&history.state.trilha;if(d&
 function goBack(){if($('modal').innerHTML){if(UI.sheet)UI.sheet=false;closeModal();return}
  const L=UI.les;if(L){if(L.done){L.from?A.go(L.from):A.home()}else A.quit();return}
  if(UI.view==='prac'&&UI.pfull){A.pexit();return}
+ if(UI.view==='prac'&&UI.pcat){A.pcat('');return}
  A.go({techs:'prac',pais:'eu',prova:'home'}[UI.view]||'home')}
 addEventListener('popstate',()=>{if(histSkip){histSkip=0;histSync();return}goBack();histSync()});
 
@@ -2033,7 +2072,7 @@ function askPin(title,ok){pinOk=ok;modal(`<div class="card"><h2>${title}</h2><la
 
 /* ---------- ações ---------- */
 const A={
- go:v=>{M.stop();tunStop();if((v==='disputa'||v==='pais')&&UI.dsp)UI.dsp.first=1;if(v==='prac'){UI.pfull=false;UI.sheet=false}UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();if(v==='home')scrollCur();else window.scrollTo(0,0);if(v==='tuner')micStart();else maybeStreak()},
+ go:v=>{M.stop();tunStop();if((v==='disputa'||v==='pais')&&UI.dsp)UI.dsp.first=1;if(v==='prac'){UI.pfull=false;UI.sheet=false;UI.pcat=null}UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();if(v==='home')scrollCur();else window.scrollTo(0,0);if(v==='tuner')micStart();else maybeStreak()},
  lvo:v=>{UI.lvo=UI.lvo||{};UI.lvo[v]=!UI.lvo[v];render()},
  home:()=>{M.stop();const L=UI.les;UI.jd=L&&L.done?L.k:null;UI.les=null;UI.view='home';render();UI.jd=null;scrollCur();if(document.querySelector('.nw.pop'))setTimeout(maybeStreak,1500);else maybeStreak()},
  streak:()=>showStreak(false),
@@ -2069,7 +2108,14 @@ const A={
   S.name=n.slice(0,30);S.pin=p;S.lv={1:today()};save();render()},
  prac:v=>{M.stop();UI.prac=v;if(v==='imp')UI.pbpm=SY(UI.istyle).bpm;render()},
  pform:v=>{M.stop();UI.pform=v;if(SEQS[UI.pseq].pent&&v[0]!=='p')UI.pseq='reta';render()},
- popen:k=>{if(k==='tec'){A.go('techs');return}if(k==='quiz'){openNode('q','prac');return}M.stop();UI.prac=k;UI.pfull=true;if(k==='imp')UI.pbpm=SY(UI.istyle).bpm;render();window.scrollTo(0,0)},
+ popen:k=>{if(k==='tec'){UI.pgrp=null;A.go('techs');return}if(k==='quiz'){openNode('q','prac');return}if(PSUB[k]){A.pcat(k);return}M.stop();UI.prac=k;UI.pfull=true;if(k==='imp')UI.pbpm=SY(UI.istyle).bpm;render();window.scrollTo(0,0)},
+ pcat:a=>{UI.pcat=a||null;UI.pgrp=null;render();window.scrollTo(0,0)},
+ pgrp:a=>{UI.pgrp=UI.pgrp===a?'':a;render()},
+ pitem:v=>{const i=v.indexOf(':'),k=v.slice(0,i),x=v.slice(i+1);M.stop();UI.prac=k;
+  if(k==='esc'){UI.pform=x;if(SEQS[UI.pseq].pent&&!'pb'.includes(x[0])||FORMS[x].arp)UI.pseq='reta'}
+  else if(k==='aco')UI.pprog=x.split('-');
+  else if(k==='imp'){UI.istyle=x;if(UI.iform&&(!SY(x).fam.includes(FM(UI.iform).fam||UI.iform[0])||STY[x].fixed))UI.iform=null;UI.pbpm=SY(x).bpm}
+  UI.pfull=true;render();window.scrollTo(0,0)},
  pexit:()=>{playerStop();UI.pfull=false;UI.sheet=false;closeModal();render();window.scrollTo(0,0)},
  psheet:()=>{UI.sheet=true;modal(pracSheet())},
  shclose:()=>{UI.sheet=false;closeModal()},
