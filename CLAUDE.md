@@ -33,6 +33,8 @@ Leia também: `docs/curriculo.md` (o que ensinar e em que ordem), `docs/ux.md` (
 | `P`, `setupPlayer`, `playerStep` | Player das lições de escala (nota acesa no tempo) e de acordes (troca guiada) |
 | `buildLesson`, `setStep`, `passStep`, `vLesson`, `renderAct` | Motor de lições: passos `see`/`play`/`learn`/`quiz`/`tdemo`/`tplay`, fases `ready`/`run`/`seen`/`judge` |
 | `pracGroups`, `accHTML` | Praticar: Escalas, Acordes, Improviso e Técnicas abrem grupos que abrem e fecham (`UI.pcat`, `UI.pgrp`, ações `pcat`/`pgrp`/`pitem`); o item abre a tela cheia, e `pexit` volta ao grupo |
+| `actx`, `sfx`, `fbHead`, `PRAISE`, `ansSfx` | Sons sintetizados iguais aos do app da bateria (`tap`, `open`, `ok`, `combo`, `no`; `TAPS` no despachante de cliques) e barra de resposta estilo Duolingo no quiz, ouvido, símbolos e "Ache a casa" (seguidas em `L.cb`/`Q.cb`) |
+| `scrollCur`, `UI.lastNode` | Ao voltar de uma lição, a trilha centraliza a bolinha aberta no espaço livre e pisca um anel dourado (`.node.back`) |
 | `vHome`, `vPrac`, `vTechs`, `vTuner`, `vProva`, `vPais` | Telas |
 | `A` | Todas as ações de clique (`data-act` + `data-arg`) |
 

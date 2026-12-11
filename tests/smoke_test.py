@@ -41,11 +41,32 @@ async def main(mic):
         await pg.click('[data-act=skipgo]'); await pg.wait_for_timeout(5000)
         await pg.screenshot(path=f'{OUT}/02_licao_escala.png')
         await pg.evaluate("document.querySelector('[data-act=quit]').click()"); await pg.click('[data-act=quitok]')
+        # voltar da lição para a trilha: a tela volta na bolinha que ele abriu (não no topo)
+        await pg.click('[data-act=go][data-arg=home]'); await pg.wait_for_timeout(300)
+        k = await pg.evaluate("(()=>{const ns=[...document.querySelectorAll('.node:not(.lock):not(.cur)')];const n=ns[ns.length-1];n.scrollIntoView({block:'center'});return n.dataset.arg})()")
+        await pg.evaluate(f"document.querySelector('.node[data-arg=\"{k}\"]').click()"); await pg.wait_for_timeout(300)
+        await pg.evaluate("window.scrollTo(0,0)")
+        if await pg.evaluate("!!document.querySelector('[data-act=quit]')"):
+            await pg.evaluate("document.querySelector('[data-act=quit]').click()"); await pg.click('[data-act=quitok]')
+        else:
+            await pg.evaluate("document.querySelector('[data-act=home]').click()")
+        await pg.wait_for_timeout(400)
+        y = await pg.evaluate(f"document.querySelector('.node[data-arg=\"{k}\"]').getBoundingClientRect().top")
+        assert 0 < y < 844, f'a trilha não voltou na lição aberta ({k}, y={y})'
+        await pg.screenshot(path=f'{OUT}/06_volta_trilha.png')
+        assert await pg.evaluate("k=>[...document.querySelectorAll('.node')].find(n=>n.dataset.arg===k).classList.contains('back')", k), 'a bolinha aberta não ganhou o destaque'
         # Praticar: cada card abre grupos que abrem e fecham (um por vez)
         await pg.click('[data-act=go][data-arg=prac]')
         for k in ('esc', 'aco', 'imp'):
             await pg.click(f'[data-act=popen][data-arg={k}]'); await pg.wait_for_timeout(300)
             await pg.screenshot(path=f'{OUT}/05_praticar_{k}.png', full_page=True)
+            if k == 'esc':  # fechar um grupo não reabre o primeiro, nem depois de abrir e sair de um exercício
+                await pg.click('[data-act=pgrp] >> nth=0'); await pg.wait_for_timeout(200)
+                assert not await pg.evaluate("!!document.querySelector('.ag.op')"), 'o grupo fechado reabriu'
+                await pg.click('[data-act=pgrp] >> nth=1'); await pg.click('[data-act=pitem] >> nth=0'); await pg.wait_for_timeout(300)
+                await pg.click('[data-act=pexit]'); await pg.wait_for_timeout(200)
+                await pg.click('[data-act=pgrp] >> nth=1'); await pg.wait_for_timeout(200)
+                assert not await pg.evaluate("!!document.querySelector('.ag.op')"), 'o grupo fechado reabriu depois do exercício'
             await pg.click('[data-act=pcat]')
         # todas as técnicas (abre um grupo de cada vez para achar todas)
         await pg.click('[data-act=popen][data-arg=tec]'); await pg.wait_for_timeout(300)
