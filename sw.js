@@ -1,6 +1,6 @@
 /* Service worker: deixa o app funcionar offline.
    Ao mudar qualquer arquivo do app, aumente o número da versão abaixo. */
-const VERSION='trilha-v31';
+const VERSION='trilha-v32';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
