@@ -1704,8 +1704,8 @@ function treinoNodes(n,les){const t=today(),from=S.lv[n]||'',to=S.lv[n+1]||'9999
  dn=Object.keys(tr).filter(d=>d>=from&&d<to).sort(),hoje=!!tr[t];
  const out=dn.map((d,i)=>({k:d===t?'d':'dd:'+i,ic:'flame',lab:'Treino '+(i+1),done:true}));if(n!==S.block)return out;
  let need=Math.max(0,10-daysIn(n)+(hoje?0:S.sess[t]?1:0));if(!hoje&&!need&&!dn.length)need=1;
- /* aparecem o de hoje e o de amanhã; os outros viram uma bolinha só: "+N treinos até a prova" */
- const show=Math.min(need,hoje?1:2);for(let j=0;j<show;j++){const i=dn.length+j,now=!hoje&&j===0;
+ /* aparece só o próximo: o de hoje; o de amanhã só depois de fazer o de hoje. Os outros viram "+N treinos até a prova" */
+ const show=Math.min(need,1);for(let j=0;j<show;j++){const i=dn.length+j,now=!hoje&&j===0;
   out.push(now?{k:les?'d':'dl',ic:'flame',lab:'Treino '+(i+1),done:false,wait:!les}:{k:'dw:'+i,ic:'flame',lab:'Treino '+(i+1),done:false,wait:1,sub:'<small class="nwd">amanhã</small>'})}
  if(need>show)out.push({k:'dw:+',ic:'flame',num:'+'+(need-show),lab:(need-show>1?'treinos':'treino')+' até a prova',done:false,wait:1});
  return out}
