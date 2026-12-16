@@ -43,7 +43,7 @@ async def main(mic):
         await pg.evaluate("document.querySelector('[data-act=quit]').click()"); await pg.click('[data-act=quitok]')
         # voltar da lição para a trilha: a tela volta na bolinha que ele abriu (não no topo)
         await pg.click('[data-act=go][data-arg=home]'); await pg.wait_for_timeout(300)
-        k = await pg.evaluate("(()=>{const ns=[...document.querySelectorAll('.node:not(.lock):not(.cur)')];const n=ns[ns.length-1];n.scrollIntoView({block:'center'});return n.dataset.arg})()")
+        k = await pg.evaluate("(()=>{const ns=[...document.querySelectorAll('.node:not(.lock):not(.cur):not(.wait)')];const n=ns[ns.length-1];n.scrollIntoView({block:'center'});return n.dataset.arg})()")
         await pg.evaluate(f"document.querySelector('.node[data-arg=\"{k}\"]').click()"); await pg.wait_for_timeout(300)
         await pg.evaluate("window.scrollTo(0,0)")
         if await pg.evaluate("!!document.querySelector('[data-act=quit]')"):

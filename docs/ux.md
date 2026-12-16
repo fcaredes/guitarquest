@@ -31,7 +31,7 @@ Princípio: **o app decide o próximo passo e o aluno só confirma**. Escolha li
 | --- | --- | --- | --- |
 | Trilha | Continuar + anel da meta | Faixa compacta (sequência, XP, prêmio); bolinhas | Requisitos, textos longos |
 | Lição antes de tocar | Desenho grande + Começar | Andamento e voltas numa linha | Controles de bpm |
-| Escala tocando | Nota acesa + "Corda 5 · casa 7" | Próxima nota tracejada, batidas, volta | Notas que não são a da vez ficam apagadas |
+| Escala tocando | Nota acesa + "Corda 5 · casa 7" | Batidas, volta | Notas que não são a da vez ficam apagadas; nada de "próxima nota" (o pai pediu em 2026-12-16: um ponto de atenção só) |
 | Acordes tocando | Acorde atual grande | Próximo acorde com "troca em 2" (pisca amarelo na última batida) | Sequência numa linha pequena |
 | Técnica | Animação + legenda do movimento | Tablatura com a coluna da vez acesa | — |
 
