@@ -39,5 +39,7 @@ são **tríades nas 3 ou 4 cordas agudas** (acordes pequenos). Se for outra cois
 2. **Lição "Reggae"** (nível 8): (a) skank no "e" de cada tempo, palheta para baixo, acorde curto; (b) baixo-cima no contratempo; base nova de reggae no Improviso.
 3. **Lição "Ijexá"** (nível 8 ou 9): a figura semicolcheia-colcheia-semicolcheia no 1º tempo, com acorde pequeno; base de ijexá no Improviso.
 
-Perguntas para o pai: entra no nível 8 (junto da menor natural) ou num nível novo? Axé como ijexá está bom?
+**Decisão do pai (2026-12-16): aprovado como proposto** (nível 8; axé = ijexá; "micro acordes" = os acordes pequenos agudos de levada, que no funk se chamam "tiny chords" ([MusicRadar, Mark Lettieri](https://musicradar.com/news/mark-lettieri-teaches-his-tiny-chord-approach-to-rhythm-guitar); [MusicRadar, funk chords](https://www.musicradar.com/how-to/get-funky-with-this-quick-guitar-chord-lesson); E9 de 3 cordas na casa 7: [Guitar Player, Cory Wong](https://www.guitarplayer.com/lessons/cory-wong-guitar-lesson))). Feito na v30.
+
+Perguntas que eram para o pai: entra no nível 8 (junto da menor natural) ou num nível novo? Axé como ijexá está bom?
 "Micro acordes" eram as tríades agudas?
