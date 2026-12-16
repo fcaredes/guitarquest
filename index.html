@@ -24,6 +24,10 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,sys
 h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
 button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.methead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.methead>span{font-weight:800}.methead .btn{min-height:44px;padding:8px 12px;font-size:16px}.metstage{text-align:center;margin-top:0;padding:16px;transition:background .1s}.metstage.active.pulse{background:#fff7db;border-color:#f2b400}.metcount{font-size:100px;font-weight:900;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}.metanalog{width:220px;max-width:100%;height:165px;display:block;margin:0 auto}.metanalog+.metcount{font-size:56px}.metbeats{display:flex;justify-content:center;gap:9px;margin:14px 0}.metbeats i{display:block;width:22px;height:16px;border:2px solid #a19496;border-radius:5px;background:#f4f0f0}.metbeats i.a2{border-width:3px;border-color:#514447}.metbeats i.a1{border-color:#716467}.metbeats i.on{background:#ffc928;border-color:#8c6500}.mettap{width:100%;font-size:16px;min-height:48px}.metsub{text-align:center;font-size:14px;margin:8px 0}.metstage .muted{font-size:15px;margin-bottom:0}.metsheet{max-height:88dvh;overflow-y:auto}.metsheet .lbl{margin:12px 0 6px;font-size:15px}.metsheet .hs{gap:6px}.metsheet .hs button{font-size:15px;padding:8px 12px;min-height:40px}.metsheet .shok{position:sticky;bottom:-18px;background:#fff;padding:10px 0;margin-bottom:0}@media(prefers-reduced-motion:reduce){.metstage{transition:none}}
+
+.metsheet .hs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 </style>
 </head>
 <body>
@@ -756,10 +760,10 @@ const pk=p=>p.join('-');
 const $=id=>document.getElementById(id);
 
 /* ---------- estado ---------- */
-function blank(){return {v:2,name:'',pin:'',block:1,xp:[],sess:{},play:{},goal:20,goalHit:{},forms:{},progs:{},quiz:{},seen:{},tech:{},lv:{1:today()},quizDay:{},sndTip:0,streakSeen:'',fgView:1,tun:'pad',treino:{},xc:{},gi:{},comp:[],prizes:{week:'Escolher o jantar de sexta',1:'Palhetas novas',2:'Uma música à escolha para aprender',3:'Um jogo de cordas novo',4:'Prêmio grande combinado com a família',5:'Uma correia nova',6:'Um passeio à escolha',7:'Uma música à escolha para aprender',8:'Prêmio grande combinado com a família',9:'Palhetas novas',10:'Um passeio à escolha',11:'Uma música à escolha para aprender',12:'Um jogo de cordas novo',13:'Prêmio grande combinado com a família',14:'Palhetas novas',15:'Uma música à escolha para aprender',16:'Prêmio grande combinado com a família',17:'Palhetas novas',18:'Um passeio à escolha',19:'Uma música à escolha para aprender',20:'Prêmio grande combinado com a família'},log:[],upd:0,grp:null,pinH:null,pinOld:null,chv:{},req:0,rit:{},ler:{},ouv:{}}}
+function blank(){return {met:metDefaults(),v:2,name:'',pin:'',block:1,xp:[],sess:{},play:{},goal:20,goalHit:{},forms:{},progs:{},quiz:{},seen:{},tech:{},lv:{1:today()},quizDay:{},sndTip:0,streakSeen:'',fgView:1,tun:'pad',treino:{},xc:{},gi:{},comp:[],prizes:{week:'Escolher o jantar de sexta',1:'Palhetas novas',2:'Uma música à escolha para aprender',3:'Um jogo de cordas novo',4:'Prêmio grande combinado com a família',5:'Uma correia nova',6:'Um passeio à escolha',7:'Uma música à escolha para aprender',8:'Prêmio grande combinado com a família',9:'Palhetas novas',10:'Um passeio à escolha',11:'Uma música à escolha para aprender',12:'Um jogo de cordas novo',13:'Prêmio grande combinado com a família',14:'Palhetas novas',15:'Uma música à escolha para aprender',16:'Prêmio grande combinado com a família',17:'Palhetas novas',18:'Um passeio à escolha',19:'Uma música à escolha para aprender',20:'Prêmio grande combinado com a família'},log:[],upd:0,grp:null,pinH:null,pinOld:null,chv:{},req:0,rit:{},ler:{},ouv:{}}}
 let S=blank();
 /* Campos novos dentro de objetos (ex.: prêmios dos níveis 5 a 8) entram sem apagar o que já foi salvo. */
-function fixS(){const b=blank();S.prizes=Object.assign({},b.prizes,S.prizes||{});S.xc=S.xc||{};S.gi=S.gi||{};S.rit=S.rit||{};S.ler=S.ler||{};S.ouv=S.ouv||{};S.comp=S.comp||[]}
+function fixS(){fixMet();const b=blank();S.prizes=Object.assign({},b.prizes,S.prizes||{});S.xc=S.xc||{};S.gi=S.gi||{};S.rit=S.rit||{};S.ler=S.ler||{};S.ouv=S.ouv||{};S.comp=S.comp||[]}
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
 fixS();
 let docRef=null,remoteOk=false,pushT=null,chain=Promise.resolve();
@@ -949,16 +953,58 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
    6/8 = 3+3; 7/8 = 2+2+3 ("1 2 · 1 2 · 1 2 3"); 5/4 = 3+2. Fontes: musictheoryforguitar.com (contar compassos
    ímpares em grupos de 2 e 3), soundbrenner.com (7/8). Ordem na trilha: 3/4 e 2/4 no nível 5, 6/8 no 7, 5/4 e 7/8 no 12
    (3/4 e 6/8 aparecem cedo nos exames da Rockschool; 5/4 e 7/8 são tratados como "complexos"). */
+
+/* Preferências do metrônomo livre: as lições continuam com seu próprio pulso. */
+function metDefaults(){return{meter:'4/4',sound:'beep',look:'digital',sub:1,accent:true,volume:.6,flash:true}}
+function fixMet(){S.met=Object.assign(metDefaults(),S.met||{});const q=S.met;
+ if(!['4/4','3/4','2/4','6/8','5/4','7/8'].includes(q.meter))q.meter='4/4';
+ if(!['beep','wood','bell','mute'].includes(q.sound))q.sound='beep';
+ if(!['digital','analog'].includes(q.look))q.look='digital';
+ if(![1,2,3,4].includes(q.sub))q.sub=1;if(![.3,.6,1].includes(q.volume))q.volume=.6;
+ q.accent=q.accent!==false;q.flash=q.flash!==false;
+}
+const METSOUND={beep:'Bipe',wood:'Madeira',bell:'Sino',mute:'Sem som'};
+function metHTML(){const q=S.met,mt=METERS[q.meter];UI.meter=q.meter;
+ const needle='<svg class="metanalog" viewBox="0 0 280 210" role="img" aria-label="Metrônomo analógico"><ellipse cx="140" cy="200" rx="86" ry="7" fill="#1d1416" opacity=".12"/><path d="M96 12Q140 2 184 12L224 192H56Z" fill="#f2cf96"/><path d="M184 12L224 192H199L168 10Z" fill="#d9a865"/><path d="M99 19L67 184" stroke="#fff1d6" stroke-width="5" stroke-linecap="round"/><path d="M92 52Q140 17 188 52" fill="none" stroke="#9a6b35" stroke-width="3"/><g id="metneedle" style="transform-origin:140px 176px"><path d="M136 176L138 32Q140 24 142 32L144 176Z" fill="#1d1416"/><rect x="129" y="70" width="22" height="24" rx="5" fill="#ea580c"/><path d="M142 70H146Q151 70 151 75V89Q151 94 146 94H142Z" fill="#c2410c"/><circle cx="140" cy="176" r="10" fill="#ffc928"/></g></svg>';
+ return '<div class="methead"><span>'+q.meter+' · '+METSOUND[q.sound]+'</span><button class="btn" data-act="msettings" aria-label="Opções do metrônomo">'+svgI('gear')+'Opções</button></div><div class="card metstage" id="metstage">'+(q.look==='analog'?needle:'')+'<div class="metcount" id="metcount" aria-label="Batida atual">1</div><div class="metbeats" id="metbeats">'+mt.acc.map(a=>'<i class="a'+a+'"></i>').join('')+'</div><p class="muted">'+(mt.u===8?'Cada clique conta uma colcheia.':'Cada clique conta uma semínima.')+(mt.g?'<br>Grupos: '+mt.g:'')+'</p></div><button class="btn mettap" data-act="mtap">Toque para marcar o andamento</button><p class="muted metsub">'+(q.sub===1?'Um som por batida':q.sub+' sons por batida')+'</p>';
+}
+function metSettings(){playerStop();render();const q=S.met;
+ const row=(label,key,items)=>'<p class="lbl">'+label+'</p><div class="hs">'+items.map(([v,t])=>'<button class="'+(String(q[key])===String(v)?'on':'')+'" aria-pressed="'+(String(q[key])===String(v))+'" data-act="moption" data-arg="'+key+':'+v+'">'+t+'</button>').join('')+'</div>';
+ modal('<div class="card sheet metsheet"><h2>Opções do metrônomo</h2>'+row('Compasso','meter',Object.keys(METERS).map(x=>[x,x]))+row('Som','sound',Object.entries(METSOUND))+row('Aparência','look',[['digital','Digital'],['analog','Analógica']])+row('Sons por batida','sub',[[1,'1'],[2,'2'],[3,'3'],[4,'4']])+row('Volume','volume',[[.3,'Baixo'],[.6,'Médio'],[1,'Alto']])+row('Acentuar o início do compasso','accent',[[true,'Sim'],[false,'Não']])+row('Realce visual na batida','flash',[[true,'Sim'],[false,'Não']])+'<div class="row shok"><button class="btn main full" data-act="close">Pronto</button></div></div>');
+}
+function metOption(value){const i=value.indexOf(':'),key=value.slice(0,i),val=value.slice(i+1);
+ if(!Object.hasOwn(metDefaults(),key))return;
+ S.met[key]=['sub','volume'].includes(key)?Number(val):['accent','flash'].includes(key)?val==='true':val;fixMet();save();metSettings();
+}
+function metStep(s){const q=S.met,mt=METERS[q.meter],beat=Math.floor(s/q.sub)%mt.n;
+ if(s%q.sub)return;
+ const count=$('metcount');if(count)count.textContent=beat+1;
+ document.querySelectorAll('#metbeats i').forEach((e,i)=>e.classList.toggle('on',i===beat));
+ const needle=$('metneedle');if(needle){needle.style.transition=matchMedia('(prefers-reduced-motion: reduce)').matches?'none':'transform '+Math.min(1.5,60/M.bpm)+'s linear';needle.style.transform='rotate('+(Math.floor(s/q.sub)%2?30:-30)+'deg)'}
+ const stage=$('metstage');if(stage){stage.classList.toggle('pulse',q.flash&&beat===0);stage.classList.add('active')}
+}
+function metStart(){UI.meter=S.met.meter;M.start({bpm:UI.pbpm,sub:S.met.sub,cb:metStep,meter:S.met.meter,metro:true})}
+let METTAPS=[];
+function metTap(){const now=performance.now();if(METTAPS.length&&now-METTAPS[METTAPS.length-1]>2000)METTAPS=[];METTAPS.push(now);METTAPS=METTAPS.slice(-5);
+ if(METTAPS.length<2)return;const bpm=Math.round(60000/((now-METTAPS[0])/(METTAPS.length-1)));A.pset(Math.max(40,Math.min(240,bpm)));
+}
+function metSound(c,t,acc,small){const q=S.met;if(q.sound==='mute')return;
+ const strength=(small?.28:acc===2?1:acc===1?.8:.6)*q.volume;
+ const o=c.createOscillator(),g=c.createGain();o.type=q.sound==='wood'?'triangle':'sine';const f=q.sound==='wood'?(acc===2?950:700):q.sound==='bell'?(acc===2?1760:1320):(acc===2?2400:1700);
+ o.frequency.setValueAtTime(small?f*.75:f,t);if(q.sound==='wood')o.frequency.exponentialRampToValueAtTime(f*.45,t+.035);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.001,strength),t+.001);g.gain.exponentialRampToValueAtTime(.0001,t+(q.sound==='bell'?.16:.045));o.connect(g);g.connect(bus(c));o.start(t);o.stop(t+.18);
+}
+
 const METERS={'4/4':{n:4,u:4,acc:[2,0,0,0],lvl:1},'3/4':{n:3,u:4,acc:[2,0,0],lvl:5},'2/4':{n:2,u:4,acc:[2,0],lvl:5},
  '6/8':{n:6,u:8,acc:[2,0,0,1,0,0],lvl:7,g:'3+3'},'5/4':{n:5,u:4,acc:[2,0,0,1,0],lvl:12,g:'3+2'},'7/8':{n:7,u:8,acc:[2,0,1,0,1,0,0],lvl:12,g:'2+2+3'}};
 const meterOk=k=>S.block>=METERS[k].lvl||Object.keys(S.lv||{}).some(b=>+b>=METERS[k].lvl);
 const M={ctx:null,on:false,bpm:60,sub:1,step:0,next:0,t:null,cb:null,tone:null,mt:METERS['4/4'],
- start(o){this.stop();Object.assign(this,{bpm:o.bpm,sub:o.sub||1,cb:o.cb,tone:o.tone||null,band:o.band||null,step:0,on:true,mt:METERS[o.meter||'4/4']});
+ start(o){this.stop();Object.assign(this,{bpm:o.bpm,sub:o.sub||1,cb:o.cb,tone:o.tone||null,band:o.band||null,step:0,on:true,mt:METERS[o.meter||'4/4'],metro:!!o.metro});
   try{if(!this.ctx)this.ctx=new(window.AudioContext||window.webkitAudioContext)();this.ctx.resume()}catch(e){this.ctx=null}
   if(this.ctx){this.next=this.ctx.currentTime+.1;this.t=setInterval(()=>this.tick(),25)}
   else this.t=setInterval(()=>{this.cb&&this.cb(this.step++)},60000/this.bpm/this.sub);
   sndTip();wake(true)},
- tick(){const c=this.ctx;while(this.next<c.currentTime+.12){const s=this.step;if(this.band)this.band(s,this.next);else if(s%this.sub===0)this.click(this.next,this.mt.acc[(s/this.sub)%this.mt.n]);
+ tick(){const c=this.ctx;while(this.next<c.currentTime+.12){const s=this.step;if(this.band)this.band(s,this.next);else if(this.metro)metSound(c,this.next,S.met.accent?this.mt.acc[Math.floor(s/this.sub)%this.mt.n]:0,s%this.sub!==0);else if(s%this.sub===0)this.click(this.next,this.mt.acc[(s/this.sub)%this.mt.n]);
   const f=this.tone&&this.tone(s);if(f)this.pluck(this.next,f);
   setTimeout(()=>{if(this.on&&this.cb)this.cb(s)},Math.max(0,(this.next-c.currentTime)*1000));this.next+=60/this.bpm/this.sub;this.step++}},
  /* clique de metrônomo: bipe curto e agudo (onda quadrada filtrada) com um "toc" de corpo; passa pelo bus, que deixa alto sem estourar */
@@ -2029,7 +2075,7 @@ const escName=f=>{const st=stOf(f);if(!st||!st.q)return FM(f).name;if(FORMS[bid(
 function pracSum(){const k=UI.prac,easy=FM(UI.pform).easy;
  if(k==='esc')return escName(UI.pform)+(easy||FM(UI.pform).arp?'':' · '+SEQS[UI.pseq].n)+(UI.psub>1?' · '+UI.psub+' notas por clique':'');
  if(k==='aco')return progLabel(KPp(UI.pprog))+' · '+UI.pbeats+' tempos por acorde';
- if(k==='imp')return SY(K(UI.istyle,'s')).n+' · '+inm(UI.iform);if(k==='met')return 'Compasso '+UI.meter;return ''}
+ if(k==='imp')return SY(K(UI.istyle,'s')).n+' · '+inm(UI.iform);if(k==='met')return 'Compasso '+S.met.meter;return ''}
 function pracSheet(){const{forms,progs}=pracFix(),k=UI.prac,ch=(lab,items)=>`<p class="lbl">${lab}</p><div class="hs">${items}</div>`;let h='';
  const tomRow=(q,cur,own,act)=>keyOn()&&q?`<p class="lbl">Tom</p><div class="hs kg">${ALL12.map(T=>`<button class="${(cur==null?own:cur)===T?'on':''}" data-act="${act}" data-arg="${T}" aria-label="${keyName(T,q)}">${keyShort(T,q)}</button>`).join('')}</div>`:'';
  if(k==='esc'){const types=STYPE.filter(x=>x.fs.some(f=>forms.includes(f))),st=stOf(UI.pform)||types[0];
@@ -2074,10 +2120,10 @@ function vPrac(){
  if(k==='esc')setupPlayer({kind:'scale',form:K(UI.pform,'f'),bpm:UI.pbpm,sub:UI.psub,seq:FM(UI.pform).easy?'reta':UI.pseq});
  else if(k==='aco')setupPlayer({kind:'chord',prog:KPp(UI.pprog),bpm:UI.pbpm,beats:UI.pbeats});
  else if(k==='met')setupPlayer({kind:'click',bpm:UI.pbpm});
- const body=k==='imp'?impHTML(K(UI.istyle,'s'),K(UI.iform,'i'))+`<a class="yt" href="${ytURL(K(UI.istyle,'s'))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5l4.5 2.5-4.5 2.5z" fill="currentColor"/></svg><span><b>Mais bases no YouTube ↗</b><small>Abre o YouTube, fora do app</small></span></a>`:k==='met'?`<div class="card" style="text-align:center;margin-top:16px"><div class="mtr">${UI.meter}</div><p class="muted">${METERS[UI.meter].g?'Conte em grupos: '+METERS[UI.meter].g.split('+').map(x=>[...Array(+x)].map((_,i)=>i+1).join(' ')).join(' · '):'Use para tocar músicas ou exercícios no tempo.'}</p><div class="beats bigbeats" id="beats">${METERS[UI.meter].acc.map(a=>`<i class="a${a}"></i>`).join('')}</div></div>`:playerHTML();
+ const body=k==='imp'?impHTML(K(UI.istyle,'s'),K(UI.iform,'i'))+`<a class="yt" href="${ytURL(K(UI.istyle,'s'))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5l4.5 2.5-4.5 2.5z" fill="currentColor"/></svg><span><b>Mais bases no YouTube ↗</b><small>Abre o YouTube, fora do app</small></span></a>`:k==='met'?metHTML():playerHTML();
  const pre=[60,70,80,100].map(v=>`<button class="${UI.pbpm===v?'on':''}" data-act="pset" data-arg="${v}">${v}</button>`).join('');
  return `<div class="wrap prac full" style="padding-bottom:210px"><div class="pt"><button class="x" data-act="pexit" aria-label="Voltar para Praticar">${svgI('x')}</button><h2>${PM[k].n}</h2></div>
- <button class="psum" data-act="psheet"><span>${esc(pracSum())}</span><b>Trocar ▾</b></button>
+ ${k==='met'?'':`<button class="psum" data-act="psheet"><span>${esc(pracSum())}</span><b>Trocar ▾</b></button>`}
  ${body}</div>
  <div class="dock full"><div class="pre">${pre}</div><div><button class="sq" data-act="pbpm" data-arg="-5" aria-label="Mais lento">−</button><div class="bpmb"><output id="bpmv">${UI.pbpm}</output><span>batidas por minuto</span></div><button class="sq" data-act="pbpm" data-arg="5" aria-label="Mais rápido">+</button>
  <button class="playb" data-act="ptoggle" id="ptg" aria-label="${M.on?'Parar':'Tocar'}">${M.on?'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>'}</button></div></div>`}
@@ -2257,6 +2303,7 @@ function askPin(title,ok){pinOk=ok;modal(`<div class="card"><h2>${title}</h2><la
 
 /* ---------- ações ---------- */
 const A={
+ msettings:()=>metSettings(),moption:v=>metOption(v),mtap:()=>metTap(),
  go:v=>{M.stop();tunStop();if((v==='disputa'||v==='pais')&&UI.dsp)UI.dsp.first=1;if(v==='prac'){UI.pfull=false;UI.sheet=false;UI.pcat=null}UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();if(v==='home')scrollCur();else window.scrollTo(0,0);if(v==='tuner')micStart();else maybeStreak()},
  lvo:v=>{UI.lvo=UI.lvo||{};UI.lvo[v]=!UI.lvo[v];render()},
  home:()=>{M.stop();const L=UI.les;UI.jd=L&&L.done?L.k:null;UI.les=null;UI.view='home';render();UI.jd=null;scrollCur();if(document.querySelector('.nw.pop'))setTimeout(maybeStreak,1500);else maybeStreak()},
@@ -2303,14 +2350,14 @@ const A={
   else if(k==='imp'){UI.istyle=x;if(UI.iform&&(!SY(x).fam.includes(FM(UI.iform).fam||UI.iform[0])||STY[x].fixed))UI.iform=null;UI.pbpm=SY(x).bpm}
   UI.pfull=true;render();window.scrollTo(0,0)},
  pexit:()=>{playerStop();UI.pfull=false;UI.sheet=false;closeModal();render();window.scrollTo(0,0)},
- psheet:()=>{UI.sheet=true;modal(pracSheet())},
+ psheet:()=>{if(UI.prac==='met'){metSettings();return}UI.sheet=true;modal(pracSheet())},
  shclose:()=>{UI.sheet=false;closeModal()},
  pprog:v=>{M.stop();UI.pprog=v.split('-');render()},
  psub:v=>{M.stop();UI.psub=Number(v);render()},
  pseq:v=>{M.stop();UI.pseq=v;render()},
  pmeter:v=>{M.stop();UI.meter=v;render()},
  pbeats:v=>{M.stop();UI.pbeats=Number(v);render()},
- pbpm:d=>{UI.pbpm=Math.max(40,Math.min(200,UI.pbpm+Number(d)));M.bpm=UI.pbpm;P.bpm=UI.pbpm;$('bpmv').textContent=UI.pbpm;document.querySelectorAll('.pre button').forEach(b=>b.classList.toggle('on',Number(b.dataset.arg)===UI.pbpm))},
+ pbpm:d=>{UI.pbpm=Math.max(40,Math.min(240,UI.pbpm+Number(d)));M.bpm=UI.pbpm;P.bpm=UI.pbpm;$('bpmv').textContent=UI.pbpm;document.querySelectorAll('.pre button').forEach(b=>b.classList.toggle('on',Number(b.dataset.arg)===UI.pbpm))},
  micon:()=>micStart(),
  tauto:()=>{TU.auto=!TU.auto;if(TU.auto)TU.sel=-1;else if(TU.sel<0)TU.sel=Math.max(0,TU.cur);render()},
  tpeg:i=>{i=Number(i);TU.sel=i;TU.cur=i;if(TU.on)TU.auto=false;tone(hz(STR[i][3]));render()},
@@ -2326,7 +2373,7 @@ const A={
  cmode:v=>{M.stop();UI.cmode=v;cFix();render()},
  ptype:v=>{M.stop();const fs=unlocked('forms'),st=STYPE[+v],f=st.fs.find(x=>fs.includes(x)&&FL[x]==='Forma 1')||st.fs.find(x=>fs.includes(x));if(f){UI.pform=f;if(SEQS[UI.pseq].pent&&!'pb'.includes(f[0])||FORMS[f].arp)UI.pseq='reta'}render()},
  goimp:f=>{M.stop();UI.les=null;UI.view='prac';UI.prac='imp';UI.pfull=true;if(f)UI.iform=f;UI.pbpm=SY(UI.istyle).bpm;render();window.scrollTo(0,0)},
- ptoggle:()=>{if(M.on){playerStop();P.last=null;render();maybeStreak();return}if(UI.prac==='imp'&&UI.view==='prac'){UI.irun=K(UI.istyle,'s');M.start({bpm:UI.pbpm,sub:styPer(UI.irun),cb:impStep,band:bandFor(UI.irun)});$('fb').classList.add('run')}else if(P.kind==='click')M.start({bpm:P.bpm,sub:1,cb:playerStep,meter:UI.meter});else playerStart();const b=$('ptg');if(b){b.innerHTML='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';b.setAttribute('aria-label','Parar')}},
+ ptoggle:()=>{if(M.on){playerStop();P.last=null;render();maybeStreak();return}if(UI.prac==='imp'&&UI.view==='prac'){UI.irun=K(UI.istyle,'s');M.start({bpm:UI.pbpm,sub:styPer(UI.irun),cb:impStep,band:bandFor(UI.irun)});$('fb').classList.add('run')}else if(P.kind==='click')metStart();else playerStart();const b=$('ptg');if(b){b.innerHTML='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';b.setAttribute('aria-label','Parar')}},
  approve:()=>askPin('Aprovar a prova do nível '+S.block,()=>passLevel()),
  preq:()=>{S.req=S.block;save();grpPush();render();toastMsg('Pedido enviado ao coordenador.')},
  chalt:n=>{const k=chordAlts(n).length;S.chv=S.chv||{};S.chv[n]=(((S.chv[n]||0)+1)%k);save();

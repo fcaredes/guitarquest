@@ -46,3 +46,7 @@ Um só botão de cor forte por tela, sempre embaixo. Secundários com contorno. 
 ## Ergonomia
 
 Toque ≥ 48 px (principal 62 px), cor nunca sozinha (tamanho/contorno/✓ juntos), Wake Lock durante a lição, aviso do modo silencioso do iPhone, animações param com "reduzir movimento".
+
+## Metr?nomo livre (2026-12-16)
+
+Op??es iguais ?s do teclado: compassos 2/4, 3/4, 4/4, 5/4, 6/8 e 7/8; som bipe, madeira, sino ou sil?ncio; apar?ncia digital ou anal?gica; 1 a 4 sons por batida; volume, acento e realce visual. Todos ficam dispon?veis no metr?nomo livre. Prefer?ncias aditivas em `S.met`; o pulso das li??es permanece definido pelo exerc?cio. O bot?o de marcar andamento calcula a m?dia dos ?ltimos toques.
